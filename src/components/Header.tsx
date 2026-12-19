@@ -24,7 +24,7 @@ export default function Header({ toggleMobileMenu }: { toggleMobileMenu?: () => 
         
         <Link 
           to="/" 
-          className={`font-bold text-xs px-3.5 py-1.5 rounded-full flex items-center gap-1.5 whitespace-nowrap transition-colors shrink-0 ${
+          className={`font-bold text-xs px-2.5 sm:px-3.5 py-1.5 rounded-full flex items-center gap-1.5 whitespace-nowrap transition-colors shrink-0 ${
             isTop ? 'bg-cyan-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200'
           }`}
         >
@@ -33,25 +33,26 @@ export default function Header({ toggleMobileMenu }: { toggleMobileMenu?: () => 
         </Link>
         
         {currentChapter && (
-          <div className="flex items-center gap-1.5 ml-1 text-xs font-medium text-slate-600 shrink-0">
-            <span className="flex items-center text-slate-400"><ChevronRight size={16} /></span>
-            <span className="px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 whitespace-nowrap shadow-xs">
+          <div className="flex items-center gap-1 sm:gap-1.5 ml-0.5 sm:ml-1 text-xs font-medium text-slate-600 shrink-0">
+            <span className="flex items-center text-slate-400"><ChevronRight size={14} /></span>
+            <span className="px-2.5 sm:px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 whitespace-nowrap shadow-xs">
               <span className="text-cyan-900 font-bold">第{currentChapter}章</span>
-              <span className="text-cyan-700/70 font-bold ml-1.5 text-[10px] tracking-wider">/ 全12章</span>
+              <span className="hidden sm:inline text-cyan-800 font-bold ml-1.5 text-xs tracking-wider">/ 全12章</span>
             </span>
           </div>
         )}
       </div>
 
       {/* Right Actions */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         <button 
           onClick={openLab}
           aria-label="コード実行ラボを開く"
-          className="bg-cyan-50 hover:bg-cyan-100 border border-cyan-300 text-cyan-900 text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-2 transition-colors cursor-pointer shadow-xs"
+          className="bg-cyan-50 hover:bg-cyan-100 border border-cyan-300 text-cyan-900 text-xs font-bold px-2.5 sm:px-4 py-1.5 rounded-full flex items-center gap-1.5 sm:gap-2 transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0"
         >
           <Play size={14} fill="currentColor" className="text-cyan-700" />
-          <span>コード実行ラボ</span>
+          <span className="sm:hidden">ラボ実行</span>
+          <span className="hidden sm:inline">コード実行ラボ</span>
         </button>
         <button 
           aria-label="環境構築スクリプトをダウンロード"

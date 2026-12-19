@@ -203,12 +203,12 @@ export default function TermTooltip({ name, children }: TermTooltipProps) {
                 {def.term}
               </span>
               {def.reading && (
-                <span className="text-[10px] text-slate-500 font-mono">
+                <span className="text-xs text-slate-500 font-mono">
                   ({def.reading})
                 </span>
               )}
             </div>
-            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${categoryColors[def.category] || categoryColors['C++言語']}`}>
+            <span className={`text-xs font-bold px-1.5 py-0.5 rounded border shrink-0 ${categoryColors[def.category] || categoryColors['C++言語']}`}>
               {def.category}
             </span>
           </div>
@@ -219,7 +219,7 @@ export default function TermTooltip({ name, children }: TermTooltipProps) {
           </div>
 
           {/* Detailed explanation */}
-          <p className="text-[11px] sm:text-xs text-slate-700 leading-relaxed m-0 font-normal">
+          <p className="text-xs text-slate-700 leading-relaxed m-0 font-normal">
             {def.detail}
           </p>
 

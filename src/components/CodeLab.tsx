@@ -984,7 +984,7 @@ export default function CodeLab() {
                       >
                         <div className="flex items-start justify-between gap-2 mb-2">
                           <div className="space-y-1">
-                            <span className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                            <span className={`inline-block text-xs font-bold px-1.5 py-0.5 rounded border ${
                               isActive ? 'bg-cyan-100 text-cyan-950 border-cyan-300' : 'bg-white text-slate-600 border-slate-200'
                             }`}>
                               {scenario.chapterRef}対応
@@ -1001,14 +1001,14 @@ export default function CodeLab() {
                             
                             {/* 前提知識・仕組みブロック */}
                             <div className="bg-sky-50/80 border border-sky-200 rounded-lg p-2.5 space-y-2">
-                              <div className="flex items-center gap-1.5 text-[11px] font-bold text-cyan-950">
+                              <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-950">
                                 <BookOpen size={13} className="text-cyan-700" /> 前提知識と仕組み
                               </div>
-                              <div className="text-[10px] text-slate-800 bg-white p-1.5 rounded border border-sky-200 font-mono">
+                              <div className="text-xs text-slate-800 bg-white p-1.5 rounded border border-sky-200 font-mono">
                                 <span className="text-cyan-800 font-bold block mb-0.5">【全体フロー】</span>
                                 {scenario.mentalModel}
                               </div>
-                              <ul className="text-[10px] text-slate-700 space-y-1 list-disc list-inside leading-snug">
+                              <ul className="text-xs text-slate-700 space-y-1 list-disc list-inside leading-snug">
                                 {scenario.prerequisites.map((p, pIdx) => (
                                   <li key={pIdx}>{p}</li>
                                 ))}
@@ -1016,7 +1016,7 @@ export default function CodeLab() {
                             </div>
 
                             <div className="space-y-2 pt-1">
-                              <div className="text-[10px] font-bold text-slate-600 tracking-wider">
+                              <div className="text-xs font-bold text-slate-600 tracking-wider">
                                 進捗ステップ ({stepIdx}/{scenario.steps.length})
                               </div>
                               {scenario.steps.map((step, idx) => {
@@ -1107,7 +1107,7 @@ export default function CodeLab() {
                     <div className="w-3 h-3 rounded-full bg-green-500"></div>
                   </div>
                   <div className="text-xs text-slate-200 font-mono flex items-center gap-2">
-                    <span className="bg-cyan-900/60 text-cyan-300 border border-cyan-500/60 px-2.5 py-0.5 rounded text-[11px] font-bold">
+                    <span className="bg-cyan-900/60 text-cyan-300 border border-cyan-500/60 px-2.5 py-0.5 rounded text-xs font-bold">
                       🎯 {activeScenario?.chapterRef}実践ミッション
                     </span>
                     <span className="text-slate-100 font-bold hidden sm:inline">{activeScenario?.title}</span>
@@ -1129,7 +1129,7 @@ export default function CodeLab() {
 
               {/* Mobile Scenario Selector Tabs */}
               <div className="md:hidden flex items-center gap-2 px-3 py-2 bg-[#181818] border-b border-slate-700 overflow-x-auto select-none shrink-0">
-                <span className="text-[11px] text-slate-400 shrink-0 font-bold">ミッション切替:</span>
+                <span className="text-xs text-slate-400 shrink-0 font-bold">ミッション切替:</span>
                 {SCENARIOS.map(s => (
                   <button
                     key={s.id}
@@ -1274,7 +1274,7 @@ export default function CodeLab() {
                     <p className="text-slate-700 text-xs">
                       OS（Ubuntuなど）やコンパイラ、ツールのインストール手順を <strong>Dockerfile（設計図）</strong> に書き、全員で寸分違わず同じLinux環境を0.1秒で立ち上げる技術。従来の重い仮想マシン(VM)と違い、ホストOSのカーネルを共有するため極めて軽量です。
                     </p>
-                    <div className="text-[11px] font-mono bg-white p-2 rounded text-cyan-950 border border-sky-200">
+                    <div className="text-xs font-mono bg-white p-2 rounded text-cyan-950 border border-sky-200">
                       フロー: Dockerfile(設計図) ➔ docker build(金型作成) ➔ docker run(隔離空間でテスト実行)
                     </div>
                   </div>
@@ -1288,8 +1288,8 @@ export default function CodeLab() {
                     <p className="text-slate-700 text-xs">
                       コンパイラ(g++)そのものではなく、コンパイルの現場監督（MakefileやVisual Studioプロジェクト）をOSに合わせて自動生成する「メタ設計士」。<code>CMakeLists.txt</code> を1つ書くだけで、LinuxでもWindowsでもMacでも最適なビルド手順を作り出してくれます。
                     </p>
-                    <div className="text-[11px] font-mono bg-white p-2 rounded text-emerald-950 border border-emerald-200 space-y-0.5">
-                      <span className="font-bold block text-[10px] text-emerald-800">【Makefileとの決定的な違い】</span>
+                    <div className="text-xs font-mono bg-white p-2 rounded text-emerald-950 border border-emerald-200 space-y-0.5">
+                      <span className="font-bold block text-xs text-emerald-800">【Makefileとの決定的な違い】</span>
                       <span className="text-slate-700">
                         ・Makefile: Makeコマンドに直接渡す「具体的な手順書（手書きするとタブ文字等のミス多発）」<br/>
                         ・CMake: 環境に合わせてそのMakefileを「自動作成する上位ツール」<br/>

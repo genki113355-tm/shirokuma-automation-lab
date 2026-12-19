@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shirokuma-tech.jp/auto/sitemap.xml

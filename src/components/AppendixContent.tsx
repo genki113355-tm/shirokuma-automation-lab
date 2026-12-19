@@ -65,10 +65,10 @@ export default function AppendixContent() {
     : { path: '/appendix/ctest', label: '【付録2】CTest 逆引きリファレンスを見る ➔' };
 
   return (
-    <div className="p-4 sm:p-6 md:p-12 max-w-[1600px] mx-auto space-y-6 sm:space-y-8 pb-32">
+    <div className="w-full min-w-0 shrink-0 p-4 sm:p-6 md:p-10 max-w-[1600px] mx-auto space-y-6 sm:space-y-8 pb-20 overflow-x-clip">
       
       {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs text-slate-600 font-mono">
+      <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-600 font-mono">
         <Link to="/" className="hover:text-cyan-700 transition-colors flex items-center gap-1 font-medium">
           <Home size={13} /> TOP
         </Link>
@@ -138,7 +138,7 @@ export default function AppendixContent() {
       <hr className="border-slate-200 my-6 sm:my-10" />
 
       {/* MDX Content */}
-      <div className="prose prose-slate max-w-none overflow-x-hidden break-words
+      <div className="prose prose-slate w-full max-w-full min-w-0 overflow-x-clip break-words
                       prose-headings:text-slate-900 prose-headings:font-bold prose-headings:border-b prose-headings:border-sky-200/80 prose-headings:pb-2 prose-headings:mt-8 sm:prose-headings:mt-10
                       prose-p:text-slate-700 prose-p:leading-relaxed 
                       prose-pre:overflow-x-auto prose-pre:max-w-full prose-pre:bg-[#0d1117] prose-pre:text-slate-100

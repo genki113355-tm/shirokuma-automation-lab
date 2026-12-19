@@ -16,22 +16,22 @@ export default function Dialogue({ character, title, children }: DialogueProps) 
   const avatarBorder = isPenguin ? "border-slate-300" : "border-cyan-400";
   
   return (
-    <div className={`flex items-start gap-4 sm:gap-5 my-8 sm:my-10 not-prose ${isPenguin ? 'flex-row-reverse' : 'flex-row'}`}>
+    <div className={`flex items-start gap-3 sm:gap-4 my-4 sm:my-5 not-prose ${isPenguin ? 'flex-row-reverse' : 'flex-row'}`}>
       
       {/* アバター画像 */}
-      <div className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 mt-1 relative z-10">
+      <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 mt-1 relative z-10">
         <img 
           src={avatarSrc} 
           alt={character} 
-          className={`w-full h-full object-cover rounded-full shadow-md border-2 ${avatarBorder} bg-white`} 
+          className={`w-full h-full object-cover rounded-full shadow-sm border-2 ${avatarBorder} bg-white`} 
         />
       </div>
 
       {/* 吹き出し本体 */}
-      <div className={`relative flex-1 bg-white border-2 ${borderColor} rounded-xl p-4 sm:p-5 shadow-sm`}>
+      <div className={`relative flex-1 min-w-0 bg-white border-2 ${borderColor} rounded-xl p-3.5 sm:p-4 shadow-sm`}>
         
         {/* 吹き出しのしっぽ（三角） */}
-        <div className={`absolute top-6 w-3.5 h-3.5 bg-white transform rotate-45 ${
+        <div className={`absolute top-5 w-3 h-3 bg-white transform rotate-45 ${
           isPenguin 
             ? '-right-[8px] border-t-2 border-r-2 ' + borderColor // 右向き（ペンギン）
             : '-left-[8px] border-b-2 border-l-2 ' + borderColor  // 左向き（シロクマ）

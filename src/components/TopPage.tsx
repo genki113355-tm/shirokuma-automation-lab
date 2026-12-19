@@ -1,32 +1,36 @@
+import { NewsletterSection } from './NewsletterSection';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Terminal, BookOpen, Bug, TestTube, Box, GitBranch, Workflow, Rocket, CheckCircle2 } from 'lucide-react';
 
 export default function TopPage() {
   return (
-    <div className="p-4 md:p-8 lg:p-12 max-w-[1600px] mx-auto space-y-12 md:space-y-20 pb-32">
+    <div className="w-full min-w-0 shrink-0 p-4 md:p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 md:space-y-12 pb-16 overflow-x-clip">
       
       {/* Hero Section */}
-      <div className="flex flex-col justify-center bg-gradient-to-br from-sky-100/90 via-cyan-50/70 to-white p-5 sm:p-8 md:p-10 lg:p-16 rounded-2xl md:rounded-3xl border border-sky-200/80 shadow-xl gap-8 md:gap-12 relative overflow-hidden">
+      <div className="flex flex-col justify-center bg-gradient-to-br from-sky-100/90 via-cyan-50/70 to-white p-5 sm:p-7 md:p-8 lg:p-10 rounded-2xl md:rounded-3xl border border-sky-200/80 shadow-lg gap-6 md:gap-8 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-cyan-500/10 blur-[80px] md:blur-[100px] rounded-full pointer-events-none"></div>
         
         {/* 左：タイトルとストーリー */}
-        <div className="w-full max-w-5xl space-y-6 md:space-y-8 relative z-10">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 bg-cyan-100 border border-cyan-300 px-3 md:px-4 py-1.5 md:py-2 rounded-full text-cyan-900 text-xs md:text-sm font-bold shadow-sm max-w-full">
+        <div className="w-full max-w-5xl space-y-4 md:space-y-5 relative z-10">
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2 bg-cyan-100 border border-cyan-300 px-3 md:px-4 py-1.5 rounded-full text-cyan-900 text-xs md:text-sm font-bold shadow-sm max-w-full">
               <Rocket size={16} className="shrink-0 text-cyan-700" />
               <span className="truncate">C++開発者のための実務効率化・自動化ガイド</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[4.2rem] font-black text-slate-900 leading-[1.2] md:leading-[1.1] tracking-tight">
-              <span className="block text-cyan-700 text-base sm:text-2xl md:text-3xl lg:text-4xl mb-2 md:mb-4 tracking-widest font-bold">シロクマC++開発自動化ラボ</span>
+            <h1
+              className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight"
+              style={{ wordBreak: 'auto-phrase' }}
+            >
+              <span className="block text-cyan-700 text-base sm:text-xl md:text-2xl mb-1.5 md:mb-2 tracking-wider font-bold">シロクマC++開発自動化ラボ</span>
               C++開発の泥臭い作業、全部「全自動化」しませんか？
             </h1>
           </div>
 
-          <h2 className="text-base sm:text-xl md:text-2xl font-bold text-slate-800 tracking-tight pb-4 sm:pb-6 border-b border-slate-200/80 leading-relaxed">
+          <h2 className="text-base sm:text-xl font-bold text-slate-800 tracking-tight pb-3 sm:pb-4 border-b border-slate-200/80 leading-relaxed">
             Python, Docker, CI/CDを活用して、<span className="text-cyan-900 bg-cyan-100/70 px-1.5 py-0.5 rounded border border-cyan-200 font-bold">現場のC++開発をモダンにアップデート。</span>
           </h2>
 
-          <p className="text-slate-700 text-sm sm:text-base md:text-lg leading-relaxed max-w-4xl">
+          <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-4xl">
             「ビルド環境を作るだけで一苦労」「テストを手動で実行するのが面倒」「バグの検知が遅れる」……<br />
             C++開発者が実際に直面する課題を解決するために、開発プロセスを進化させましょう。<br />
             <strong>手動ビルド ➔ CMake ➔ 自動テスト ➔ ASan ➔ Docker ➔ GitHub Actions</strong> という完全自動CI/CDのワークフローを実践します。
@@ -36,7 +40,7 @@ export default function TopPage() {
         {/* 右：ターミナル風のMISSION */}
         <div className="w-full max-w-5xl relative z-10 flex flex-col gap-6">
           <div className="bg-white/95 border border-sky-200/80 p-5 rounded-2xl shadow-md relative backdrop-blur-sm">
-            <div className="absolute -top-3 left-6 bg-amber-500 text-slate-950 text-[11px] font-black px-3 py-0.5 rounded-sm shadow-sm tracking-widest">MISSION</div>
+            <div className="absolute -top-3 left-6 bg-amber-500 text-slate-950 text-xs font-black px-3 py-0.5 rounded-sm shadow-sm tracking-widest">MISSION</div>
             <p className="text-sm sm:text-base text-slate-900 font-bold mb-2">Q. このプロジェクトのテストを毎回「手動」で実行するのをやめたい。</p>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               コードをプッシュした瞬間に、クリーンな環境(Docker)でビルドされ、自動テストとメモリ漏れ検査(ASan)が走り、安全が証明される完全なCI/CDパイプラインを構築せよ。
@@ -49,7 +53,7 @@ export default function TopPage() {
               <div className="w-3 h-3 rounded-full bg-rose-500"></div>
               <div className="w-3 h-3 rounded-full bg-amber-500"></div>
               <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
-              <span className="ml-2 text-slate-300 font-bold text-[10px]">CI/CD Pipeline Execution</span>
+              <span className="ml-2 text-slate-300 font-bold text-xs">CI/CD Pipeline Execution</span>
             </div>
             <div className="p-4 space-y-2 text-slate-100">
               <div className="flex gap-2">
@@ -141,36 +145,41 @@ export default function TopPage() {
           </Link>
         </div>
 
-        <div className="flex justify-center mt-12 sm:mt-16 pb-8">
-          <Link to="/chapter/1" className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-10 sm:px-14 py-5 sm:py-6 rounded-2xl text-lg sm:text-xl transition-all hover:-translate-y-1 shadow-lg shadow-cyan-600/25 w-full sm:w-auto">
-            自動化チュートリアルを始める <ArrowRight size={24} />
+        <div className="flex justify-center mt-8 sm:mt-10 pb-2">
+          <Link to="/chapter/1" className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-8 sm:px-12 py-4 sm:py-5 rounded-2xl text-base sm:text-xl transition-all hover:-translate-y-0.5 shadow-lg shadow-cyan-600/25 w-full sm:w-auto">
+            自動化チュートリアルを始める <ArrowRight size={22} />
           </Link>
         </div>
       </div>
 
-      {/* Sister Sites Navigation */}
-      <div className="bg-white/95 rounded-2xl p-5 sm:p-8 md:p-12 border border-sky-200/80 shadow-md relative overflow-hidden">
-        <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
-          <BookOpen size={200} className="text-slate-900" />
-        </div>
-        <div className="relative z-10 space-y-6 sm:space-y-8">
-          <div className="space-y-3">
-            <span className="inline-block bg-cyan-100 border border-cyan-300 text-cyan-900 text-xs px-3 py-1 rounded-full font-bold">
-              姉妹サイト（シロクマ技術学習エコシステム）
+      {/* Sister Sites Navigation（折りたたみ可能） */}
+      <details className="bg-white/95 rounded-2xl p-4 sm:p-6 border border-sky-200/80 shadow-md relative overflow-hidden group">
+        <summary className="cursor-pointer list-none select-none flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <span className="inline-block bg-cyan-100 border border-cyan-300 text-cyan-900 text-xs px-3 py-0.5 rounded-full font-bold">
+              姉妹サイト（全4ラボ連携）
             </span>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900">目的に合わせた外部学習ルート</h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              当サイト（自動化ラボ）は、全4サイトからなるエコシステムの「STEP 2」にあたります。<br className="hidden sm:block"/>
-              C++の設計基礎、GUI開発、ドメイン応用などを学びたい場合は、以下の姉妹サイト（別サイト）をご活用ください。
-            </p>
+            <span className="text-base sm:text-lg font-black text-slate-900">
+              目的に合わせた他ラボ・学習ルートを見る
+            </span>
           </div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-800 bg-cyan-50 px-3 py-1 rounded-lg border border-cyan-200 shrink-0 self-start sm:self-auto">
+            <span>開く</span>
+            <span className="group-open:rotate-180 transition-transform">▼</span>
+          </span>
+        </summary>
+
+        <div className="relative z-10 space-y-5 mt-5 pt-5 border-t border-slate-200">
+          <p className="text-slate-600 text-sm leading-relaxed">
+            当サイト（自動化ラボ）は、シロクマ技術学習エコシステムの「STEP 2」にあたります。C++の設計基礎、GUI開発、音響応用も横断して学べます。
+          </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            <a href="https://www.shirokuma-cpp.jp" target="_blank" rel="noopener noreferrer" className="block group">
-              <div className="bg-slate-50 hover:bg-white p-5 sm:p-6 rounded-xl border border-slate-200 transition-all group-hover:border-cyan-300 group-hover:shadow-md h-full flex flex-col justify-between">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a href="/cpp/" className="block group/card">
+              <div className="bg-slate-50 hover:bg-white p-5 rounded-xl border border-slate-200 transition-all group-hover/card:border-cyan-300 group-hover/card:shadow-md h-full flex flex-col justify-between">
                 <div>
                   <div className="text-cyan-800 text-xs sm:text-sm font-bold mb-2">STEP 1: 設計のコア技術を学ぶ</div>
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-cyan-700 transition-colors">シロクマC++ラボ</h3>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover/card:text-cyan-700 transition-colors">シロクマC++ラボ</h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     インベーダーゲーム開発を通じて、オブジェクト指向やモダンC++の設計力とアルゴリズム実装基盤を体系的に習得。
                   </p>
@@ -181,11 +190,11 @@ export default function TopPage() {
               </div>
             </a>
 
-            <div className="bg-cyan-50/80 p-5 sm:p-6 rounded-xl border-2 border-cyan-400 relative h-full flex flex-col justify-between shadow-md">
-              <div className="absolute -top-3 -right-2 sm:-right-3 bg-cyan-600 text-white text-[10px] sm:text-xs font-black px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full shadow-md">現在地</div>
+            <div className="bg-cyan-50/80 p-5 rounded-xl border-2 border-cyan-400 relative h-full flex flex-col justify-between shadow-sm">
+              <div className="absolute -top-3 -right-2 sm:-right-3 bg-cyan-600 text-white text-xs font-black px-3 py-0.5 rounded-full shadow-md">現在地</div>
               <div>
                 <div className="text-cyan-900 text-xs sm:text-sm font-bold mb-2">STEP 2: 実務・自動化で使いこなす</div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">シロクマC++開発自動化ラボ</h3>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">シロクマC++開発自動化ラボ</h3>
                 <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
                   Python/Docker/CMake/CIを活用し、泥臭い手動ビルドやテストを完全自動化。開発者のための効率化エコシステムを構築します。
                 </p>
@@ -195,11 +204,11 @@ export default function TopPage() {
               </div>
             </div>
 
-            <a href="https://shirokuma-qt-cpp.jp" target="_blank" rel="noopener noreferrer" className="block group">
-              <div className="bg-slate-50 hover:bg-white p-5 sm:p-6 rounded-xl border border-slate-200 transition-all group-hover:border-emerald-300 group-hover:shadow-md h-full flex flex-col justify-between">
+            <a href="/qt/" className="block group/card">
+              <div className="bg-slate-50 hover:bg-white p-5 rounded-xl border border-slate-200 transition-all group-hover/card:border-emerald-300 group-hover/card:shadow-md h-full flex flex-col justify-between">
                 <div>
                   <div className="text-emerald-800 text-xs sm:text-sm font-bold mb-2">STEP 3: Linux GUI・リアルタイム計器</div>
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-700 transition-colors">シロクマQt×C++ラボ</h3>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover/card:text-emerald-700 transition-colors">シロクマQt×C++ラボ</h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     Qtフレームワークを活用し、Linux環境で動くプロ仕様のHMIやリアルタイム計器GUIダッシュボードを創り出します。
                   </p>
@@ -210,11 +219,11 @@ export default function TopPage() {
               </div>
             </a>
 
-            <a href="https://sonar-guide.jp" target="_blank" rel="noopener noreferrer" className="block group">
-              <div className="bg-slate-50 hover:bg-white p-5 sm:p-6 rounded-xl border border-slate-200 transition-all group-hover:border-blue-300 group-hover:shadow-md h-full flex flex-col justify-between">
+            <a href="/sonar/" className="block group/card">
+              <div className="bg-slate-50 hover:bg-white p-5 rounded-xl border border-slate-200 transition-all group-hover/card:border-blue-300 group-hover/card:shadow-md h-full flex flex-col justify-between">
                 <div>
                   <div className="text-blue-800 text-xs sm:text-sm font-bold mb-2">STEP 4: ドメイン応用・音響信号処理</div>
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-700 transition-colors">水中音響・ソナー技術入門</h3>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover/card:text-blue-700 transition-colors">水中音響・ソナー技術入門</h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     波の物理、FFT、LOFAR・DEMON信号処理など、C++の高速計算力を活かす水中音響工学の世界を探求。
                   </p>
@@ -226,7 +235,10 @@ export default function TopPage() {
             </a>
           </div>
         </div>
-      </div>
+      </details>
+
+      {/* メルマガ＆開発自動化教材セクション */}
+      <NewsletterSection />
 
     </div>
   );
@@ -240,8 +252,8 @@ function AutomationCard({ icon, title, tech, description }: { icon: React.ReactN
           {icon}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="text-base sm:text-xl font-bold text-slate-900 truncate">{title}</h3>
-          <span className="text-[10px] sm:text-xs font-bold text-cyan-900 bg-cyan-100 border border-cyan-200 px-2 py-0.5 sm:py-1 rounded inline-block mt-0.5">{tech}</span>
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">{title}</h3>
+          <span className="text-xs font-bold text-cyan-900 bg-cyan-100 border border-cyan-200 px-2 py-0.5 rounded inline-block mt-1">{tech}</span>
         </div>
       </div>
       <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">

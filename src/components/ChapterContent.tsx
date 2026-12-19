@@ -168,9 +168,12 @@ export default function ChapterContent() {
     Term: (props: any) => <TermTooltip {...props} />,
     RelatedLab: (props: any) => <RelatedLab {...props} />,
     table: (props: any) => (
-      <div className="not-prose overflow-x-auto my-6 border border-slate-200 rounded-xl shadow-sm bg-white">
+      <div className="not-prose w-full max-w-full overflow-x-auto my-6 border border-slate-200 rounded-xl shadow-sm bg-white">
         <table className="w-full border-collapse text-left text-xs sm:text-sm m-0" {...props} />
       </div>
+    ),
+    pre: (props: any) => (
+      <pre className="w-full max-w-full overflow-x-auto rounded-xl p-4" {...props} />
     ),
     thead: (props: any) => (
       <thead className="bg-slate-100 border-b border-slate-200 text-slate-900 font-bold" {...props} />
@@ -198,11 +201,11 @@ export default function ChapterContent() {
   };
 
   return (
-    <div className="p-4 sm:p-6 md:p-12 max-w-[1600px] mx-auto space-y-6 sm:space-y-8 pb-32">
+    <div className="w-full min-w-0 shrink-0 p-4 sm:p-6 md:p-8 max-w-[1600px] mx-auto space-y-5 sm:space-y-6 pb-16 overflow-x-clip">
       
       {/* Chapter Title Block (Dynamic via MDX Meta) */}
       <div className="bg-white/95 border border-sky-200/80 rounded-xl p-4 sm:p-6 shadow-sm">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
           <span className="bg-cyan-100 text-cyan-900 border border-cyan-300 px-2.5 sm:px-3 py-1 rounded text-xs font-bold flex items-center gap-1.5 shadow-sm">
             <Shield size={14} className="text-cyan-700" /> Chap {meta.chapterId}
           </span>
@@ -211,7 +214,7 @@ export default function ChapterContent() {
           </span>
         </div>
         
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-3 leading-tight tracking-tight">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-3 leading-tight tracking-tight" style={{ wordBreak: 'auto-phrase' }}>
           第{meta.chapterId}章：{meta.title}
         </h1>
         <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
@@ -226,56 +229,65 @@ export default function ChapterContent() {
         )}
       </div>
 
-      {/* 【HIGH-1】GitHub Code Snapshot Card */}
-      <div className="bg-gradient-to-r from-sky-50 via-white to-sky-50 border border-sky-200 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
-        <div className="space-y-1.5 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="bg-slate-100 text-slate-800 border border-slate-300 text-[11px] font-mono px-2 py-0.5 rounded font-bold flex items-center gap-1.5">
+      {/* 【HIGH-1】GitHub Code Snapshot Card（折りたたみ） */}
+      <details className="bg-gradient-to-r from-sky-50 via-white to-sky-50 border border-sky-200 rounded-xl p-3.5 sm:p-4 shadow-sm group">
+        <summary className="cursor-pointer list-none select-none flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="bg-slate-100 text-slate-800 border border-slate-300 text-xs font-mono px-2 py-0.5 rounded font-bold inline-flex items-center gap-1.5">
               <GitBranch size={12} className="text-cyan-600" />
               chapter-{snapshotChapterStr}
             </span>
-            <span className="text-xs text-cyan-800 font-bold">公式コードスナップショット</span>
-          </div>
-          <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-            <FolderGit2 size={16} className="text-cyan-600 shrink-0" />
-            第{meta.chapterId}章の開始コード・完成状態はこちら（GitHub）
-          </h3>
-          <p className="text-xs text-slate-700 leading-relaxed">
-            CMakeLists.txt や Dockerfile のタイポで動かなくなった場合も安心。この章の完成状態コードをGitHubで閲覧、またはクローンしてそのまま再開できます。
-          </p>
-          <div className="pt-1 flex flex-wrap items-center gap-2">
-            <code className="text-[11px] bg-slate-100 px-2 py-1 rounded border border-slate-300 font-mono text-cyan-900 select-all font-bold">
-              git checkout chapter-{snapshotChapterStr}
-            </code>
-            <span className="text-[11px] text-slate-600">または snapshots/chapter-{snapshotChapterStr}/ を参照</span>
-          </div>
-        </div>
-        <a
-          href={`https://github.com/genki113355-tm/shirokuma-automation-lab/tree/master/snapshots/chapter-${snapshotChapterStr}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`GitHubで第${meta.chapterId}章のコードスナップショットを開く`}
-          className="shrink-0 bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-sm cursor-pointer group"
-        >
-          <ExternalLink size={14} className="group-hover:translate-x-0.5 transition-transform" />
-          <span>GitHubでコードを見る</span>
-        </a>
-      </div>
-
-      {/* 【HIGH-2】Prerequisites Checklist */}
-      {currentPrerequisites && (
-        <div className="bg-white/95 border border-sky-200/80 rounded-xl p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between gap-2 mb-3">
-            <div className="flex items-center gap-2">
-              <CheckSquare size={16} className="text-cyan-600" />
-              <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                📋 {currentPrerequisites.title}（チェックリスト）
-              </h3>
-            </div>
-            <span className="text-[11px] text-slate-600 hidden sm:inline">
-              ※クリックでチェック可能。専門用語はホバーで解説表示
+            <span className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <FolderGit2 size={15} className="text-cyan-600 shrink-0" />
+              第{meta.chapterId}章 公式コードスナップショット（GitHub）
             </span>
           </div>
+          <span className="text-xs font-bold text-cyan-800 bg-white px-2.5 py-1 rounded-lg border border-sky-200 inline-flex items-center gap-1 shrink-0">
+            <span>開く</span>
+            <span className="group-open:rotate-180 transition-transform">▼</span>
+          </span>
+        </summary>
+        <div className="mt-3 pt-3 border-t border-sky-200/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="space-y-1.5 flex-1">
+            <p className="text-xs text-slate-700 leading-relaxed">
+              CMakeLists.txt や Dockerfile のタイポで動かなくなった場合も安心。この章の完成状態コードをGitHubで閲覧、またはクローンしてそのまま再開できます。
+            </p>
+            <div className="pt-1 flex flex-wrap items-center gap-2">
+              <code className="text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300 font-mono text-cyan-900 select-all font-bold">
+                git checkout chapter-{snapshotChapterStr}
+              </code>
+              <span className="text-xs text-slate-600">または snapshots/chapter-{snapshotChapterStr}/ を参照</span>
+            </div>
+          </div>
+          <a
+            href={`https://github.com/genki113355-tm/shirokuma-automation-lab/tree/master/snapshots/chapter-${snapshotChapterStr}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`GitHubで第${meta.chapterId}章のコードスナップショットを開く`}
+            className="shrink-0 bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-sm cursor-pointer group/btn"
+          >
+            <ExternalLink size={14} className="group-hover/btn:translate-x-0.5 transition-transform" />
+            <span>GitHubでコードを見る</span>
+          </a>
+        </div>
+      </details>
+
+      {/* 【HIGH-2】Prerequisites Checklist（折りたたみ） */}
+      {currentPrerequisites && (
+        <details className="bg-white/95 border border-sky-200/80 rounded-xl p-3.5 sm:p-4 shadow-sm group">
+          <summary className="cursor-pointer list-none select-none flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <CheckSquare size={16} className="text-cyan-600 shrink-0" />
+              <span className="text-xs sm:text-sm font-bold text-slate-900">
+                📋 {currentPrerequisites.title}（チェックリスト）
+              </span>
+            </div>
+            <span className="text-xs font-bold text-cyan-800 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200 inline-flex items-center gap-1 shrink-0">
+              <span>確認する</span>
+              <span className="group-open:rotate-180 transition-transform">▼</span>
+            </span>
+          </summary>
+          <div className="mt-3 pt-3 border-t border-slate-100">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
             {currentPrerequisites.items.map((item, idx) => {
               const isChecked = checkedItems[idx] || false;
@@ -310,7 +322,8 @@ export default function ChapterContent() {
               );
             })}
           </div>
-        </div>
+          </div>
+        </details>
       )}
 
       {/* Highlight Bar (Dynamic via MDX Meta) */}
@@ -337,7 +350,7 @@ export default function ChapterContent() {
       <hr className="border-slate-200 my-6 sm:my-10" />
 
       {/* MDX Content Rendered via @tailwindcss/typography */}
-      <div className="prose prose-slate max-w-none overflow-x-hidden break-words
+      <div className="prose prose-slate w-full max-w-full min-w-0 overflow-x-clip break-words
                       prose-headings:text-slate-900 prose-headings:font-bold prose-headings:border-b prose-headings:border-sky-200/80 prose-headings:pb-2 prose-headings:mt-8 sm:prose-headings:mt-10
                       prose-p:text-slate-700 prose-p:leading-relaxed 
                       prose-pre:overflow-x-auto prose-pre:max-w-full prose-pre:bg-[#0d1117] prose-pre:text-slate-100
@@ -442,7 +455,7 @@ export default function ChapterContent() {
                     <span className="text-xs font-bold text-cyan-800 flex items-center gap-1.5">
                       <BookOpen size={14} /> 【付録1】GoogleTest 逆引きリファレンス
                     </span>
-                    <span className="text-[10px] bg-cyan-100 text-cyan-900 border border-cyan-300 px-2 py-0.5 rounded font-mono font-bold">
+                    <span className="text-xs bg-cyan-100 text-cyan-900 border border-cyan-300 px-2 py-0.5 rounded font-mono font-bold">
                       単体テスト網羅
                     </span>
                   </div>
@@ -467,7 +480,7 @@ export default function ChapterContent() {
                     <span className="text-xs font-bold text-teal-800 flex items-center gap-1.5">
                       <BookOpen size={14} /> 【付録2】CTest 実践リファレンス
                     </span>
-                    <span className="text-[10px] bg-teal-100 text-teal-900 border border-teal-300 px-2 py-0.5 rounded font-mono font-bold">
+                    <span className="text-xs bg-teal-100 text-teal-900 border border-teal-300 px-2 py-0.5 rounded font-mono font-bold">
                       テストランナー
                     </span>
                   </div>
@@ -504,10 +517,8 @@ export default function ChapterContent() {
               </p>
             </div>
             <a
-              href="https://shirokuma-tech.jp/qt/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Qt×C++ラボ（外部サイト）を開く"
+              href="/qt/"
+              aria-label="Qt×C++ラボを開く"
               className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-sm whitespace-nowrap shadow-md transition transform hover:scale-105 active:scale-95 flex items-center gap-2 flex-shrink-0 relative z-10 cursor-pointer"
             >
               <span>Qt×C++ラボへ進む</span>

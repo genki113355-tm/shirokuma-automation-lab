@@ -39,15 +39,17 @@ function App() {
             
             <Header toggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)} />
             
-            <main className="flex-1 overflow-y-auto pb-20 relative z-0 flex flex-col">
-              <Suspense fallback={<PageLoader />}>
-                <Routes>
-                  <Route path="/" element={<TopPage />} />
-                  <Route path="/chapter/:id" element={<ChapterContent />} />
-                  <Route path="/appendix/:id" element={<AppendixContent />} />
-                </Routes>
-                <CodeLab />
-              </Suspense>
+            <main className="flex-1 min-w-0 w-full overflow-y-auto overflow-x-hidden relative z-0 flex flex-col justify-between">
+              <div className="flex-none w-full min-w-0">
+                <Suspense fallback={<PageLoader />}>
+                  <Routes>
+                    <Route path="/" element={<TopPage />} />
+                    <Route path="/chapter/:id" element={<ChapterContent />} />
+                    <Route path="/appendix/:id" element={<AppendixContent />} />
+                  </Routes>
+                  <CodeLab />
+                </Suspense>
+              </div>
               <Footer />
             </main>
           </div>

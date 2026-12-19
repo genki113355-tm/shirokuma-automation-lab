@@ -41,7 +41,7 @@ export default function RelatedLab({ target, title, description, url, badge }: R
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
         <div className="space-y-2 flex-1">
           <div className="flex items-center gap-2">
-            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 ${themeClasses.badgeBg}`}>
+            <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 ${themeClasses.badgeBg}`}>
               <Layers size={12} />
               {badge || defaultBadge}
             </span>
@@ -56,9 +56,8 @@ export default function RelatedLab({ target, title, description, url, badge }: R
         </div>
         <a
           href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${title}（外部ラボサイト）を開く`}
+          {...(url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          aria-label={`${title}を開く`}
           className={`shrink-0 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-md transition-transform hover:scale-105 active:scale-95 cursor-pointer ${themeClasses.btnBg}`}
         >
           <span>関連ラボで学ぶ</span>

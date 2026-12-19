@@ -128,15 +128,15 @@ const SISTER_SITES_HTML = `
     <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
       <li>
         🔹 <strong>C++のコア設計とオブジェクト指向を深く学ぶなら：</strong><br/>
-        <a href="https://www.shirokuma-cpp.jp/" rel="noopener" style="color: #38bdf8; text-decoration: none;">シロクマC++ラボ</a>
+        <a href="https://shirokuma-tech.jp/cpp/" rel="noopener" style="color: #38bdf8; text-decoration: none;">シロクマC++ラボ</a>
       </li>
       <li>
         🔹 <strong>C++を用いたLinux向けリアルタイム計器・GUI開発を学ぶなら：</strong><br/>
-        <a href="https://shirokuma-qt-cpp.jp/" rel="noopener" style="color: #34d399; text-decoration: none;">シロクマQt×C++ラボ</a>
+        <a href="https://shirokuma-tech.jp/qt/" rel="noopener" style="color: #34d399; text-decoration: none;">シロクマQt×C++ラボ</a>
       </li>
       <li>
         🔹 <strong>C++の計算能力を活かした音波・信号処理（ドメイン知識）を学ぶなら：</strong><br/>
-        <a href="https://sonar-guide.jp/" rel="noopener" style="color: #60a5fa; text-decoration: none;">水中音響・ソナー技術入門</a>
+        <a href="https://shirokuma-tech.jp/sonar/" rel="noopener" style="color: #60a5fa; text-decoration: none;">水中音響・ソナー技術入門</a>
       </li>
     </ul>
   </footer>
@@ -192,19 +192,19 @@ async function generateSEO() {
         <h2 style="font-size: 22px; color: #ffffff; margin-bottom: 16px;">📚 全12章カリキュラム一覧</h2>
         <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #cbd5e1; font-size: 15px;">
           ${PAGES.filter(p => p.path.startsWith('chapter/')).map(p => `
-            <li><a href="/${p.path}" style="color: #38bdf8; text-decoration: none;"><strong>${p.heading}</strong></a> - ${p.desc}</li>
+            <li><a href="/auto/${p.path}/" style="color: #38bdf8; text-decoration: none;"><strong>${p.heading}</strong></a> - ${p.desc}</li>
           `).join('')}
         </ol>
 
         <h2 style="font-size: 22px; color: #ffffff; margin-top: 30px; margin-bottom: 16px;">📖 付録・逆引き実践リファレンス</h2>
         <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #cbd5e1; font-size: 15px;">
           ${PAGES.filter(p => p.path.startsWith('appendix/')).map(p => `
-            <li><a href="/${p.path}" style="color: #38bdf8; text-decoration: none;"><strong>${p.heading}</strong></a> - ${p.desc}</li>
+            <li><a href="/auto/${p.path}/" style="color: #38bdf8; text-decoration: none;"><strong>${p.heading}</strong></a> - ${p.desc}</li>
           `).join('')}
         </ul>
 
         <div style="margin-top: 30px;">
-          <a href="/chapter/1" style="display: inline-block; padding: 12px 24px; background: #06b6d4; color: #0f172a; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px;">第1章から学習を開始する ➔</a>
+          <a href="/auto/chapter/1/" style="display: inline-block; padding: 12px 24px; background: #06b6d4; color: #0f172a; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px;">第1章から学習を開始する ➔</a>
         </div>
 
         ${SISTER_SITES_HTML}
@@ -232,7 +232,7 @@ async function generateSEO() {
     const pageDir = path.join(distDir, ...page.path.split('/'));
     fs.mkdirSync(pageDir, { recursive: true });
 
-    const pageUrl = `${baseUrl}/${page.path}`;
+    const pageUrl = `${baseUrl}/${page.path}/`;
 
     // 構造化データ (JSON-LD)
     const pageJsonLd = {
@@ -291,7 +291,7 @@ async function generateSEO() {
         <div style="background: #164e63; padding: 20px; border-radius: 12px; border: 1px solid #06b6d4;">
           <h2 style="font-size: 20px; color: #22d3ee; margin-top: 0;">🚀 C++開発自動化ラボ</h2>
           <p style="color: #cbd5e1;">JavaScriptを有効にすると、C++の擬似ビルドやテストを体験できる「コード実行ラボ」等のインタラクティブ機能を利用できます。</p>
-          <p><a href="/lab" style="display: inline-block; padding: 10px 20px; background: #0891b2; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">コード実行ラボを起動</a></p>
+          <p><a href="/auto/lab/" style="display: inline-block; padding: 10px 20px; background: #0891b2; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">コード実行ラボを起動</a></p>
         </div>
 
         ${SISTER_SITES_HTML}
@@ -370,7 +370,7 @@ async function generateSEO() {
   const today = new Date().toISOString().split('T')[0];
   const sitemapUrls = [
     `  <url>\n    <loc>${baseUrl}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
-    ...PAGES.map((p) => `  <url>\n    <loc>${baseUrl}/${p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
+    ...PAGES.map((p) => `  <url>\n    <loc>${baseUrl}/${p.path}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
   ].join('\n');
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>`;
