@@ -127,15 +127,15 @@ const SISTER_SITES_HTML = `
     </p>
     <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
       <li>
-        🔹 <strong>C++のコア設計とオブジェクト指向を深く学ぶなら：</strong><br/>
+        <strong>C++のコア設計とオブジェクト指向を深く学ぶなら：</strong><br/>
         <a href="https://shirokuma-tech.jp/cpp/" rel="noopener" style="color: #38bdf8; text-decoration: none;">シロクマC++ラボ</a>
       </li>
       <li>
-        🔹 <strong>C++を用いたLinux向けリアルタイム計器・GUI開発を学ぶなら：</strong><br/>
+        <strong>C++を用いたLinux向けリアルタイム計器・GUI開発を学ぶなら：</strong><br/>
         <a href="https://shirokuma-tech.jp/qt/" rel="noopener" style="color: #34d399; text-decoration: none;">シロクマQt×C++ラボ</a>
       </li>
       <li>
-        🔹 <strong>C++の計算能力を活かした音波・信号処理（ドメイン知識）を学ぶなら：</strong><br/>
+        <strong>C++の計算能力を活かした音波・信号処理（ドメイン知識）を学ぶなら：</strong><br/>
         <a href="https://shirokuma-tech.jp/sonar/" rel="noopener" style="color: #60a5fa; text-decoration: none;">水中音響・ソナー技術入門</a>
       </li>
     </ul>
@@ -185,18 +185,18 @@ async function generateSEO() {
         <p style="font-size: 16px; color: #94a3b8; margin-bottom: 24px;">${siteDesc}</p>
         
         <div style="background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #334155;">
-          <h2 style="font-size: 20px; color: #f59e0b; margin-top: 0;">🎯 MISSION: テストの全自動化</h2>
+          <h2 style="font-size: 20px; color: #f59e0b; margin-top: 0;">MISSION: テストの全自動化</h2>
           <p style="color: #cbd5e1; margin-bottom: 0;">「このプロジェクトのテストを毎回手動で実行するのをやめたい」――手動ビルド ➔ CMake ➔ 自動テスト ➔ ASan ➔ Docker ➔ GitHub Actions による完全自動CI/CDのワークフローを構築せよ。</p>
         </div>
 
-        <h2 style="font-size: 22px; color: #ffffff; margin-bottom: 16px;">📚 全12章カリキュラム一覧</h2>
+        <h2 style="font-size: 22px; color: #ffffff; margin-bottom: 16px;">全12章カリキュラム一覧</h2>
         <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #cbd5e1; font-size: 15px;">
           ${PAGES.filter(p => p.path.startsWith('chapter/')).map(p => `
             <li><a href="/auto/${p.path}/" style="color: #38bdf8; text-decoration: none;"><strong>${p.heading}</strong></a> - ${p.desc}</li>
           `).join('')}
         </ol>
 
-        <h2 style="font-size: 22px; color: #ffffff; margin-top: 30px; margin-bottom: 16px;">📖 付録・逆引き実践リファレンス</h2>
+        <h2 style="font-size: 22px; color: #ffffff; margin-top: 30px; margin-bottom: 16px;">付録・逆引き実践リファレンス</h2>
         <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #cbd5e1; font-size: 15px;">
           ${PAGES.filter(p => p.path.startsWith('appendix/')).map(p => `
             <li><a href="/auto/${p.path}/" style="color: #38bdf8; text-decoration: none;"><strong>${p.heading}</strong></a> - ${p.desc}</li>
@@ -283,13 +283,13 @@ async function generateSEO() {
     const initialContent = `
       <div style="max-width: 900px; margin: 40px auto; padding: 20px; font-family: sans-serif; line-height: 1.6; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/" style="color: #22d3ee; text-decoration: none;">🏠 TOP</a> / <span>${page.heading}</span>
+          <a href="/" style="color: #22d3ee; text-decoration: none;">TOP</a> / <span>${page.heading}</span>
         </nav>
         <h1 style="font-size: 28px; margin-bottom: 12px; color: #ffffff;">${page.heading}</h1>
         <p style="font-size: 16px; color: #94a3b8; margin-bottom: 30px;">${page.content}</p>
         
         <div style="background: #164e63; padding: 20px; border-radius: 12px; border: 1px solid #06b6d4;">
-          <h2 style="font-size: 20px; color: #22d3ee; margin-top: 0;">🚀 C++開発自動化ラボ</h2>
+          <h2 style="font-size: 20px; color: #22d3ee; margin-top: 0;">C++開発自動化ラボ</h2>
           <p style="color: #cbd5e1;">JavaScriptを有効にすると、C++の擬似ビルドやテストを体験できる「コード実行ラボ」等のインタラクティブ機能を利用できます。</p>
           <p><a href="/auto/lab/" style="display: inline-block; padding: 10px 20px; background: #0891b2; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">コード実行ラボを起動</a></p>
         </div>

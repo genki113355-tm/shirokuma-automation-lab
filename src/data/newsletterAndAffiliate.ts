@@ -54,8 +54,8 @@ export const AUTO_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: '専門コミュニティ 著',
     publisher: '技術評論社',
     category: 'ビルド自動化',
-    tag: '👑 Makefileの苦痛から解放される現代標準',
-    icon: '📘',
+    tag: 'Makefileの苦痛から解放される現代標準',
+    icon: '',
     isbnOrKeyword: '実践 CMake プログラミング',
     priceHint: '定価 ¥3,500 前後',
     description:
@@ -69,7 +69,7 @@ export const AUTO_RECOMMENDED_PRODUCTS: BookItem[] = [
     publisher: 'インプレス',
     category: 'コンテナ・CI/CD',
     tag: '「手動テスト」を完全自動化するインフラ論',
-    icon: '📕',
+    icon: '',
     isbnOrKeyword: 'Docker GitHub Actions CI CD 入門',
     priceHint: '定価 ¥3,200 前後',
     description:
@@ -82,8 +82,8 @@ export const AUTO_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: 'Brian Okken 著',
     publisher: 'オライリー・ジャパン',
     category: 'テスト駆動開発',
-    tag: '🛠 組込みログ解析・E2Eテストに最適',
-    icon: '📙',
+    tag: '組込みログ解析・E2Eテストに最適',
+    icon: '',
     isbnOrKeyword: 'テスト駆動 Python pytest オライリー',
     priceHint: '定価 ¥3,300 前後',
     description:
@@ -158,7 +158,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     trackingPixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
     officialAnchorText: '長期保証付きで常時400種4000台の中古PCを販売【PC WRAP】',
     a8ProgramId: 's00000022569001',
-    icon: '💻',
+    icon: '',
     recommendPoint: 'メイン機を汚さずビルド・テスト実験を繰り返せる検証用サブ機はエンジニアの強い味方じゃ！'
   },
   {
@@ -186,7 +186,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
     officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
     a8ProgramId: 's00000027126001',
-    icon: '🎧',
+    icon: '',
     recommendPoint: '手を動かさない通勤時間も設計原則やキャリア書籍の聴講に充てられるノーリスク体験じゃ！'
   },
   {
@@ -200,7 +200,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGNCK+H9LBM+5UK0+5YJRM',
     officialAnchorText: 'IT業界特化！未経験に徹底的に寄り添う伴走型転職支援サービス【キャリアカンパニー】',
     a8ProgramId: 's00000027288001',
-    icon: '💼',
+    icon: '',
     recommendPoint: '単体テスト・GoogleTest・CI/CDを理解している人材は開発/QAどちらでも重宝されるぞ！'
   },
   {
@@ -214,7 +214,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     trackingPixelUrl: 'https://www15.a8.net/0.gif?a8mat=4BACLI+D8W8C2+5B0Y+I0D1U',
     officialAnchorText: 'TechGO（テックゴー）ハイクラスに届くエンジニア転職',
     a8ProgramId: 's00000024757003',
-    icon: '🚀',
+    icon: '',
     recommendPoint: '品質保証と自動ビルドの設計力はテック企業での評価が非常に高い領域なのじゃ！'
   },
   {
@@ -226,7 +226,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     priceNote: '楽天お買い物マラソン・ポイント最大利用',
     linkUrl: A8_RAKUTEN_TOP_URL,
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
-    icon: '🛒',
+    icon: '',
     recommendPoint: 'ビルド時間を短縮する大容量メモリや超高速NVMe SSDも楽天ポイントでお得にゲットじゃ！'
   }
 ];

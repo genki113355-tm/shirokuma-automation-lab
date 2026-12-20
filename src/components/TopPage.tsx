@@ -44,7 +44,7 @@ export default function TopPage() {
               to="/chapter/1"
               className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base shadow-lg shadow-cyan-600/25 transition-all hover:-translate-y-0.5 active:scale-95"
             >
-              <span>🚀 第1章から学ぶ（無料）</span>
+              <span>第1章から学ぶ（無料）</span>
               <ArrowRight size={18} />
             </Link>
             <button
@@ -148,7 +148,7 @@ export default function TopPage() {
         <div className="mt-8 bg-gradient-to-r from-sky-50 via-cyan-50 to-white border border-sky-300 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
           <div className="space-y-2 text-center md:text-left">
             <span className="bg-cyan-100 text-cyan-900 border border-cyan-300 text-xs px-2.5 py-0.5 rounded-full font-bold">
-              📚 開発者向け逆引き実践ガイド
+              開発者向け逆引き実践ガイド
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center justify-center md:justify-start gap-2">
               <BookOpen className="text-cyan-600" size={24} />
@@ -261,14 +261,14 @@ export default function TopPage() {
       {/* 関連技術コラム（CMake・Git・文字コード・Tera Term） */}
       <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 className="text-sm sm:text-base font-extrabold text-emerald-950">📝 あわせて読める実務エラー解決コラム（/column/）</h3>
+          <h3 className="text-sm sm:text-base font-extrabold text-emerald-950">あわせて読める実務エラー解決コラム（/column/）</h3>
           <a href="/column/#cat=devtools" className="text-xs font-bold text-emerald-700 hover:underline">一覧を見る →</a>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <a href="/column/cmake-target-link-libraries-modern/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">⚙️ モダンCMake：PUBLIC / PRIVATE / INTERFACE 設計 →</a>
-          <a href="/column/git-rebase-vs-merge-conflict/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">🔀 git merge vs rebase 違いと安全コンフリクト解消 →</a>
-          <a href="/column/utf8-bom-garbled-shift-jis/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">🔤 UTF-8 BOMあり/なし違いと文字化け対策比較 →</a>
-          <a href="/column/teraterm-serial-baudrate-garbled-log/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">💻 Tera Term シリアル文字化け4原因と自動ログ設定 →</a>
+          <a href="/column/cmake-target-link-libraries-modern/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">モダンCMake：PUBLIC / PRIVATE / INTERFACE 設計 →</a>
+          <a href="/column/git-rebase-vs-merge-conflict/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">git merge vs rebase 違いと安全コンフリクト解消 →</a>
+          <a href="/column/utf8-bom-garbled-shift-jis/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">UTF-8 BOMあり/なし違いと文字化け対策比較 →</a>
+          <a href="/column/teraterm-serial-baudrate-garbled-log/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">Tera Term シリアル文字化け4原因と自動ログ設定 →</a>
         </div>
       </div>
 

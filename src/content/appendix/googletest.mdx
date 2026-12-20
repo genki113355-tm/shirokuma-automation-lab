@@ -30,7 +30,7 @@ GoogleTestのアサーション（合否判定マクロ）には、すべて **`
 | **`EXPECT_*`** | **非致命的エラー（テストを続行）**<br/>失敗を記録するが、**その関数の後続の検証コードも最後まで実行する**。 | **原則としてこちらを標準使用する**。<br/>1回のテスト実行で「何箇所失敗したか」をすべて把握できるため。 |
 | **`ASSERT_*`** | **致命的エラー（テストを即座中断）**<br/>失敗した瞬間に**現在のテスト関数を即座に `return` し、以降の処理を打ち切る**。 | **失敗したら後続コードがクラッシュ（SEGV）する場合**。<br/>（例：ポインタのNULLチェック、配列のサイズチェック等） |
 
-### 💡 典型的な使い分けコード例
+### 典型的な使い分けコード例
 
 ```cpp
 TEST(SonarBufferTest, SafeProcessing) {
@@ -48,7 +48,7 @@ TEST(SonarBufferTest, SafeProcessing) {
 }
 ```
 
-> 💬 **カスタムエラーメッセージ（ストリーム演算子 `<<`）**  
+> **カスタムエラーメッセージ（ストリーム演算子 `<<`）** 
 > 上の例のように、アサーションの末尾に `<<` でメッセージを連結すると、テスト失敗時に原因究明の手がかり（変数の中身など）を一緒に出力できます。  
 > `EXPECT_EQ(result, expected) << "失敗したインデックス i = " << i;`
 
@@ -114,7 +114,7 @@ EXPECT_ANY_THROW(filter.ProcessCorruptedPacket());
 複数のテストで「同じオブジェクトの生成」「ファイルのオープン」「共通パラメータの初期化」を毎回コピペしていませんか？  
 **テストフィクスチャ（Test Fixture）** を使えば、テストの前処理と後処理を1箇所に集約できます。
 
-### 🏢 仕組み：`::testing::Test` を継承する
+### 仕組み：`::testing::Test` を継承する
 
 ```cpp
 #include <gtest/gtest.h>
@@ -151,7 +151,7 @@ TEST_F(SonarProcessorTest, GainAdjustment) {
 }
 ```
 
-> ⚠️ **注意: 各テストは完全に独立して実行される**  
+> **注意: 各テストは完全に独立して実行される** 
 > `TEST_F` ごとにフィクスチャクラスの新しいインスタンスが生成され、`SetUp()` ➔ `テスト本文` ➔ `TearDown()` の順で実行されます。  
 > したがって、テストAで `processor` の状態を変更しても、テストBには一切影響（副作用）を与えません。
 
@@ -209,7 +209,7 @@ INSTANTIATE_TEST_SUITE_P(
 
 GoogleTestでビルドされたバイナリ（`sonar_test` など）は、コマンドライン引数で自在に実行挙動をコントロールできます。実務でのデバッグスピードが劇的に跳ね上がる主要フラグです。
 
-### 🎯 ① 特定のテストだけ実行する（`--gtest_filter`）
+### ① 特定のテストだけ実行する（`--gtest_filter`）
 プロジェクト全体に数百個のテストがある時、関係のないテストまで毎回走らせるのは時間の無駄です。
 
 ```bash
@@ -226,7 +226,7 @@ GoogleTestでビルドされたバイナリ（`sonar_test` など）は、コマ
 ./build/tests/sonar_test --gtest_filter="-*SlowTest*"
 ```
 
-### 🔁 ② 不安定なテスト（Flaky Test）を炙り出す（`--gtest_repeat`）
+### ② 不安定なテスト（Flaky Test）を炙り出す（`--gtest_repeat`）
 「たまにしか落ちない」マルチスレッドやタイミング依存のバグを見つけるのに必須です。
 
 ```bash
@@ -237,14 +237,14 @@ GoogleTestでビルドされたバイナリ（`sonar_test` など）は、コマ
 ./build/tests/sonar_test --gtest_repeat=1000 --gtest_break_on_failure
 ```
 
-### 🐛 ③ 失敗時にデバッガで即ブレーク（`--gtest_break_on_failure`）
+### ③ 失敗時にデバッガで即ブレーク（`--gtest_break_on_failure`）
 GDBやLLDBと併用する際、テストが落ちた瞬間のコールスタックを捕捉できます。
 
 ```bash
 gdb --args ./build/tests/sonar_test --gtest_break_on_failure
 ```
 
-### 📄 ④ CI連携用の機械可読レポート出力（`--gtest_output`）
+### ④ CI連携用の機械可読レポート出力（`--gtest_output`）
 GitHub ActionsやJenkinsなどのCIツールに合否レポートを渡す標準形式です。
 
 ```bash

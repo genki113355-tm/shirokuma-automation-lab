@@ -20,7 +20,7 @@ export const NewsletterSection: React.FC = () => {
         <div className="flex items-center gap-2 flex-wrap">
           <HelpCircle className="w-4 h-4 text-amber-600 shrink-0" />
           <span className="text-sm sm:text-base font-black text-slate-900 font-mono">
-            📚 学習補助サポート ＆ 推奨開発自動化・CI/CD教材
+            学習補助サポート ＆ 推奨開発自動化・CI/CD教材
           </span>
         </div>
         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200 shrink-0 self-start sm:self-auto">
@@ -108,7 +108,7 @@ export const NewsletterSection: React.FC = () => {
                     {service.description}
                   </p>
                   <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-700">
-                    <span className="font-bold block text-xs text-slate-800 mb-0.5">💡 推奨ポイント:</span>
+                    <span className="font-bold block text-xs text-slate-800 mb-0.5">推奨ポイント:</span>
                     {service.recommendPoint}
                   </div>
                 </div>

@@ -67,7 +67,7 @@ export const meta = {
 
 ## 3. 実務で役立つ `ctest` コマンド実践レシピ
 
-### 🎯 ① 特定の機能テストだけピンポイント実行する
+### ① 特定の機能テストだけピンポイント実行する
 テストが数百件ある時、修正したモジュールだけを高速に回します。
 
 ```bash
@@ -89,7 +89,7 @@ ctest --test-dir build -E Integration
 ctest --test-dir build -j 8 --output-on-failure
 ```
 
-### 🔁 ③ たまにしか落ちない Flaky Test を見つけ出す
+### ③ たまにしか落ちない Flaky Test を見つけ出す
 タイミング依存やマルチスレッド競合で「10回に1回だけ落ちるバグ」を検出します。
 
 ```bash

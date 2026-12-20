@@ -829,7 +829,7 @@ export default function CodeLab() {
         addLog('system', (
           <div className="mt-4 p-4 bg-sky-50/95 border-2 border-sky-300 rounded-2xl rounded-tl-none relative shadow-md ml-4 animate-fade-in">
             <div className="absolute -top-5 -left-5 text-4xl drop-shadow-md">
-              🐻‍❄️
+             
             </div>
             <div className="font-bold text-cyan-950 mb-2">
               シロクマ先生の解説
@@ -868,7 +868,7 @@ export default function CodeLab() {
     } else if (currentStep && !isStandardCommand) {
       addLog('error', (
         <div className="text-yellow-400 mt-2">
-          ⚠️ 現在のステップの目標と異なります。<br/>
+          現在のステップの目標と異なります。<br/>
           <span className="text-yellow-200">指示: <code className="bg-black/60 text-yellow-300 px-1.5 py-0.5 rounded border border-yellow-500/40">{currentStep.command}</code> と入力してトレースを進めてください。</span>
         </div>
       ));
@@ -956,7 +956,7 @@ export default function CodeLab() {
               aria-label="前提知識・用語早わかり事典を開く"
               className="flex items-center gap-2 bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-300 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs cursor-pointer"
             >
-              <BookOpen size={14} /> 💡 前提知識・用語早わかり事典
+              <BookOpen size={14} /> 前提知識・用語早わかり事典
             </button>
           </div>
 
@@ -1108,7 +1108,7 @@ export default function CodeLab() {
                   </div>
                   <div className="text-xs text-slate-200 font-mono flex items-center gap-2">
                     <span className="bg-cyan-900/60 text-cyan-300 border border-cyan-500/60 px-2.5 py-0.5 rounded text-xs font-bold">
-                      🎯 {activeScenario?.chapterRef}実践ミッション
+                      {activeScenario?.chapterRef}実践ミッション
                     </span>
                     <span className="text-slate-100 font-bold hidden sm:inline">{activeScenario?.title}</span>
                   </div>
@@ -1150,7 +1150,6 @@ export default function CodeLab() {
               {currentChapter && ![1, 2, 3, 4, 5, 9].includes(currentChapter) && (
                 <div className="bg-amber-950/80 border-b border-amber-500/50 px-4 py-2 text-xs text-amber-200 flex items-center justify-between select-none shrink-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-base">💡</span>
                     <span>現在閲覧中の<strong>【第{currentChapter}章】</strong>の専用ハンズオンは追加準備中です。上記タブから<strong>【第1・2・3・4・5・9章】</strong>の実践ミッションをお試しいただけます。</span>
                   </div>
                 </div>
@@ -1253,7 +1252,7 @@ export default function CodeLab() {
                 <div className="p-4 sm:p-5 border-b border-slate-200 bg-sky-50/80 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <BookOpen size={20} className="text-cyan-700" />
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900">💡 前提知識・主要ツール早わかり事典</h2>
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900">前提知識・主要ツール早わかり事典</h2>
                   </div>
                   <button 
                     onClick={() => setShowGlossary(false)} 

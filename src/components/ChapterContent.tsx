@@ -279,7 +279,7 @@ export default function ChapterContent() {
             <div className="flex items-center gap-2">
               <CheckSquare size={16} className="text-cyan-600 shrink-0" />
               <span className="text-xs sm:text-sm font-bold text-slate-900">
-                📋 {currentPrerequisites.title}（チェックリスト）
+                {currentPrerequisites.title}（チェックリスト）
               </span>
             </div>
             <span className="text-xs font-bold text-cyan-800 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200 inline-flex items-center gap-1 shrink-0">
@@ -407,7 +407,7 @@ export default function ChapterContent() {
               <div className="relative z-10 space-y-2 text-center md:text-left">
                 <div className="flex items-center justify-center md:justify-start gap-2 mb-1">
                   <span className="bg-cyan-100 text-cyan-900 border border-cyan-300 text-xs px-2.5 py-0.5 rounded-full font-bold">
-                    {currentMission ? `🎯 第${meta.chapterId}章 実践ハンズオン` : '🎯 コード実行ラボ（ハンズオン演習）'}
+                    {currentMission ? `第${meta.chapterId}章 実践ハンズオン` : 'コード実行ラボ（ハンズオン演習）'}
                   </span>
                 </div>
                 <h4 className="text-lg sm:text-xl font-black text-slate-900 flex items-center justify-center md:justify-start gap-2">
@@ -436,7 +436,7 @@ export default function ChapterContent() {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-sky-200 pb-5">
               <div className="space-y-1.5">
                 <span className="bg-cyan-100 text-cyan-900 border border-cyan-300 text-xs px-2.5 py-0.5 rounded-full font-bold">
-                  📚 次のステップ：付録リファレンス
+                  次のステップ：付録リファレンス
                 </span>
                 <h4 className="text-xl sm:text-2xl font-black text-slate-900">
                   実務の現場で差がつく！2大付録・逆引き実践リファレンス
@@ -522,7 +522,7 @@ export default function ChapterContent() {
               className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-sm whitespace-nowrap shadow-md transition transform hover:scale-105 active:scale-95 flex items-center gap-2 flex-shrink-0 relative z-10 cursor-pointer"
             >
               <span>Qt×C++ラボへ進む</span>
-              <span>➡️</span>
+              <span>→</span>
             </a>
           </div>
         )}
@@ -534,7 +534,7 @@ export default function ChapterContent() {
               aria-label="全章カリキュラム目次へ戻る" 
               className="text-slate-600 hover:text-cyan-800 text-xs sm:text-sm font-mono flex items-center gap-1 transition-colors font-medium"
             >
-              ⬅ 全章カリキュラム目次へ
+              ← 全章カリキュラム目次へ
             </Link>
             {chapterIdNum > 1 && (
               <Link
@@ -542,7 +542,7 @@ export default function ChapterContent() {
                 aria-label={`第${chapterIdNum - 1}章へ戻る`}
                 className="text-slate-600 hover:text-cyan-800 text-xs sm:text-sm font-mono flex items-center gap-1 transition-colors border-l border-slate-300 pl-3 font-medium"
               >
-                ⬅ 第{chapterIdNum - 1}章
+                ← 第{chapterIdNum - 1}章
               </Link>
             )}
           </div>
@@ -552,7 +552,7 @@ export default function ChapterContent() {
               aria-label={`第${chapterIdNum + 1}章へ進む`}
               className="w-full sm:w-auto justify-center bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-6 sm:px-8 py-3 rounded-lg flex items-center gap-2 transition-all hover:scale-105 shadow-md"
             >
-              第{chapterIdNum + 1}章へ進む ➡
+              第{chapterIdNum + 1}章へ進む
             </Link>
           ) : (
             <Link 
@@ -560,7 +560,7 @@ export default function ChapterContent() {
               aria-label="全12章修了、トップページへ戻る"
               className="w-full sm:w-auto justify-center bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-6 sm:px-8 py-3 rounded-lg flex items-center gap-2 transition-all hover:scale-105 shadow-md"
             >
-              🎉 全12章修了（トップへ）
+              全12章修了（トップへ）
             </Link>
           )}
         </div>

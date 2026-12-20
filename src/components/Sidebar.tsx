@@ -288,7 +288,6 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
         <details className="border border-slate-200 mt-4 bg-slate-50/70 rounded-xl p-3 group">
           <summary className="text-xs font-mono text-cyan-900 font-bold flex items-center justify-between cursor-pointer list-none select-none">
             <span className="flex items-center gap-1.5">
-              <span>🔗</span>
               <span>技術学習エコシステム</span>
             </span>
             <span className="flex items-center gap-1.5">
@@ -307,7 +306,6 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs">🏛️</span>
                   <div className="text-xs font-bold text-cyan-900 group-hover/item:text-cyan-700 leading-snug">
                     総合ポータル
                   </div>

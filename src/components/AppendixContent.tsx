@@ -154,7 +154,7 @@ export default function AppendixContent() {
         <div className="bg-gradient-to-r from-sky-50 via-cyan-50 to-white border border-sky-300 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
           <div className="space-y-2 text-center md:text-left">
             <span className="bg-cyan-100 text-cyan-900 border border-cyan-300 text-xs px-2.5 py-0.5 rounded-full font-bold">
-              🚀 実践ハンズオン＆本編へ
+              実践ハンズオン＆本編へ
             </span>
             <h4 className="text-lg sm:text-xl font-black text-slate-900 flex items-center justify-center md:justify-start gap-2">
               <Zap className="text-cyan-600" size={24} /> 
