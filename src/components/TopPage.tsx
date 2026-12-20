@@ -62,7 +62,7 @@ export default function TopPage() {
         <div className="lg:col-span-5 w-full relative z-10 flex flex-col gap-4 sm:gap-5">
           <div className="bg-white/95 border border-sky-200/80 p-5 rounded-2xl shadow-md relative backdrop-blur-sm">
             <div className="absolute -top-3 left-6 bg-amber-500 text-slate-950 text-xs font-black px-3 py-0.5 rounded-sm shadow-sm tracking-widest">MISSION</div>
-            <p className="text-sm sm:text-base text-slate-900 font-bold mb-2">Q. このプロジェクトのテストを毎回「手動」で実行するのをやめたい。</p>
+            <p className="text-sm sm:text-base text-slate-900 font-bold mb-2">Q. このプロジェクトのテストを毎回<span className="inline-block">「手動」</span>で実行するのをやめたい。</p>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               コードをプッシュした瞬間に、クリーンな環境(Docker)でビルドされ、自動テストとメモリ漏れ検査(ASan)が走り、安全が証明される完全なCI/CDパイプラインを構築せよ。
             </p>

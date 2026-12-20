@@ -45,8 +45,10 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
         {/* Brand */}
       <Link to="/" onClick={closeDrawer} className="p-4 border-b border-sky-200 flex items-center gap-3 hover:bg-sky-50/50 transition-colors">
         <img
-          src="/images/characters/shirokuma_sensei.png"
+          src="/images/characters/shirokuma_sensei.webp"
           alt="シロクマ先生"
+          width={40}
+          height={40}
           className="w-10 h-10 rounded-xl object-cover border-2 border-cyan-400 shadow-sm"
         />
         <div>
@@ -70,7 +72,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
           >
             <div className="flex items-center gap-2">
               <BookOpen size={14} className="text-cyan-600 shrink-0" />
-              <span>【付録1】GoogleTest リファレンス</span>
+              <span>【付録1】GoogleTest 逆引き</span>
             </div>
             <span className="text-xs bg-cyan-100 text-cyan-900 border border-cyan-300 px-1.5 py-0.5 rounded font-mono shrink-0 font-bold">
               単体
@@ -87,7 +89,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
           >
             <div className="flex items-center gap-2">
               <BookOpen size={14} className="text-teal-600 shrink-0" />
-              <span>【付録2】CTest 実践リファレンス</span>
+              <span>【付録2】CTest 実行術</span>
             </div>
             <span className="text-xs bg-teal-100 text-teal-900 border border-teal-300 px-1.5 py-0.5 rounded font-mono shrink-0 font-bold">
               ランナー
@@ -107,7 +109,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                   <span className={`text-xs ${isActive('/chapter/1') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 1】</span>
                   <span className="text-slate-600 text-xs border border-slate-200 bg-white px-1.5 rounded font-medium">理論</span>
                 </div>
-                <p className={`text-sm ${isActive('/chapter/1') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>手動評価の限界と自動化エコシステム</p>
+                <p className={`text-sm ${isActive('/chapter/1') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>手動評価の限界と自動化基盤</p>
               </li>
             </Link>
             
