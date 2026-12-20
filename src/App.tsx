@@ -5,16 +5,16 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import { ArcticBackground } from './components/ArcticBackground';
 import { LabProvider } from './contexts/LabContext';
+import TopPage from './components/TopPage';
 
-// Code Splitting: 遅延読み込みで初期バンドルサイズを削減
-const TopPage = lazy(() => import('./components/TopPage'));
+// Code Splitting: 詳細章・ラボモーダルのみ遅延読み込み（トップ初期描画CLSを防止）
 const ChapterContent = lazy(() => import('./components/ChapterContent'));
 const AppendixContent = lazy(() => import('./components/AppendixContent'));
 const CodeLab = lazy(() => import('./components/CodeLab'));
 
 // ローディングフォールバックUI
 const PageLoader = () => (
-  <div className="flex-1 flex items-center justify-center h-full">
+  <div className="flex-1 flex items-center justify-center min-h-[75vh]">
     <div className="flex flex-col items-center gap-4">
       <div className="w-8 h-8 border-4 border-cyan-200 border-t-cyan-600 rounded-full animate-spin"></div>
       <div className="text-cyan-800 font-bold font-mono text-sm animate-pulse">LOADING MODULE...</div>
@@ -47,6 +47,8 @@ function App() {
                     <Route path="/chapter/:id" element={<ChapterContent />} />
                     <Route path="/appendix/:id" element={<AppendixContent />} />
                   </Routes>
+                </Suspense>
+                <Suspense fallback={null}>
                   <CodeLab />
                 </Suspense>
               </div>

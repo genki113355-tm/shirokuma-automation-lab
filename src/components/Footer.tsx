@@ -8,7 +8,7 @@ export default function Footer() {
         {/* Brand & Ecosystem */}
         <div className="space-y-4">
           <h3 className="text-slate-900 font-bold text-base mb-2 flex items-center gap-2">
-            <img src="/images/characters/shirokuma_sensei.png" alt="シロクマ先生" className="w-6 h-6 rounded-full object-cover border border-cyan-400/50 inline-block" />
+            <img src="/images/characters/shirokuma_sensei.webp" alt="シロクマ先生" width={24} height={24} className="w-6 h-6 rounded-full object-cover border border-cyan-400/50 inline-block" />
             <span>シロクマ技術学習エコシステム</span>
           </h3>
           <p className="text-sm leading-relaxed text-slate-600">

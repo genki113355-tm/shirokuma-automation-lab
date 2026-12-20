@@ -1,44 +1,65 @@
 import { NewsletterSection } from './NewsletterSection';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Terminal, BookOpen, Bug, TestTube, Box, GitBranch, Workflow, Rocket, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Terminal, BookOpen, Bug, TestTube, Box, GitBranch, Workflow, Rocket, CheckCircle2, Play } from 'lucide-react';
+import { useLab } from '../contexts/LabContext';
 
 export default function TopPage() {
+  const { openLab } = useLab();
+
   return (
-    <div className="w-full min-w-0 shrink-0 p-4 md:p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 md:space-y-12 pb-16 overflow-x-clip">
+    <div className="w-full min-w-0 shrink-0 p-3 sm:p-5 md:p-6 lg:p-8 max-w-[1600px] mx-auto space-y-8 md:space-y-12 pb-16 overflow-x-clip">
       
       {/* Hero Section */}
-      <div className="flex flex-col justify-center bg-gradient-to-br from-sky-100/90 via-cyan-50/70 to-white p-5 sm:p-7 md:p-8 lg:p-10 rounded-2xl md:rounded-3xl border border-sky-200/80 shadow-lg gap-6 md:gap-8 relative overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-center bg-gradient-to-br from-sky-100/90 via-cyan-50/70 to-white p-4 sm:p-7 md:p-8 lg:p-9 rounded-2xl md:rounded-3xl border border-sky-200/80 shadow-lg gap-5 md:gap-8 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-cyan-500/10 blur-[80px] md:blur-[100px] rounded-full pointer-events-none"></div>
         
-        {/* 左：タイトルとストーリー */}
-        <div className="w-full max-w-5xl space-y-4 md:space-y-5 relative z-10">
-          <div className="space-y-3">
+        {/* 左：タイトルとストーリー＋CTA */}
+        <div className="lg:col-span-7 w-full space-y-3.5 md:space-y-5 relative z-10">
+          <div className="space-y-2.5 sm:space-y-3">
             <div className="inline-flex items-center gap-2 bg-cyan-100 border border-cyan-300 px-3 md:px-4 py-1.5 rounded-full text-cyan-900 text-xs md:text-sm font-bold shadow-sm max-w-full">
-              <Rocket size={16} className="shrink-0 text-cyan-700" />
-              <span className="truncate">C++開発者のための実務効率化・自動化ガイド</span>
+              <Rocket size={15} className="shrink-0 text-cyan-700" />
+              <span className="leading-snug">C++実務の自動化＆CI/CDガイド</span>
             </div>
             <h1
-              className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight"
+              className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight tracking-tight"
               style={{ wordBreak: 'auto-phrase' }}
             >
-              <span className="block text-cyan-700 text-base sm:text-xl md:text-2xl mb-1.5 md:mb-2 tracking-wider font-bold">シロクマC++開発自動化ラボ</span>
+              <span className="block text-cyan-700 text-sm sm:text-xl md:text-2xl mb-1 md:mb-2 tracking-wider font-bold">シロクマC++開発自動化ラボ</span>
               C++開発の泥臭い作業、全部「全自動化」しませんか？
             </h1>
           </div>
 
-          <h2 className="text-base sm:text-xl font-bold text-slate-800 tracking-tight pb-3 sm:pb-4 border-b border-slate-200/80 leading-relaxed">
-            Python, Docker, CI/CDを活用して、<span className="text-cyan-900 bg-cyan-100/70 px-1.5 py-0.5 rounded border border-cyan-200 font-bold">現場のC++開発をモダンにアップデート。</span>
+          <h2 className="text-sm sm:text-lg lg:text-xl font-bold text-slate-800 tracking-tight pb-2.5 sm:pb-3.5 border-b border-slate-200/80 leading-relaxed">
+            Python, Docker, CI/CDを活用して、<span className="inline-block text-cyan-900 bg-cyan-100/80 px-1.5 py-0.5 rounded border border-cyan-200 font-bold">C++開発をモダンに自動化する。</span>
           </h2>
 
-          <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-4xl">
-            「ビルド環境を作るだけで一苦労」「テストを手動で実行するのが面倒」「バグの検知が遅れる」……<br />
-            C++開発者が実際に直面する課題を解決するために、開発プロセスを進化させましょう。<br />
-            <strong>手動ビルド ➔ CMake ➔ 自動テスト ➔ ASan ➔ Docker ➔ GitHub Actions</strong> という完全自動CI/CDのワークフローを実践します。
+          <p className="text-slate-700 text-xs sm:text-base leading-relaxed max-w-3xl">
+            「ビルド環境を作るだけで一苦労」「手動テストが面倒」「バグ検知が遅れる」——<br className="hidden sm:inline" />
+            <strong>手動ビルド ➔ CMake ➔ 自動テスト ➔ ASan ➔ Docker ➔ GitHub Actions</strong> という完全自動CI/CDパイプラインを1から実践習得します。
           </p>
+
+          {/* ファーストビュー CTA */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+            <Link
+              to="/chapter/1"
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base shadow-lg shadow-cyan-600/25 transition-all hover:-translate-y-0.5 active:scale-95"
+            >
+              <span>🚀 第1章から学ぶ（無料）</span>
+              <ArrowRight size={18} />
+            </Link>
+            <button
+              type="button"
+              onClick={openLab}
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-sky-50 text-cyan-900 border-2 border-cyan-300 hover:border-cyan-400 font-bold px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <Play size={16} fill="currentColor" className="text-cyan-700 shrink-0" />
+              <span>コード実行ラボを試す</span>
+            </button>
+          </div>
         </div>
 
         {/* 右：ターミナル風のMISSION */}
-        <div className="w-full max-w-5xl relative z-10 flex flex-col gap-6">
+        <div className="lg:col-span-5 w-full relative z-10 flex flex-col gap-4 sm:gap-5">
           <div className="bg-white/95 border border-sky-200/80 p-5 rounded-2xl shadow-md relative backdrop-blur-sm">
             <div className="absolute -top-3 left-6 bg-amber-500 text-slate-950 text-xs font-black px-3 py-0.5 rounded-sm shadow-sm tracking-widest">MISSION</div>
             <p className="text-sm sm:text-base text-slate-900 font-bold mb-2">Q. このプロジェクトのテストを毎回「手動」で実行するのをやめたい。</p>
