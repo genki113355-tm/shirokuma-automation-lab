@@ -96,7 +96,7 @@ export const NewsletterSection: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-2xl">{service.icon}</span>
+                    <span className="text-[11px] font-mono font-bold tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600">PARTNER</span>
                     <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
                       {service.badge}
                     </span>

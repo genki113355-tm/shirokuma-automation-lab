@@ -328,7 +328,6 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs">👾</span>
                   <div className="text-xs font-bold text-slate-800 group-hover/item:text-cyan-700 leading-snug">
                     シロクマC++ラボ
                   </div>
@@ -349,7 +348,6 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs">🖥️</span>
                   <div className="text-xs font-bold text-slate-800 group-hover/item:text-cyan-700 leading-snug">
                     シロクマQt×C++ラボ
                   </div>
@@ -370,7 +368,6 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs">🌊</span>
                   <div className="text-xs font-bold text-slate-800 group-hover/item:text-blue-700 leading-snug">
                     水中音響・ソナー入門
                   </div>

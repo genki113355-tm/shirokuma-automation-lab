@@ -506,7 +506,7 @@ export default function ChapterContent() {
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
             <div className="space-y-2 text-center md:text-left relative z-10">
               <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono text-emerald-800 font-bold">
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">NEXT STAGE 🖥️</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">NEXT STAGE</span>
                 <span>シロクマ技術探検隊・第3ステージ</span>
               </div>
               <h4 className="text-lg sm:text-xl font-black text-slate-900">

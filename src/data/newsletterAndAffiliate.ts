@@ -68,7 +68,7 @@ export const AUTO_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: 'IT専門著者群',
     publisher: 'インプレス',
     category: 'コンテナ・CI/CD',
-    tag: '⚡️ 「手動テスト」を完全自動化するインフラ論',
+    tag: '「手動テスト」を完全自動化するインフラ論',
     icon: '📕',
     isbnOrKeyword: 'Docker GitHub Actions CI CD 入門',
     priceHint: '定価 ¥3,200 前後',
@@ -144,7 +144,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     trackingPixelUrl: 'https://www11.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
     officialAnchorText: 'VPSでいろいろ試すなら『XServer VPS』',
     a8ProgramId: 's00000001642013',
-    icon: '🐧',
+    icon: 'VPS',
     recommendPoint: 'テスト自動化パイプラインやセルフホストCIを常時動かすなら高速SSD搭載VPSが一番手っ取り早いぞ！'
   },
   {
@@ -172,7 +172,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     trackingPixelUrl: 'https://www16.a8.net/0.gif?a8mat=4BABTG+1SAU42+50+2HHG82',
     officialAnchorText: 'ドメイン取るならお名前.com',
     a8ProgramId: 's00000000018015',
-    icon: '🌐',
+    icon: 'DOMAIN',
     recommendPoint: 'CI/CDの自動デプロイ先としてLet’s Encrypt＋独自ドメインを1本持っておくと実務構成がそのまま学べるぞ！'
   },
   {
