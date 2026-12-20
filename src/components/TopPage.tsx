@@ -237,6 +237,20 @@ export default function TopPage() {
         </div>
       </details>
 
+      {/* 関連技術コラム（CMake・Git・文字コード・Tera Term） */}
+      <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 className="text-sm sm:text-base font-extrabold text-emerald-950">📝 あわせて読める実務エラー解決コラム（/column/）</h3>
+          <a href="/column/#cat=devtools" className="text-xs font-bold text-emerald-700 hover:underline">一覧を見る →</a>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <a href="/column/cmake-target-link-libraries-modern/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">⚙️ モダンCMake：PUBLIC / PRIVATE / INTERFACE 設計 →</a>
+          <a href="/column/git-rebase-vs-merge-conflict/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">🔀 git merge vs rebase 違いと安全コンフリクト解消 →</a>
+          <a href="/column/utf8-bom-garbled-shift-jis/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">🔤 UTF-8 BOMあり/なし違いと文字化け対策比較 →</a>
+          <a href="/column/teraterm-serial-baudrate-garbled-log/" className="p-3 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 font-bold text-slate-800 block transition">💻 Tera Term シリアル文字化け4原因と自動ログ設定 →</a>
+        </div>
+      </div>
+
       {/* メルマガ＆開発自動化教材セクション */}
       <NewsletterSection />
 
