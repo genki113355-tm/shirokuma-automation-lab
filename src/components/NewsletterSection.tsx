@@ -15,7 +15,7 @@ export const NewsletterSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'books' | 'services'>('books');
 
   return (
-    <details className="mt-8 rounded-2xl border border-slate-200 bg-white/95 p-4 sm:p-6 shadow-xs group">
+    <details open className="mt-8 rounded-2xl border border-slate-200 bg-white/95 p-4 sm:p-6 shadow-xs group">
       <summary className="cursor-pointer list-none select-none flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2 flex-wrap">
           <HelpCircle className="w-4 h-4 text-amber-600 shrink-0" />
@@ -123,9 +123,11 @@ export const NewsletterSection: React.FC = () => {
                     href={service.linkUrl}
                     target="_blank"
                     rel="nofollow sponsored noopener noreferrer"
+                    data-affiliate-slot="auto-newsletter"
+                    data-a8-program={service.a8ProgramId || service.id}
                     className="ml-auto inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer font-mono"
                   >
-                    <span>公式サイトを見る</span>
+                    <span>{service.officialAnchorText || '公式サイトを見る'}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>

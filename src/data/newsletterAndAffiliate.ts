@@ -15,12 +15,14 @@ export interface BookItem {
 export interface ServiceAffiliateItem {
   id: string;
   name: string;
-  category: 'course' | 'career' | 'qual' | 'travel' | 'shopping';
+  category: 'course' | 'career' | 'qual' | 'infra' | 'shopping';
   badge: string;
   description: string;
   priceNote?: string;
   linkUrl: string;
   trackingPixelUrl?: string;
+  officialAnchorText?: string;
+  a8ProgramId?: string;
   icon: string;
   recommendPoint: string;
 }
@@ -131,6 +133,90 @@ export const NEWSLETTER_SAMPLES = [
 ];
 
 export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
+  {
+    id: 'a8-xserver-vps',
+    name: 'XServer VPS（CI/CD・Docker検証サーバ）',
+    category: 'infra',
+    badge: 'Linux実機・自動化基盤',
+    description: 'Docker・GitHub Actions Runner・systemd常駐・CMakeビルド環境を本番同等のVPSで実構築。',
+    priceNote: '[PR] 検証・CI基盤向け',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3F8R02+CO4+25FF82',
+    trackingPixelUrl: 'https://www15.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
+    officialAnchorText: 'VPSでいろいろ試すなら『XServer VPS』',
+    a8ProgramId: 's00000001642013',
+    icon: '🐧',
+    recommendPoint: 'テスト自動化パイプラインやセルフホストCIを常時動かすなら高速SSD搭載VPSが一番手っ取り早いぞ！'
+  },
+  {
+    id: 'a8-pc-wrap',
+    name: 'PC WRAP（保証付きテスト専用・ビルドPC）',
+    category: 'infra',
+    badge: 'ビルド専用サブ機',
+    description: '長期保証付きで常時400種4,000台の中古PCを販売。クリーンなテスト実行環境やLinuxサブ機に最適。',
+    priceNote: '[PR] 長期保証付き',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
+    trackingPixelUrl: 'https://www19.a8.net/0.gif?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
+    officialAnchorText: '長期保証付きで常時400種4000台の中古PCを販売【PC WRAP】',
+    a8ProgramId: 's00000022569001',
+    icon: '💻',
+    recommendPoint: 'メイン機を汚さずビルド・テスト実験を繰り返せる検証用サブ機はエンジニアの強い味方じゃ！'
+  },
+  {
+    id: 'a8-onamae',
+    name: 'お名前.com（独自ドメイン・TLS検証）',
+    category: 'infra',
+    badge: '検証ドメイン取得',
+    description: 'Webhook公開やステージング環境・個人技術ポートフォリオの独自ドメイン取得を低コストで実現。',
+    priceNote: '[PR] ドメイン取得',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BABTG+1SAU42+50+2HHG82',
+    trackingPixelUrl: 'https://www16.a8.net/0.gif?a8mat=4BABTG+1SAU42+50+2HHG82',
+    officialAnchorText: 'ドメイン取るならお名前.com',
+    a8ProgramId: 's00000000018015',
+    icon: '🌐',
+    recommendPoint: 'CI/CDの自動デプロイ先としてLet’s Encrypt＋独自ドメインを1本持っておくと実務構成がそのまま学べるぞ！'
+  },
+  {
+    id: 'a8-audible',
+    name: 'Amazon Audible（30日間無料体験）',
+    category: 'qual',
+    badge: '耳学習・設計書インプット',
+    description: 'テスト設計・リファクタリング・アジャイル開発の良書を通勤・移動時間に耳からインプット。',
+    priceNote: '[PR] 30日間無料体験',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
+    trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
+    officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
+    a8ProgramId: 's00000027126001',
+    icon: '🎧',
+    recommendPoint: '手を動かさない通勤時間も設計原則やキャリア書籍の聴講に充てられるノーリスク体験じゃ！'
+  },
+  {
+    id: 'a8-career-company',
+    name: 'キャリアカンパニー（IT・QA・開発転職支援）',
+    category: 'career',
+    badge: 'IT業界特化・伴走型',
+    description: '未経験〜経験浅めからのITエンジニア・QA・テスト自動化キャリアを伴走コンサルが丁寧支援。',
+    priceNote: '[PR] 無料キャリア相談',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGNCK+H9LBM+5UK0+5YJRM',
+    trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGNCK+H9LBM+5UK0+5YJRM',
+    officialAnchorText: 'IT業界特化！未経験に徹底的に寄り添う伴走型転職支援サービス【キャリアカンパニー】',
+    a8ProgramId: 's00000027288001',
+    icon: '💼',
+    recommendPoint: '単体テスト・GoogleTest・CI/CDを理解している人材は開発/QAどちらでも重宝されるぞ！'
+  },
+  {
+    id: 'a8-techgo',
+    name: 'TECH GO（ハイクラスエンジニア転職）',
+    category: 'career',
+    badge: '自動化・SRE・年収UP',
+    description: 'テスト自動化・DevOps・C++開発経験を高く評価するハイクラスエンジニア求人とスカウト支援。',
+    priceNote: '[PR] 完全無料',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BACLI+D8W8C2+5B0Y+I0D1U',
+    trackingPixelUrl: 'https://www15.a8.net/0.gif?a8mat=4BACLI+D8W8C2+5B0Y+I0D1U',
+    officialAnchorText: 'TechGO（テックゴー）ハイクラスに届くエンジニア転職',
+    a8ProgramId: 's00000024757003',
+    icon: '🚀',
+    recommendPoint: '品質保証と自動ビルドの設計力はテック企業での評価が非常に高い領域なのじゃ！'
+  },
   {
     id: 'a8-rakuten-auto',
     name: '楽天市場 自動化ツール・PC周辺機器・技術書',
