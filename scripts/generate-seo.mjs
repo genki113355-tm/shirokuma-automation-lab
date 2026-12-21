@@ -8,8 +8,8 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 
 const baseUrl = 'https://shirokuma-tech.jp/auto';
-const siteTitle = 'シロクマ C++開発自動化ラボ';
-const siteDesc = 'Python、Docker、CI/CDを活用してC++開発の泥臭い手作業を全自動化。開発者のための実務効率化・自動化エコシステム構築ガイド。';
+const siteTitle = 'C++開発自動化入門（CMake・Docker・GoogleTest・CI/CD）｜シロクマラボ';
+const siteDesc = 'C++の手作業ビルドや手動テストを全自動化！CMake・CTest・GoogleTest・pybind11・pytest・AddressSanitizer・Docker・GitHub Actionsの実務CI/CD構築を一気通貫で学べる実践ガイド。';
 
 const PAGES = [
   {
@@ -42,8 +42,8 @@ const PAGES = [
   },
   {
     path: 'chapter/4',
-    title: '第4章: GoogleTestによるC++網羅テスト | シロクマ C++開発自動化ラボ',
-    desc: 'GoogleTestを用いて数理ロジックをテスト。浮動小数点の丸め誤差を考慮したEXPECT_NEARの使い方と、テストしやすい疎結合な設計を解説。',
+    title: 'C++単体テスト入門｜GoogleTest(EXPECT_NEAR)と疎結合設計 | シロクマ',
+    desc: 'GoogleTest(gtest)を用いたC++数理ロジックの単体テスト実践。浮動小数点誤差を安全に比較するEXPECT_NEARの使い方、CMake連携、テストしやすい疎結合なクラス設計までコード付きで解説。',
     heading: '【Chap 4】GoogleTestによるC++網羅テスト',
     content: 'GoogleTestを用いてC++ロジックの単体テストを実装し、浮動小数点誤差の検証や網羅的なテスト自動化の基礎を固めます。'
   },
@@ -77,8 +77,8 @@ const PAGES = [
   },
   {
     path: 'chapter/9',
-    title: '第9章: Sanitizerによるメモリ解析 | シロクマ C++開発自動化ラボ',
-    desc: 'テストはパスしたのにメモリが解放されていない……。ASanのLeakSanitizer（LSan）を活用し、CI実行時にメモリリークを自動検知してパイプラインを即座に失敗させる防御ラインを構築。',
+    title: 'C++ メモリリーク自動検知（LeakSanitizer/ASan×CI失敗判定）| シロクマ',
+    desc: 'テストは通るのにメモリが解放されない……を防ぐ！Clang/GCCのLeakSanitizer(LSan)とASan出力をパースし、CIパイプラインでメモリリークを検出した瞬間にテストを自動フェイルさせる実践手法を解説。',
     heading: '【Chap 9】Sanitizerによるメモリ解析',
     content: 'CI上でSanitizerの出力をパースし、メモリリークを発見した際に自動的にテストをフェイルさせる実践的な運用方法。'
   },
@@ -105,8 +105,8 @@ const PAGES = [
   },
   {
     path: 'appendix/googletest',
-    title: '付録: GoogleTest（gtest）逆引き実践リファレンス | シロクマ C++開発自動化ラボ',
-    desc: 'C++実務で必須となるGoogleTestの主要構文を網羅。EXPECT vs ASSERTの使い分け、アサーション一覧、TEST_F（フィクスチャ）、TEST_P（パラメータ化テスト）、例外テスト、コマンドライン実行オプション、gtest_discover_tests連携までを完全整理。',
+    title: 'GoogleTest(gtest)使い方逆引き｜EXPECT/ASSERT・TEST_F・CMake連携 | シロクマ',
+    desc: 'C++標準テストフレームワーク GoogleTest(gtest) の実践チートシート。EXPECTとASSERTの違い、浮動小数点・文字列アサーション、TEST_F(フィクスチャ)、TEST_P(パラメータ化)、例外テスト、--gtest_filter、gtest_discover_testsまでコピペ可で整理。',
     heading: '【付録】GoogleTest 逆引き実践リファレンス',
     content: '基本のTESTマクロから、実務で即戦力となるテーブル駆動テスト・フィクスチャ・CLIフィルタリング・モダンCMake連携までを一挙習得できる実践リファレンス。'
   },
