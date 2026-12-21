@@ -7,10 +7,22 @@ export const NewsletterSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'books' | 'services'>('books');
 
   return (
-    <section
+    <details
       id="auto-books"
       style={{ scrollMarginTop: '76px' }}
-      className="mt-8 rounded-2xl border border-slate-200 bg-white/95 p-4 sm:p-6 shadow-xs space-y-5"
+      className="mt-6 rounded-2xl border border-slate-200 bg-white/85 px-4 py-3 shadow-2xs group"
+    >
+      <summary className="cursor-pointer list-none select-none flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <HelpCircle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="text-xs sm:text-sm font-bold text-slate-700 truncate">
+            書籍・検証環境サポート（CMake / Docker / CI・Linux実機）を見る [PR]
+          </span>
+        </div>
+        <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 shrink-0">開く ▼</span>
+      </summary>
+    <section
+      className="mt-4 pt-4 border-t border-slate-200/80 space-y-5"
       aria-label="学習補助サポートと推奨開発自動化教材"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
@@ -122,5 +134,6 @@ export const NewsletterSection: React.FC = () => {
         </div>
       )}
     </section>
+    </details>
   );
 };
