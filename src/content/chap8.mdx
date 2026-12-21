@@ -3,64 +3,92 @@ import BeforeAfter from '../components/mdx/BeforeAfter';
 
 export const meta = {
   chapterId: 8,
-  category: "CI/CD・インフラ編",
-  title: "シェルスクリプトによる複数シナリオの一括実行",
-  description: "Bashシェルスクリプトでビルド・テスト・レポート生成を完全一本化！リダイレクトと終了ステータス判定による堅牢なパイプライン構築手法を解説。",
-  responsibility: "Bashスクリプト・パラメータ自動スイープ",
-  evolution: "人間が手作業でパラメータを変えて実行する手間が消滅し、寝ている間に全網羅テストが完了する！",
-  tags: ["#Bash", "#自動化", "#Linux"]
+  category: 'ASan・Bash自動化',
+  title: '壊れない自動化 Bash スクリプトの鉄則（set -euo pipefail・2>&1・終了コード集計）',
+  description: 'C++ビルドやpytestを一括実行するシェルスクリプトで事故を防ぐ set -euo pipefail の意味、tee + 2>&1 によるログ保全、trap cleanup、パラメータ一括スイープの実務テンプレートを解説。',
+  responsibility: '堅牢なBashパイプライン・ログ収集・エラー伝播',
+  evolution: '途中のビルド失敗や未定義変数を静かにスルーする危険なスクリプトを防ぎ、CIでもローカルでも同じ判定結果を返せます。',
+  tags: ['#Bash', '#Linux', '#リダイレクト', '#自動化'],
 };
 
-<Dialogue character="penguin" title="ペンギンくんの新たな悩み">
-  「シロクマ先生！Pythonを使った評価システムは完璧っス！でも、テストしたいパラメータの組み合わせ（周波数、ゲイン、ノイズレベルなど）が100パターンくらいあるんスよ。これを毎回手でコマンド叩いて実行するのは面倒っス……」
-</Dialogue>
+## 1. 自動化スクリプトが「嘘の成功 (Exit 0)」を返す原因
 
-<Dialogue character="shirokuma" title="シロクマ先生の指南">
-  「せっかくLinux環境（Docker）にいるんだから、Linuxの強力なツールである**シェルスクリプト（Bash）**を活用しよう。Pythonのテストコードに引数を渡すように改造し、Bashのループで一気に回すんだ。」
-</Dialogue>
+テスト用シェルスクリプトで最も危険なのは、**途中のコマンドが失敗したのに次の処理へ進み、最後の `echo "完了"` が終了コード `0` を返してしまう状態**です。これを防ぐのが先頭に書く **`set -euo pipefail`** です。
 
-## 1. 複数シナリオを回す Bash スクリプト
+| オプション | 効能 | 付けない場合に起きる事故例 |
+| :--- | :--- | :--- |
+| **`set -e`** | 終了コード非 0 のコマンドで即停止 | `cmake --build` が失敗しても古いバイナリでそのままテストが走る |
+| **`set -u`** | 未定義変数の展開をエラーにする | `rm -rf "${BUILD_DIR}/"` の変数が空で危険なパス展開を起こす |
+| **`set -o pipefail`** | パイプライン途中の失敗を伝播 | `./run_test \| tee test.log` でテストが落ちても `tee` が成功し Pass 扱いになる |
 
-例えば、様々なカットオフ周波数やノイズレベルに対してテストを連続実行する `run_all_tests.sh` を作成します。
+---
+
+## 2. 標準出力・標準エラーの保存（`2>&1` と `tee`）の正しい順序
+
+ログを残しつつ画面にも表示したい時は、**リダイレクトの書く順序** が極めて重要です。
 
 ```bash
-#!/bin/bash
+# 正しい：標準エラー (2) を標準出力 (1) に合流させた後、tee へ流す
+./build/tests/unit_tests 2>&1 | tee reports/unit_tests.log
 
-# エラーが発生したら即座にスクリプトを停止するおまじない
-set -e
-
-echo "=== ソナー自動テストシステム一括実行 ==="
-
-# テストしたいカットオフ周波数とノイズの配列
-FREQUENCIES=(10.0 50.0 100.0)
-NOISE_LEVELS=(0.1 0.5 1.0)
-
-# 二重ループで総当たり（網羅）テストを実行
-for freq in "${FREQUENCIES[@]}"; do
-    for noise in "${NOISE_LEVELS[@]}"; do
-        echo "実行中: 周波数=${freq}Hz, ノイズ=${noise}"
-        
-        # pytest にパラメータを引数として渡して実行
-        # --junitxml でCI連携用のXMLレポートも出力
-        pytest tests/test_sonar.py \
-               --cutoff_freq=${freq} \
-               --noise_level=${noise} \
-               --junitxml=reports/result_${freq}_${noise}.xml
-    done
-done
-
-echo "=== 全てのシナリオが正常に完了しました！ ==="
+# 間違い：パイプ後のリダイレクトではエラー出力が tee に乗らない
+./build/tests/unit_tests | tee reports/unit_tests.log 2>&1
 ```
 
-## 2. コマンド一発で全パターンを網羅
+---
 
-このスクリプトに実行権限を与え（`chmod +x run_all_tests.sh`）、ターミナルから叩くだけです。
+## 3. 実務でそのまま使える一括検証スクリプト（`run_all.sh`）
 
-<BeforeAfter 
-  beforeText="テスト仕様書を見ながら、手動でパラメータを書き換え、100回のテストを丸一日かけて実行。途中でどこまでやったか分からなくなる。"
-  afterText="夜帰る前に `./run_all_tests.sh` を叩くだけ。翌朝出社すると、100パターンの評価が完了し、エラーのあった条件だけがレポートされている。"
+複数パラメータの総当たりテストを実行し、**どれか1件失敗しても他ケースの結果をすべて集計してから非 0 で終了する**実務向けパターンです。
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+LOG_DIR="${ROOT_DIR}/reports"
+mkdir -p "${LOG_DIR}"
+
+cleanup() {
+  echo "[INFO] クリーンアップ完了 (logs: ${LOG_DIR})"
+}
+trap cleanup EXIT
+
+echo "=== 1. CMake ビルド ＆ CTest 単体テスト ==="
+cmake -S "${ROOT_DIR}" -B "${ROOT_DIR}/build" -DCMAKE_BUILD_TYPE=Debug
+cmake --build "${ROOT_DIR}/build" --parallel "$(nproc)"
+ctest --test-dir "${ROOT_DIR}/build" --output-on-failure 2>&1 | tee "${LOG_DIR}/ctest.log"
+
+echo "=== 2. パラメータ網羅テスト（全件結果を収集） ==="
+FREQS=(10 50 100)
+NOISES=(0.1 0.5)
+FAILED=0
+
+for freq in "${FREQS[@]}"; do
+  for noise in "${NOISES[@]}"; do
+    echo ">>> Running freq=${freq}, noise=${noise}"
+    # 一旦エラー停止を一時許容して全ケース結果をログ化する例
+    if ! pytest "${ROOT_DIR}/tests" --cutoff="${freq}" --noise="${noise}" \
+         --junitxml="${LOG_DIR}/pytest_${freq}_${noise}.xml" 2>&1 | tee "${LOG_DIR}/pytest_${freq}_${noise}.log"; then
+      echo "[FAIL] freq=${freq}, noise=${noise}" >&2
+      FAILED=$((FAILED + 1))
+    fi
+  done
+done
+
+if [ "${FAILED}" -gt 0 ]; then
+  echo "[ERROR] ${FAILED} 件のスイープ条件が失敗しました" >&2
+  exit 1
+fi
+
+echo "=== すべてのチェックが完了しました ==="
+```
+
+<BeforeAfter
+  beforeText="途中失敗に気づかず古いバイナリで『SUCCESS』と出たり、パイプでテストエラーが握り潰されたりする。"
+  afterText="set -euo pipefail + if ! cmd 集計で全ログを残しつつ、1件でも失敗があれば確実に exit 1 で CI を止める。"
 />
 
-<Dialogue character="shirokuma" title="シロクマ先生のポイント">
-  「これこそがコンピュータの正しい使い方だ。シェルスクリプトは泥臭いように見えて、C++やPythonのツールチェーンを糊（グルー）のようにつなぎ合わせる最強の自動化ツールなんだよ。」
+<Dialogue character="penguin" title="Windows からの改行コード罠も注意">
+  「WSL や Windows で `.sh` を編集して改行コードが CRLF になると Linux で `/usr/bin/env: 'bash\r': No such file or directory` になるっス！`.gitattributes` で `*.sh text eol=lf` を入れておくと安全っスね。」
 </Dialogue>

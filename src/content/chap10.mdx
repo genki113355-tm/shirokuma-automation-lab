@@ -3,75 +3,98 @@ import BeforeAfter from '../components/mdx/BeforeAfter';
 
 export const meta = {
   chapterId: 10,
-  category: "CI/CD・インフラ編",
-  title: "GitHub ActionsによるCI/CD（継続的インテグレーション）",
-  description: "GitHub Actionsで完全自動のCI/CDパイプラインを構築！コードをgit pushするだけでDockerビルド、CTest、ASan、pytestが全自動実行されるゲートウェイを構築。",
-  responsibility: "GitHub Actions導入・クラウドテスト自動化",
-  evolution: "「自分のPCでは動いた」という言い訳が通用しなくなり、常に品質が担保されたコードだけがメインブランチに取り込まれる！",
-  tags: ["#CI/CD", "#GitHub Actions", "#Docker"]
+  category: 'Docker・CI/CD設計',
+  title: 'GitHub Actions で C++（CMake・CTest・ASan・pytest）を全自動実行する CI/CD パイプライン',
+  description: 'push / Pull Request ごとに CMakeビルド・GoogleTest・AddressSanitizer・pytest をクラウド上で自動検証する .github/workflows/ci.yml の実践構成、ccache によるビルド高速化、失敗時レポート Artifact 保存の定石を解説。',
+  responsibility: 'GitHub Actions CI構築・ビルドキャッシュ・Artifact収集',
+  evolution: '「自分のPCでは動くのに」やテスト実行忘れを防ぎ、PR単位で全テスト通過を自動保証できます。',
+  tags: ['#GitHub Actions', '#CI/CD', '#CMake', '#ccache'],
 };
 
-<Dialogue character="penguin" title="ペンギンくんの慢心">
-  「先生、これでローカルのDocker上で『ビルド → gtest → 数理評価 → メモリチェック』が全部自動で動くようになったっス！もう十分楽になったっスよ！」
-</Dialogue>
+## 1. ローカル自動化と GitHub Actions（CI）の決定的な違い
 
-<Dialogue character="shirokuma" title="シロクマ先生の厳しい現実">
-  「いや、まだ甘い。人間は必ず『テストを実行し忘れてコードをPushする』生き物だ。真の自動化とは、**人間が何もしなくても、コードをサーバーにPushした瞬間に全テストが勝手に走る状態**を指すんだよ。これがCI（継続的インテグレーション）だ。」
-</Dialogue>
+どれだけ手元のスクリプトを自動化しても、人間は締め切り前に「テスト実行をスキップして `git push`」してしまいがちです。**GitHub Actions** を導入すると、Push や Pull Request（PR）が作成された瞬間にクラウド上のクリーンな Linux ランナーが起動し、同じ手順を強制実行してくれます。
 
-## 1. CI（継続的インテグレーション）とは？
+<BeforeAfter
+  beforeText="誰かがテスト未確認のまま main に Push し、チーム全員の環境でコンパイルが通らなくなる。"
+  afterText="PR ごとに通常テスト・ASanテスト・pytest が自動実行され、失敗時はエラー原因のログや画像だけがダウンロード可能になる。"
+/>
 
-CI環境を構築すると、誰かがGitHubにコードをPushしたり、Pull Requestを作成したりするたびに、クラウド上のサーバーが自動でDockerコンテナを立ち上げ、これまで作ってきた `run_all_tests.sh` などを実行してくれます。
+---
 
-## 2. GitHub Actions のワークフロー記述
+## 2. そのまま使える `.github/workflows/ci.yml`（実践構成）
 
-`.github/workflows/test.yml` というファイルを作成するだけで、GitHubが自動でテストを代行してくれます。第2章で作ったDockerイメージをそのまま使えるのが強みです。
+通常ビルド（`Release`）とメモリ検査ビルド（`Debug + ASan`）をマトリクスまたは別ステップで走らせ、`ccache` で再ビルド時間を短縮する構成です。
 
 ```yaml
-name: Sonar DSP CI
+# .github/workflows/ci.yml
+name: C++ Automation CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
-    container:
-      # 第2章で作ったDockerイメージをDockerHubやGHCRに上げておく
-      image: myrepo/cpp-test-env:latest 
+    runs-on: ubuntu-24.04
 
     steps:
-      - name: コードのチェックアウト
-        uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: CMakeビルド (ASan有効化)
+      - name: Install build & test dependencies
         run: |
-          mkdir build && cd build
-          cmake -DCMAKE_BUILD_TYPE=Debug ..
-          make -j4
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build ccache libgtest-dev python3-pytest python3-numpy
 
-      - name: C++ 単体テストの実行 (gtest)
-        run: cd build && ctest --output-on-failure
+      - name: Setup ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: ${{ runner.os }}-ccache-${{ github.ref_name }}
 
-      - name: Python 数理評価テストの実行 (pytest)
-        run: pytest tests/
+      - name: Configure & Build (ASan + UBSan)
+        run: |
+          cmake -B build-asan -G Ninja \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DENABLE_SANITIZER=ON
+          cmake --build build-asan
 
-      - name: 失敗時のグラフ画像を保存 (Artifact)
+      - name: Run CTest (GoogleTest + ASan)
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+        run: ctest --test-dir build-asan --output-on-failure --output-junit reports/ctest.xml
+
+      - name: Run Python regression tests
+        run: pytest tests/ --junitxml=reports/pytest.xml
+
+      - name: Upload failure artifacts
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: error-plots
-          path: error_report.png
+          name: ci-failure-reports
+          path: reports/
+          retention-days: 14
 ```
 
-## 3. もう「壊れたコード」はマージできない
+---
 
-この設定により、誰かがテストを通っていない壊れたコードをPushすると、GitHub上で「バツ印（）」が付きます。さらに、第7章で作った**エラー時のグラフ画像**がGitHub上から直接ダウンロードできるようになります。
+## 3. GitHub Actions を速く・安定させる 4 つの設計ポイント
 
-<BeforeAfter 
-  beforeText="誰かがバグを含んだコードをPushしてしまい、他のメンバーがそれをPullした結果、チーム全員の開発環境が破壊され作業がストップする。"
-  afterText="壊れたコードはGitHub上で即座に検知・ブロックされ、メインブランチ（master/main）は常に『ビルド可能かつテストが通る状態』に保たれる。"
-/>
+| 工夫ポイント | 具体的な設定 | 効果・防げるトラブル |
+| :--- | :--- | :--- |
+| **ランナー OS 固定** | `ubuntu-24.04`（`latest` ではなく版固定） | ある日突然ランナー更新で GCC バージョンが変わり壊れる事故を防止 |
+| **`Ninja` + `ccache`** | `-G Ninja` と `ccache-action` | 2回目以降の C++ ビルド時間を大幅に短縮 |
+| **`if: failure()` で Artifact** | 失敗時だけ `reports/` をアップロード | ストレージ消費を抑えつつ、落ちた原因の XML / PNG をブラウザから確認可能 |
+| **`branch protection` 設定** | GitHub リポジトリ設定で `build-and-test` を必須化 | CI が赤のまま `main` へ誤マージされるのを物理ブロック |
 
-<Dialogue character="penguin" title="ペンギンくんの感動">
-  「自動テストの真骨頂はここにあったんスね……！チーム開発がめちゃくちゃ平和になりそうっス！」
+---
+
+## 4. Docker コンテナイメージをそのまま使いたい場合
+
+プロジェクト固有の依存ライブラリ（OpenCV・Qt・Eigen など）が多く `apt-get` に毎回時間がかかる場合は、第2章の `Dockerfile` を GHCR（GitHub Container Registry）等に事前ビルドしておき、`jobs.<id>.container.image:` に指定します。これで依存インストール待ちゼロで即座に `cmake` から開始できます。
+
+<Dialogue character="penguin" title="最初は小さく始めて OK">
+  「いきなり Docker レジストリ構築まで全部やらなくても、`ubuntu-24.04` + `cmake` + `ctest --output-on-failure` の YAML を `.github/workflows/ci.yml` に置くだけで、5分で CI が動き始めるっスね！」
 </Dialogue>

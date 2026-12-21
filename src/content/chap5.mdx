@@ -1,90 +1,109 @@
 import Dialogue from '../components/mdx/Dialogue';
-import BeforeAfter from '../components/mdx/BeforeAfter';
 
 export const meta = {
   chapterId: 5,
-  category: "自動評価編",
-  title: "PythonからC++を直接叩く（pybind11の活用）",
-  description: "面倒なラッパー地獄を脱出！pybind11を活用し、C++の高速計算ロジック（SonarFilter）をわずか数行でPythonモジュール化して直接叩く現代の連携手法を解説。",
-  responsibility: "pybind11導入・C++バインディング実装",
-  evolution: "C++単体では難しかった「複雑なデータの前処理」や「結果のグラフ化」をPythonエコシステムに丸投げできるようになる！",
-  tags: ["#pybind11", "#Python連携", "#C++"]
+  category: 'Python連携・HIL',
+  title: 'pybind11 入門：C++ クラスを数行で Python モジュール化する手順と技術選定比較',
+  description: 'C++ライブラリをPythonから直接呼び出す手段（pybind11・ctypes・CFFI・SWIG）を比較し、PYBIND11_MODULEの記述例、CMake FetchContentによる導入、std::vector変換とリンクエラー対策まで解説。',
+  responsibility: 'pybind11導入・CMakeバインディング構築',
+  evolution: 'C++で書いた計算コアや制御クラスをそのまま Python / pytest から呼び出し、テストデータ生成や可視化をPythonへ委譲できます。',
+  tags: ['#pybind11', '#Python連携', '#CMake', '#C++'],
 };
 
-<Dialogue character="penguin" title="ペンギンくんのトラウマ">
-  「シロクマ先生、C++のコードをPythonから呼び出すって、昔先輩が『SWIGとかJNIとか使ってラッパー書くのは地獄だぞ』って脅してきたんスけど……俺、死ぬんスか？」
-</Dialogue>
+## 1. Python から C++ を呼ぶ 4 手法の比較
 
-<Dialogue character="shirokuma" title="シロクマ先生の救済">
-  「安心していいよ。現代のC++には **pybind11** という救世主がいる。これはC++11以降の機能を使ったヘッダオンリーライブラリで、驚くほど直感的にC++のクラスや関数をPythonにバインド（紐付け）できるんだ。まるで魔法みたいだよ。」
-</Dialogue>
+C++ の高速なロジックを Python 側からテスト・利用したい場合、選択肢は大きく 4 つあります。結論として **C++ クラスや `std::vector`・例外をそのまま扱いたいなら `pybind11` が最有力** です。
 
-## 1. 昔のC++と今のC++の違い
+| 手法 | 対象コード要件 | C++ クラス / STL 対応 | 保守性・書きやすさ | 向いているケース |
+| :--- | :--- | :--- | :--- | :--- |
+| **pybind11** | C++11 以降のヘッダ/実装 | ◎ そのまま公開可能 | ◎ ラッパー数行・直感的 | **新規・既存のモダン C++ 連携全般** |
+| **ctypes** | `extern "C"` 関数（C ABI） | × 構造体ポインタ手動 | △ DLL/SO 手動ロード | 既存の純 C DLL を少し呼ぶだけ |
+| **CFFI** | C ヘッダ / C ABI | × C++ 非対応に近い | ○ Python 側で記述完結 | C ライブラリの軽量ラップ |
+| **SWIG** | C / C++ ヘッダ自動解析 | ○ ただしテンプレート難 | △ 設定ファイルが難解 | Java / C# 等と多言語同時生成したい場合 |
 
-かつて、C++で作られた高速なライブラリを他の言語から呼び出すのは至難の業でした。しかし、機械学習（AI）ブームにより「フロントエンドはPython、バックエンドの重い計算処理はC++」というアーキテクチャが主流になったことで、**pybind11** というツールが一気に普及しました（PyTorchなどの有名ライブラリも内部で使用しています）。
+---
 
-## 2. 実践：pybind11によるラッパーコードの記述
+## 2. 最小構成：`PYBIND11_MODULE` でクラスを公開する
 
-例えば、前章までで作った `SonarFilter` クラスをPythonから使えるようにするには、C++側で以下のような数行のラッパーコードを書くだけです。
+C++ 側で用意するのは、公開したいコンストラクタやメソッドを列挙する短いグルーコード（例：`bindings.cpp`）だけです。
 
 ```cpp
 // bindings.cpp
 #include <pybind11/pybind11.h>
-#include <pybind11/numpy.h> // NumPy配列との連携用（次章で使用）
-#include "sonar_filter.hpp"
+#include <pybind11/stl.h>   // std::vector / std::string を Python list/str に自動変換
+#include "signal_filter.hpp"
 
 namespace py = pybind11;
 
-// Pythonモジュール名「sonar_dsp」を定義
-PYBIND11_MODULE(sonar_dsp, m) {
-    m.doc() = "Sonar Digital Signal Processing plugin (C++ Backend)";
+PYBIND11_MODULE(signal_core, m) {
+    m.doc() = "C++ Signal Processing Module";
 
-    // SonarFilterクラスのバインド
-    py::class_<SonarFilter>(m, "SonarFilter")
-        // コンストラクタ（引数: カットオフ周波数）の紐付け
-        .def(py::init<double>())
-        // Process関数の紐付け
-        .def("process", &SonarFilter::Process, "入力信号に対してフィルタ処理を実行する");
+    // 1. フリー関数の公開
+    m.def("clamp_db", &ClampDb, "Clamp value in decibels",
+          py::arg("value"), py::arg("min_db") = -120.0, py::arg("max_db") = 0.0);
+
+    // 2. C++ クラスの公開
+    py::class_<SignalFilter>(m, "SignalFilter")
+        .def(py::init<double>(), py::arg("cutoff_hz"))
+        .def("process", &SignalFilter::Process, "単一サンプルをフィルタ処理する")
+        .def("cutoff", &SignalFilter::GetCutoffFrequency);
 }
 ```
 
-## 3. CMakeでのモジュールビルド
+### 実務で効く小技
+- `py::arg("name") = default_val` を付けると、Python 側でキーワード引数やデフォルト引数がそのまま使えます。
+- `#include <pybind11/stl.h>` を1行足すだけで、`std::vector<double>` や `std::optional` が自動で Python の `list` / `None` に変換されます（大容量配列でコピーを避けたい場合は [次章の NumPy ゼロコピー](/chapter/6/) を使います）。
 
-これをビルドするには、第3章で学んだCMakeを使います。pybind11はCMakeとの親和性が非常に高く、専用の関数 `pybind11_add_module` が用意されています。
+---
+
+## 3. CMakeLists.txt でのビルド設定（`find_package` / `FetchContent`）
+
+システムまたは仮想環境に `pip install pybind11` が入っていれば `find_package`、環境に依存せず CI でも自動取得したいなら `FetchContent` が確実です。
 
 ```cmake
-# CMakeLists.txt の追記部分
+cmake_minimum_required(VERSION 3.18)
+project(signal_bridge LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON) # .a を .so にリンクする際 -fPIC 必須
 
-# pybind11パッケージを検索
-find_package(pybind11 REQUIRED)
+# パターンA: OS / venv にインストール済み (python3 -m pybind11 --cmakedir)
+find_package(pybind11 CONFIG QUIET)
 
-# Pythonモジュール（共有ライブラリ: .so または .pyd）の作成
-pybind11_add_module(sonar_dsp 
-    bindings.cpp 
-    src/sonar_filter.cpp
+# パターンB: 見つからない場合は GitHub から取得
+if(NOT pybind11_FOUND)
+  include(FetchContent)
+  FetchContent_Declare(
+    pybind11
+    GIT_REPOSITORY https://github.com/pybind/pybind11.git
+    GIT_TAG        v2.13.6
+  )
+  FetchContent_MakeAvailable(pybind11)
+endif()
+
+pybind11_add_module(signal_core
+  bindings.cpp
+  src/signal_filter.cpp
 )
 ```
 
-## 4. Pythonからの呼び出し確認
+> **ビルド時によく踏む 2 大エラーと対策**
+> 1. **`relocation R_X86_64_PC32 ... recompile with -fPIC`**：C++ 本体を静的ライブラリ（`add_library(core STATIC ...)`）にして `pybind11_add_module` へリンクする時、`-fPIC` が抜けると落ちます。`set(CMAKE_POSITION_INDEPENDENT_CODE ON)` をトップに置けば防げます。
+> 2. **`ImportError: dynamic module does not define module export function`**：`PYBIND11_MODULE(モジュール名, m)` の第1引数と `pybind11_add_module(モジュール名 ...)` の名前、さらに Python 側の `import モジュール名` の **3箇所が完全一致** しているか確認してください。
 
-ビルドを実行すると、Linux環境（Dockerコンテナ内）では `sonar_dsp.cpython-310-x86_64-linux-gnu.so` のようなファイルが生成されます。
-これがそのまま**Pythonモジュール**として機能します。同じディレクトリでPythonを立ち上げてみましょう。
+---
+
+## 4. Python からの呼び出しと `PYTHONPATH`
+
+ビルドすると Linux では `signal_core.cpython-312-x86_64-linux-gnu.so` のような共有ライブラリが `build/` 配下に生成されます。テスト時は `PYTHONPATH=./build pytest` と指定するか、`pytest.ini` の `pythonpath = build` を使うと手早く実行できます。
 
 ```python
-import sonar_dsp
+import signal_core
 
-# C++のクラスをインスタンス化！
-filter = sonar_dsp.SonarFilter(60.0)
-
-# C++の関数を呼び出し！
-result = filter.process(100.0)
-print(f"Filtered Result: {result}")
+flt = signal_core.SignalFilter(cutoff_hz=60.0)
+out = flt.process(100.0)
+print(f"Filtered: {out:.4f}")
 ```
 
-<Dialogue character="penguin" title="ペンギンくんの歓喜">
-  「うおおお！マジで数行書いただけで、PythonからC++のクラスがそのまま呼べてる！C++のくせにオシャレすぎるっス！」
-</Dialogue>
-
-<Dialogue character="shirokuma" title="シロクマ先生の予告">
-  「ふふふ、感動するのはまだ早い。次章では、この連携を使って**数万件のテストデータ**をNumPyで作ってC++に投げ込む『ゼロコピー連携』を体験してもらうよ。」
+<Dialogue character="shirokuma" title="GIL 解放も実務では重要">
+  「もし C++ 側の重い計算中に Python の他スレッドも並行動作させたい場合は、`.def("run", &HeavyFunc, py::call_guard<py::gil_scoped_release>())` を付けるだけで GIL（Global Interpreter Lock）を安全に解放できるぞ。」
 </Dialogue>

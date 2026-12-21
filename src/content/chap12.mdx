@@ -1,57 +1,92 @@
 import Dialogue from '../components/mdx/Dialogue';
-import BeforeAfter from '../components/mdx/BeforeAfter';
 
 export const meta = {
   chapterId: 12,
-  category: "アドバンスド編",
-  title: "実践：ソナーシミュレータの自動テストシステムを構築してみよう",
-  description: "C++開発における「泥臭い手作業」を完全駆逐した全自動化システムの総括。開発環境からCI/CD・品質保証までを統合したモダンC++エンジニアのベストプラクティス。",
-  responsibility: "プロジェクトの総括・ディレクトリ設計",
-  evolution: "泥臭い手作業にまみれていたエンジニアが、モダンなC++とPythonを駆使する「自動化のスペシャリスト」に生まれ変わる！",
-  tags: ["#総括", "#ベストプラクティス", "#C++"]
+  category: 'Docker・CI/CD設計',
+  title: 'そのまま流用できる C++ 自動化リポジトリ標準構成（CMakePresets・Docker・CI チェックリスト）',
+  description: 'CMakeLists.txt・CMakePresets.json・GoogleTest・pybind11・pytest・Docker・GitHub Actions を破綻なく統合する標準ディレクトリ構成と、新規プロジェクト立ち上げ時のチェックリストを総整理。',
+  responsibility: '標準ディレクトリ構成・CMakePresets統合・チェックリスト',
+  evolution: '新規プロジェクトを立ち上げるたびに構成に迷う時間をなくし、クローン直後から全員が同じコマンドでビルド・テスト・CI を回せます。',
+  tags: ['#テンプレート', '#ディレクトリ設計', '#CMakePresets', '#ベストプラクティス'],
 };
 
-## 1. 究極のC++自動化ディレクトリ構成
+## 1. そのまま流用できる標準ディレクトリ構成
 
-これまでの章の集大成として、読者の皆さんと一緒に作り上げてきたプロジェクトの最終形態を確認しましょう。以下のようなディレクトリ構成を持つのが、モダンなC++プロジェクトの理想的なテンプレートです。
+CMake・GoogleTest・Python（pytest/pybind11）・Docker・GitHub Actions を1つのリポジトリに整理する際の標準レイアウトです。**「プロダクトコード（`include/`, `src/`）」と「テスト・バインディング（`tests/`, `bindings/`）」を明確に分離**しておくと、他プロジェクトへのコアライブラリ切り出しも簡単になります。
 
 ```text
-sonar_project/
-├── CMakeLists.txt         # ビルド設定（CMake）
-├── .github/workflows/     # CI/CD設定（GitHub Actions）
-├── Dockerfile             # 開発環境の定義（コンテナ）
-├── docker-compose.yml     # コンテナ一発起動スクリプト
-├── include/               # C++ヘッダファイル
-├── src/                   # C++プロダクトコード（コアロジック）
-├── bindings/              # pybind11ラッパーコード
+my-cpp-project/
+├── CMakeLists.txt           # ターゲット・GoogleTest・Sanitizer 定義
+├── CMakePresets.json        # debug / release / asan のビルド手順を共有
+├── Dockerfile               # チーム共通の再現ビルド環境
+├── docker-compose.yml       # ローカル編集＋コンテナ実行の簡略化
+├── .github/workflows/
+│   └── ci.yml               # push / PR 時の全自動検証ゲート
+├── include/
+│   └── mylib/               # 公開ヘッダ
+├── src/                     # コア実装（I/O を分離した疎結合ロジック）
+├── bindings/                # pybind11 グルーコード（任意）
 ├── tests/
-│   ├── cpp/               # GoogleTestコード（単体テスト）
-│   └── python/            # pytest & NumPy数理評価コード
-└── scripts/               # run_all_tests.sh等の一括実行スクリプト
+│   ├── cpp/                 # GoogleTest 単体テスト
+│   └── python/              # pytest 回帰評価・数値検証
+└── scripts/
+    └── run_all.sh           # 一括チェック用スクリプト (set -euo pipefail)
 ```
 
-このリポジトリを `git clone` し、`docker compose up -d` を叩くだけで、チーム全員が1秒で同じ開発・テスト環境を手に入れることができます。
+---
 
-## 2. エンジニアの真の価値とは
+## 2. `CMakePresets.json` で長い CMake コマンドをなくす
 
-<Dialogue character="shirokuma" title="シロクマ先生からの最後の問い">
-  「どうだい、ペンギンくん。もう『手動でCSVをExcelにコピペして、グラフの線を1本ずつ目で見て確認する作業』には戻れないだろう？」
+開発者ごとに `-DENABLE_SANITIZER=ON -DCMAKE_BUILD_TYPE=Debug` などのオプションを口頭や長い README に書く代わりに、プロジェクト直下に `CMakePresets.json` を置くと、`cmake --preset asan` の1語でビルド方針を共有できます。
+
+```json
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "debug",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "asan",
+      "binaryDir": "${sourceDir}/build/asan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_SANITIZER": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    }
+  ]
+}
+```
+
+```bash
+# チーム全員・CI ともに以下の短コマンドで統一可能
+cmake --preset asan && cmake --build --preset asan && ctest --test-dir build/asan --output-on-failure
+```
+
+---
+
+## 3. 新規 C++ プロジェクト立ち上げチェックリスト
+
+| 段階 | 導入項目 | 完了確認の目安 | 参照コラム |
+| :--- | :--- | :--- | :--- |
+| **Step 1** | **CMake ターゲット分離** | `src/` をライブラリ化し、アプリとテスト両方からリンクできる | [CMake + CTest 統合](/chapter/3/) |
+| **Step 2** | **GoogleTest 最小1ケース** | `ctest --output-on-failure` で 1 件以上 PASS する | [GoogleTest 逆引き](/appendix/googletest/) |
+| **Step 3** | **ASan + UBSan オプション** | Debug / CI で `-fsanitize=address,undefined` が通る | [ASan / Valgrind 解析](/chapter/9/) |
+| **Step 4** | **GitHub Actions CI** | PR を出すと自動でビルド＋テスト結果がチェック表示される | [GitHub Actions CI/CD](/chapter/10/) |
+| **Step 5** | **Docker 固定 / Python 検証** | 必要に応じ `Dockerfile` や `pybind11 + pytest` で大量検証を追加 | [Docker環境構築](/chapter/2/) / [pytest設計](/chapter/7/) |
+
+<Dialogue character="shirokuma" title="すべてを初日に揃える必要はない">
+  「大事なのは『壊さない仕組みを小さく早く回すこと』だ。まずは Step 1〜4 までを 1 枚のテンプレートとして手元に持っておけば、どんな C++ 案件でも初日から安心してコードを書けるようになるぞ。」
 </Dialogue>
 
-<Dialogue character="penguin" title="ペンギンくんの卒業">
-  「はいっス！最初はDockerだのpybind11だの、覚えることが多くて頭がパンクしそうだったっスけど……一度この仕組みを作ってしまえば、あとは魔法みたいに全部コンピュータがやってくれるんスね！これで俺も定時退社して、本来の『新しいアルゴリズムを考える仕事』に専念できるっス！」
-</Dialogue>
-
-<Dialogue character="shirokuma" title="シロクマ先生からの贈る言葉">
-  「その意気だ。ソフトウェアエンジニアの真の価値は、マウスをクリックしたりデータをコピペすることではなく、『頭を使って新しい価値を生み出すこと』だからね。自動化できるものはすべて機械に任せよう。」
-</Dialogue>
-
-## 3. 次のステップへ
-
-画面の前の皆さんも、今日から「手動評価」を卒業して、クリーンで堅牢な Linux・C++ テスト自動化エコシステムを自身のプロジェクトに導入してみてください。
-
-**音の波形から海中を探るように、コードの波形からバグを見つけ出す。**  
-皆さんの開発ライフが、よりクリエイティブで楽しいものになることを祈っています！
-
-> **学習の続き** 
-> ソナーや水中音響の「ドメイン知識（物理・数学）」そのものについて深く学びたい方は、公式姉妹サイトである **[水中音響・ソナー技術入門](/sonar/)** も併せてご覧ください。
+> **関連サイト案内**
+> - C++ の設計・アルゴリズム基礎を深めるなら → **[シロクマ C++ ラボ](/cpp/)**
+> - Linux 上のリアルタイム GUI / マルチスレッド設計なら → **[シロクマ Qt×C++ ラボ](/qt/)**
+> - Linux コマンド・CMake・Git の実務トラブル解決コラムなら → **[技術コラム全体（/column/）](/column/)**

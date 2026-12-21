@@ -3,84 +3,91 @@ import BeforeAfter from '../components/mdx/BeforeAfter';
 
 export const meta = {
   chapterId: 7,
-  category: "自動評価編",
-  title: "Pythonによる「誤差評価・グラフ化」の全自動化",
-  description: "pytestのパラメタライズテストとMatplotlibを連携！何百通りのパラメータ境界値を一括自動検証し、波形比較グラフを自動画像生成してレポート化する手法。",
-  responsibility: "pytest導入・RMSE評価・Matplotlibグラフ自動生成",
-  evolution: "Excelでの手動グラフ作成・目視確認が完全に消滅。エラー起因が一瞬でわかるプロ品質の自動化パイプラインが完成！",
-  tags: ["#pytest", "#Matplotlib", "#自動テスト"]
+  category: 'Python連携・HIL',
+  title: 'pytest × Matplotlib で数理テストと失敗時グラフ自動保存を CI 組み込みする設計',
+  description: 'pytest の @pytest.mark.parametrize による多条件自動検証、浮動小数点誤差・RMSE 許容判定、CI のヘッドレス Linux でもクラッシュしない Matplotlib Agg バックエンド設定、失敗時のみのグラフ出力設計を解説。',
+  responsibility: 'pytestパラメータ化・数理誤差判定・可視化Artifact化',
+  evolution: 'テスト失敗時に原因波形の比較画像だけが CI 上に自動生成・保存され、デバッグ時間を大幅に短縮できます。',
+  tags: ['#pytest', '#Matplotlib', '#回帰テスト', '#CI'],
 };
 
-<Dialogue character="shirokuma" title="シロクマ先生の宣言">
-  「ここからが、ペンギンくんが毎日手作業でやっていた『CSV出力 → Excelでグラフ化 → 目視確認』を完全に駆逐する、テスト自動化のクライマックスだ。Python上で数理的な誤差評価とエラー時のグラフ自動生成を行うよ。」
-</Dialogue>
+## 1. 手動確認を置き換える 3 つの評価指標
 
-## 1. 期待値（正解データ）の用意
+数値処理や物理計算のテストでは、「値が厳密にイコールか」ではなく**理論モデル・参照実装からの誤差が仕様範囲内か**を判定します。
 
-テストを自動化するには「正解」が必要です。今回はC++で実装したフィルタロジックの正解として、Pythonの科学計算ライブラリ `SciPy` のフィルタ関数が出力する結果を「理論値」として扱います。
+| 判定方式 | 記述例 | 向いている対象 | 注意点 |
+| :--- | :--- | :--- | :--- |
+| **`pytest.approx`** | `assert actual == pytest.approx(expected, rel=1e-4)` | スカラー値・小配列 | `0.0` 近傍は相対誤差で落ちるため `abs=1e-7` を併用 |
+| **`np.allclose`** | `assert np.allclose(a, b, rtol=1e-4, atol=1e-6)` | 配列全要素の一括検証 | 1点だけのスパイク外れ値も確実に落としたい時 |
+| **RMSE 閾値** | `rmse = np.sqrt(np.mean((a - b) ** 2))` | ノイズ混入や境界丸め誤差を含む信号 | 平均で薄まるため最大誤差 `np.max(np.abs(a - b))` も併用すると安全 |
 
-## 2. pytestとMatplotlibによる全自動評価システム
+<BeforeAfter
+  beforeText="CSV を開いて手動でグラフ化し、「なんとなく形が合っているからOK」と目視判断。境界条件変更で見落とす。"
+  afterText="@pytest.mark.parametrize で 20 条件を一括回し、RMSE・最大誤差を超えた条件だけ PNG 画像を吐いて即失敗にする。"
+/>
 
-Pythonのテストフレームワークである **pytest** を用いて、C++モジュールの出力を検証するテストコード（`test_sonar.py`）を記述します。
+---
+
+## 2. CI で落ちない `pytest` + `Matplotlib Agg` 実装コード
+
+Linux コンテナや GitHub Actions 上には画面（X11 / Wayland ディスプレイ）が存在しません。**`import matplotlib.pyplot as plt` の直前に `matplotlib.use("Agg")` を宣言**しないと、CI 実行時に GUI バックエンドエラーでテストが落ちることがあるため必須です。
 
 ```python
-# test_sonar.py
+# tests/test_filter_regression.py
+from pathlib import Path
 import numpy as np
 import pytest
+import matplotlib
+matplotlib.use("Agg")  # ヘッドレス環境（Docker / GitHub Actions）で必須
 import matplotlib.pyplot as plt
 from scipy.signal import butter, lfilter
 
-# pybind11でビルドした自作C++モジュールを読み込み
-import build.sonar_dsp as dsp  
+import signal_core
 
-def test_sonar_lowpass_filter():
-    # 1. テストデータの生成（前章の関数を使用）
-    t, input_data = generate_test_signal()
+REPORT_DIR = Path("reports/plots")
 
-    # 2. C++（被試験対象）による高速な計算
-    cpp_filter = dsp.SonarFilter(60.0)
-    cpp_output = cpp_filter.process_array(input_data) # NumPy配列をゼロコピーで渡す
+@pytest.mark.parametrize("cutoff_hz,fs,tolerance", [
+    (30.0, 1000.0, 1e-3),
+    (60.0, 1000.0, 1e-3),
+    (120.0, 2000.0, 2e-3),
+])
+def test_lowpass_matches_scipy_reference(cutoff_hz, fs, tolerance):
+    t = np.linspace(0.0, 1.0, int(fs), endpoint=False)
+    rng = np.random.default_rng(123)
+    x = np.sin(2.0 * np.pi * 20.0 * t) + 0.3 * rng.normal(size=t.shape)
 
-    # 3. Python(SciPy)による理論値の計算（正解データ）
-    b, a = butter(4, 60.0 / (1000.0 / 2), btype='low')
-    expected_output = lfilter(b, a, input_data)
+    # C++ 被試験モジュール実行
+    cpp_out = signal_core.lowpass(x, cutoff_hz=cutoff_hz, fs=fs)
 
-    # 4. RMSE（二乗平均平方根誤差）の算出
-    rmse = np.sqrt(np.mean((cpp_output - expected_output)**2))
+    # Python / SciPy リファレンス値
+    b, a = butter(4, cutoff_hz / (fs * 0.5), btype="low")
+    expected = lfilter(b, a, x)
 
-    # 5. 許容誤差の判定と、失敗時のグラフ自動保存
-    tolerance = 1e-3
+    rmse = float(np.sqrt(np.mean((cpp_out - expected) ** 2)))
     if rmse >= tolerance:
-        # 誤差が大きい場合のみグラフを可視化して保存（デバッグ用）
-        plt.figure(figsize=(10, 5))
-        plt.plot(t, expected_output, label='Expected (SciPy)', linestyle='--')
-        plt.plot(t, cpp_output, label='Actual (C++)', alpha=0.7)
-        plt.title(f"Test Failed - RMSE: {rmse:.5f}")
+        REPORT_DIR.mkdir(parents=True, exist_ok=True)
+        out_png = REPORT_DIR / f"fail_fc{int(cutoff_hz)}_fs{int(fs)}.png"
+
+        plt.figure(figsize=(10, 4))
+        plt.plot(t, expected, label="Expected (SciPy)", linestyle="--")
+        plt.plot(t, cpp_out, label="Actual (C++)", alpha=0.8)
+        plt.title(f"Regression Failed: fc={cutoff_hz}Hz, RMSE={rmse:.6f}")
         plt.legend()
-        plt.savefig("error_report.png")
+        plt.tight_layout()
+        plt.savefig(out_png)
         plt.close()
-        
-        # テストを失敗させる
-        pytest.fail(f"数理評価エラー: RMSE {rmse:.5f} が閾値 {tolerance} を超えました")
+
+        pytest.fail(f"RMSE={rmse:.6f} >= {tolerance} (plot: {out_png})")
 ```
 
-> **重要：エラー時のみ画像を生成する（CIを意識した設計）** 
-> 毎回グラフを生成すると処理時間が延び、CIサーバーのストレージを圧迫します。  
-> 上記のように「テストが失敗（許容誤差を超過）したときだけ画像を保存してレポートする」仕組みにしておくと、実務で非常に使い勝手の良い堅牢なシステムになります。
+---
 
-## 3. 自動評価パイプラインの完成
+## 3. 実務での 3 つの運用ベストプラクティス
 
-<Dialogue character="penguin" title="ペンギンくんの号泣">
-  「うわぁ……！俺がExcelでポチポチやってた作業が、たった数行のPythonコードになった……！しかもテストが落ちたときだけ勝手にグラフ画像が保存されるから、朝出社したら『どこがおかしいか』一目でわかるんスね！」
+1. **成功時は画像を作らない（失敗時のみ生成）**：全パス時に毎回 PNG を描画すると、テスト実行時間が数倍に膨れ上がります。`if rmse >= tolerance:` の分岐内に閉じることで平常時の実行速度を損ないません。
+2. **`plt.close()` を必ず呼ぶ**：パラメトライズ件数が多いと Matplotlib の内部フィギュア領域にメモリが溜まり続けるため、`savefig` 直後に閉じます。
+3. **CI では `if: failure()` で画像を Artifact 回収する**：GitHub Actions の `actions/upload-artifact@v4` で `reports/plots/` を吸い上げておけば、PR 上のブラウザから直接「どの波形でズレたか」を確認できます（[第10章の YAML 構成](/chapter/10/) を参照）。
+
+<Dialogue character="shirokuma" title="「落ちた時だけ証拠を残す」が強み">
+  「毎回の成功レポートを人間が眺める運用は必ず形骸化する。失敗した瞬間にだけ異常波形 PNG と数値差分を突きつけて止まるテストが、一番現場で信用されるぞ。」
 </Dialogue>
-
-<Dialogue character="shirokuma" title="シロクマ先生の総括">
-  「そういうことだ。これで『目視確認による見落とし』はゼロになり、アルゴリズムをリファクタリングしても、一瞬でデグレ（先祖返り）を検知できるようになったね。次章からは、この仕組みをさらに強力にする『シェルスクリプトによる一括実行』と『CI/CD連携』というインフラ技術に踏み込んでいくよ。」
-</Dialogue>
-
-<RelatedLab 
-  target="qt"
-  title="シロクマQt×C++ラボ：産業機器向けリアルタイム波形描画ダッシュボード"
-  description="Python/Matplotlibによる静的なテストレポート生成だけでなく、C++/Qtによる60fpsのリアルタイム波形オシロスコープ描画を学びたい方はこちら。"
-  url="/qt/"
-/>

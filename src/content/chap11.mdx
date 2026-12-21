@@ -1,65 +1,80 @@
 import Dialogue from '../components/mdx/Dialogue';
 import BeforeAfter from '../components/mdx/BeforeAfter';
+import RelatedLab from '../components/mdx/RelatedLab';
 
 export const meta = {
   chapterId: 11,
-  category: "アドバンスド編",
-  title: "HIL（Hardware-in-the-Loop）シミュレーションへの応用",
-  description: "実機が手元になくても大丈夫！UDPソケット通信を活用したHIL（Hardware-in-the-Loop）シミュレーションにより、PC上だけで組み込み通信テストを自動化する手法。",
-  responsibility: "UDP通信・実機連携シミュレーション",
-  evolution: "ソフトウェア単体のテストから、ハードウェアを含めた実環境に近い結合テストまで、同一のエコシステムでカバーできる！",
-  tags: ["#HIL", "#通信", "#システムテスト"]
+  category: 'Python連携・HIL',
+  title: 'Python 疑似センサ × UDP ソケットによる HIL（実機レス）自動結合テストの組み立て方',
+  description: '実機ハードウェア完成を待たずに組込み・通信ロジックを検証する HIL / SIL の比較表、Python UDP疑似センサ送信コード、C++受信側のソケットタイムアウト・構造体パディングとエンディアン注意点まで解説。',
+  responsibility: 'UDP疑似センサ・HIL通信結合テスト',
+  evolution: 'ハードウェア納品前や出張先でも、ローカルPCだけで通信異常・パケットロス耐性・リアルタイム処理を自動テストできます。',
+  tags: ['#HIL', '#UDP', '#組込みテスト', '#シミュレーション'],
 };
 
-<Dialogue character="penguin" title="ペンギンくんの達成感">
-  「CIまで出来たら完璧じゃないスか！これでソナープロジェクトの開発は完了っスね！」
-</Dialogue>
+## 1. SIL と HIL の違い（どこまでソフトウェアだけで試せるか）
 
-<Dialogue character="shirokuma" title="シロクマ先生のさらなる高み">
-  「数理ロジックとしてはね。でも、実際の現場では最終的に『マイコン』や『DSP（デジタルシグナルプロセッサ）』といった実機ハードウェア上でコードが動く。ハードウェアと連携したテスト、つまり**HIL（Hardware-in-the-Loop）**を見据える必要があるんだ。」
-</Dialogue>
+組込み・制御系プロジェクトでは「実機ボードが1台しかなく、順番待ちでテストが進まない」問題が頻発します。Python を使って入力信号や通信パケットを模擬することで、実機到着前に大半の不具合を潰せます。
 
-## 1. HIL（Hardware-in-the-Loop）とは？
+| 検証レベル | 何を使うか | 検証できる内容 | 自動化（CI）のしやすさ |
+| :--- | :--- | :--- | :--- |
+| **MIL（Model-in-the-Loop）** | Python / MATLAB 等のみ | 数理アルゴリズム・制御則そのものの妥当性 | ◎ 単体実行で簡単 |
+| **SIL（Software-in-the-Loop）** | 実機用 C++ コード ＋ Python 模擬入力 | C++ ロジック、メモリ安全性、プロトコル処理 | ◎ **Linux / CI 上で完全自動化可能** |
+| **HIL（Hardware-in-the-Loop）** | 実機マイコン/基板 ＋ 模擬センサ装置（PC） | 実機タイマ精度、実ペリフェラル、割り込み負荷 | ○ 夜間自動ラック等で運用 |
 
-ソフトウェアが正しく動いても、それが最終的に搭載されるハードウェア上で正しく動くとは限りません。HILは、実際のハードウェア（またはその一部）をテストループに組み込み、シミュレータから疑似的なセンサーデータを流し込んで動作を確認する手法です。
+---
 
-## 2. Pythonを「疑似センサー」として使う
+## 2. Python を「疑似センサ」にする UDP テスト基盤
 
-Pythonのネットワーク機能（`socket` など）を活用し、Pythonスクリプトを「センサーハードウェア」に見立てて、UDP通信などでC++アプリケーションに波形データを送りつけるアーキテクチャを構築します。
+ソケット通信（UDP / TCP）を受ける C++ アプリケーションであれば、Python 側を **疑似センサ送信機** として動かすことで、開発初期から実機相当の結合テストが組めます。
 
 ```python
-# pseudo_sensor.py (疑似センサー)
+# tests/mock_sensor_udp.py
 import socket
+import struct
 import time
-from generate_data import generate_test_signal
+import math
 
 UDP_IP = "127.0.0.1"
 UDP_PORT = 5005
 
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-_, signal = generate_test_signal()
+def stream_frames(frames: int = 50, interval_sec: float = 0.01):
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        for seq in range(frames):
+            value = math.sin(2.0 * math.pi * 0.05 * seq)
+            # ネットワークバイトオーダー（ビッグエンディアン: '!'）で uint32 + float64 を詰める
+            payload = struct.pack("!Id", seq, value)
+            sock.sendto(payload, (UDP_IP, UDP_PORT))
+            time.sleep(interval_sec)
+    finally:
+        sock.close()
 
-print("UDP送信開始...")
-for data_point in signal:
-    # データをバイナリ化して送信
-    sock.sendto(data_point.tobytes(), (UDP_IP, UDP_PORT))
-    time.sleep(0.001) # 1kHzのサンプリングレートを疑似再現
+if __name__ == "__main__":
+    stream_frames()
 ```
 
-C++側では、UDPパケットを受信してリアルタイムにフィルタ処理を行うコードを実装します。
+---
 
-## 3. 無限の応用力
+## 3. C++ 受信テストで絶対に気をつける 3 つの実務罠
 
-<BeforeAfter 
-  beforeText="実機が完成するまでテストができず、プロジェクト終盤に実機テストで大量のバグが発覚して炎上する。"
-  afterText="Pythonで作った疑似センサーを使い、開発初期から実機を想定したリアルタイム通信テストを自動化環境で行える。"
+Python と C++ 間でバイナリパケットをやり取りする自動結合テストでは、次の 3 点を押さえるとハマりにくくなります。
+
+1. **受信タイムアウト（`SO_RCVTIMEO`）を必ず設定する**
+   UDP はパケットが欠損・未達になっても再送されません。テストでブロッキング `recvfrom()` を無期限待ちにすると、CI がタイムアウト上限（数時間）までハングします。**`setsockopt` で 500ms〜2s のタイムアウトを設定**し、失敗時に確実に終了させます。
+2. **構造体への直接 `memcpy` とパディングの罠に注意**
+   `struct Packet { uint32_t seq; double val; };` は、コンパイラやアーキテクチャによって `seq` の後ろに **4バイトのパディング** が入ります。Python 側と `struct.pack("!Id", ...)` でやり取りするなら、パディング無しの固定配列オフセットから `std::memcpy` + `ntohl`（エンディアン変換）で読み出すのが安全です。
+3. **CI 並列実行時のポート衝突を避ける（ポート `0` バインド）**
+   固定ポート `5005` を使うと、テスト並列実行時に `Address already in use` で落ちます。C++ テストサーバをポート `0`（OS による空きポート自動割り当て）で起動し、`getsockname` で確定したポート番号を Python クライアントに渡す設計にすると安定します。
+
+<BeforeAfter
+  beforeText="実機ハードウェアが届くまで結合テストに着手できず、納期直前に通信周りの不具合が一斉に噴出する。"
+  afterText="Python 疑似センサ（欠損・異常値・順序逆転注入を含む）を使い、PC・CI上で実機レスの結合回帰テストを毎日回せる。"
 />
 
-このように、これまで学んできた「PythonとC++の連携」は、単なる単体テストにとどまらず、システム全体を俯瞰した高度なシミュレーション環境（HIL等）の構築へとシームレスに発展させることができます。
-
-<RelatedLab 
+<RelatedLab
   target="qt"
   title="シロクマQt×C++ラボ：産業Linux向けリアルタイム計器ダッシュボード構築"
-  description="HILシミュレーションで送受信されるUDPパケットを、車載・産業機器のLinux上で絶対にフリーズしないマルチスレッド描画UIでリアルタイム可視化したい方はこちら。"
+  description="UDPソケットで受信した計測ストリームを、Linux上のマルチスレッドGUIで安全にリアルタイム描画する実装パターンはこちら。"
   url="/qt/"
 />

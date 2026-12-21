@@ -1,4 +1,4 @@
-import { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
@@ -22,8 +22,8 @@ const PageLoader = () => (
   </div>
 );
 
-const CanonicalSync = () => {
-  const { pathname } = useLocation();
+const CanonicalSync = ({ mainRef }: { mainRef: React.RefObject<HTMLElement | null> }) => {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     const clean = pathname.replace(/\/+$/, '');
     const norm = clean ? `${clean}/` : '/';
@@ -32,29 +32,30 @@ const CanonicalSync = () => {
     if (link) link.setAttribute('href', canonicalUrl);
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-  }, [pathname]);
+    if (!hash && mainRef.current) {
+      mainRef.current.scrollTo({ top: 0 });
+    }
+  }, [pathname, hash, mainRef]);
   return null;
 };
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mainRef = useRef<HTMLElement | null>(null);
   const isSubdirectory = window.location.pathname.startsWith('/auto');
   const basename = isSubdirectory ? '/auto' : '/';
 
   return (
     <LabProvider>
       <Router basename={basename}>
-        <CanonicalSync />
+        <CanonicalSync mainRef={mainRef} />
         <div className="flex h-screen overflow-hidden bg-[#f8fafc] text-slate-800 font-sans relative">
           <ArcticBackground />
           <Sidebar isOpen={isMobileMenuOpen} setIsOpen={setIsMobileMenuOpen} />
           <div className="flex-1 flex flex-col h-screen overflow-hidden relative min-w-0 z-10">
-            {/* subtle background glow */}
-            <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-cyan-900/20 blur-[120px] pointer-events-none"></div>
-            
             <Header toggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)} />
             
-            <main className="flex-1 min-w-0 w-full overflow-y-auto overflow-x-hidden relative z-0 flex flex-col justify-between">
+            <main ref={mainRef} className="flex-1 min-w-0 w-full overflow-y-auto overflow-x-hidden relative z-0 flex flex-col justify-between">
               <div className="flex-none w-full min-w-0">
                 <Suspense fallback={<PageLoader />}>
                   <Routes>

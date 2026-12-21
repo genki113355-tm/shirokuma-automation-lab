@@ -3,50 +3,87 @@ import BeforeAfter from '../components/mdx/BeforeAfter';
 
 export const meta = {
   chapterId: 9,
-  category: "CI/CD・インフラ編",
-  title: "Sanitizerによるメモリリーク・クラッシュ解析の自動化",
-  description: "目視では不可能なメモリリーク・境界外アクセスをあぶり出す！AddressSanitizer (ASan) のコンパイラ計装とValgrind動的解析によるC++メモリ安全保証。",
-  responsibility: "メモリ安全性の担保・セグフォ解析",
-  evolution: "原因不明のクラッシュで徹夜することがなくなり、メモリエラーの発生箇所が『何行目か』まで一瞬で特定できる！",
-  tags: ["#C++", "#ASan", "#デバッグ"]
+  category: 'ASan・Bash自動化',
+  title: 'AddressSanitizer（ASan）/ LSan / Valgrind で C++ メモリリーク・範囲外アクセスを自動検知',
+  description: 'AddressSanitizer（ASan）と UndefinedBehaviorSanitizer（UBSan）、Valgrind の特徴・速度差を比較表で整理し、CMakeLists.txt の設定例、ASAN_OPTIONS、出力スタックトレースの読み方まで実務向けに解説。',
+  responsibility: 'ASan / UBSan / Valgrind によるメモリ破壊の自動検知',
+  evolution: '「たまに落ちる原因不明のセグフォ」やヒープ解放漏れを、ソースファイル名と行番号付きでCI実行時に自動特定できます。',
+  tags: ['#ASan', '#UBSan', '#Valgrind', '#メモリリーク'],
 };
 
-<Dialogue character="penguin" title="ペンギンくんの絶望">
-  「数理評価はパスしたんスけど、たまーに実行中に『Segmentation fault（セグフォ）』って出て落ちるコードがあるんスよ……。再現性も低くて、どこで落ちてるか探すのに何日も徹夜してます……」
-</Dialogue>
+## 1. AddressSanitizer・UBSan・Valgrind の違いと選び方
 
-<Dialogue character="shirokuma" title="シロクマ先生の解答">
-  「C++の最も恐ろしい罠、メモリエラーだね。テスト自動化の文脈で重要なのは、『テストを実行した時に、メモリリークや不正アクセスがあったら**自動的にテストを失敗（エラー終了）させる**』ことなんだ。」
-</Dialogue>
+C++ のメモリ破壊・未定義動作・リークは、単体テストのアサーションだけでは素通りすることがよくあります。結論として **普段のテスト・CI には超高速な ASan + UBSan、再コンパイルできない既存バイナリには Valgrind** を使うのが実務の定石です。
 
-## 1. AddressSanitizer (ASan) の導入
+| ツール | 検知できるバグ | 実行速度の低下 | 再コンパイル要否 | 主な用途 |
+| :--- | :--- | :--- | :--- | :--- |
+| **AddressSanitizer (ASan)** | 境界外アクセス、Use-After-Free、二重解放、リーク（LSan統合） | 約 1.5〜2 倍（十分高速） | **必要**（`-fsanitize=address`） | **普段の Debug ビルド・GitHub Actions CI** |
+| **UBSan** | 符号付き整数オーバーフロー、ゼロ除算、未定義シフト、NULL参照 | 約 1.1〜1.3 倍 | **必要**（`-fsanitize=undefined`） | 数値計算・組込みコードの安全な実行確認 |
+| **Valgrind (Memcheck)** | 未初期化メモリ読み取り、リーク、不正読み書き | 約 10〜30 倍（かなり重い） | **不要**（バイナリをそのまま解析） | 再ビルドできない外部バイナリや未初期化値の精密調査 |
 
-現代のC++開発において、メモリエラーの検出にはGCC/Clangに標準搭載されている **AddressSanitizer (ASan)** を使うのが定石です。CMakeの設定に以下の数行を足すだけで、魔法のようにメモリエラーを検知してくれます。
+---
+
+## 2. CMakeLists.txt への安全な導入パターン（オプション切り替え）
+
+Release ビルドに混ぜると実行速度が落ちるため、**専用の CMake オプション（`ENABLE_SANITIZER`）でオン／オフできる構成**にしておくのが一番安全です。
 
 ```cmake
-# CMakeLists.txt に追記（デバッグビルド時のみ有効化）
-# ※「sonar_core」は第3章で作成したプロジェクト固有の自作ライブラリ名です
-if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-    # コンパイルオプション
-    target_compile_options(sonar_core PUBLIC -fsanitize=address -g)
-    # リンクオプション
-    target_link_options(sonar_core PUBLIC -fsanitize=address)
+# CMakeLists.txt
+option(ENABLE_SANITIZER "Enable ASan and UBSan" OFF)
+
+if(ENABLE_SANITIZER AND NOT MSVC)
+  add_compile_options(
+    -fsanitize=address,undefined
+    -fno-omit-frame-pointer
+    -g
+    -O1
+  )
+  add_link_options(-fsanitize=address,undefined)
 endif()
 ```
 
-## 2. 劇的なデバッグ体験の変化
+### ビルドと実行コマンド例
+```bash
+# Sanitizer 有効でビルドし、CTest を回す
+cmake -B build-asan -DENABLE_SANITIZER=ON
+cmake --build build-asan --parallel
+ASAN_OPTIONS="detect_leaks=1:halt_on_error=1:abort_on_error=1" \
+  ctest --test-dir build-asan --output-on-failure
+```
 
-この状態でビルドして pytest を実行すると、もしC++側で「配列の範囲外アクセス」や「解放済みメモリの使用（Use-after-free）」が発生した場合、ただ「セグフォ」と出るだけでなく、**ソースコードの何行目で発生したかという詳細なスタックトレース**を出力した上で、即座にエラーコードを返して終了します。
+- `-fno-omit-frame-pointer` と `-g` を同時指定することで、スタックトレースに関数名・ファイル名・行番号が正確に出ます。
+- `-O1` を付けると `-O0` より大幅に高速に動作しつつ、デバッグ情報も保たれます。
 
-<BeforeAfter 
-  beforeText="『Segmentation fault』という素っ気ないエラーだけ。ソースコードに printf を大量に仕込んで、徹夜でクラッシュ箇所を探し回る。"
-  afterText="ASanが『src/sonar_filter.cppの42行目で、確保した配列サイズを超えて書き込みが発生しました』と具体的に教えてくれる。3分で修正完了。"
+---
+
+## 3. ASan スタックトレースの読み方（典型 2 パターン）
+
+バグを踏むとテストは即座に非ゼロで終了し、次のようなレポートが出ます。
+
+```text
+=================================================================
+==14820==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x602000000028 at pc ...
+WRITE of size 8 at 0x602000000028 thread T0
+    #0 0x55a1c2d418c0 in FilterBuffer src/signal_filter.cpp:42
+    #1 0x55a1c2d45110 in TestBody tests/test_filter.cpp:19
+
+0x602000000028 is located 0 bytes after 40-byte region [0x602000000000,0x602000000028)
+allocated by thread T0 here:
+    #0 0x7f8b2a1e4517 in operator new[](unsigned long)
+    #1 0x55a1c2d41720 in FilterBuffer src/signal_filter.cpp:35
+```
+
+1. **上段（ERROR 行）**：何が起きたか（`heap-buffer-overflow` / `heap-use-after-free` / `Direct leak`）と発生箇所（`src/signal_filter.cpp:42`）。
+2. **下段（allocated / freed by）**：問題のメモリをどこで `new` し、どこで `delete` したか。原因と確保箇所が同時にわかるため、`printf` デバッグより圧倒的に早く修正できます。
+
+<BeforeAfter
+  beforeText="「たまに Segmentation fault で落ちる」状態で printf を大量に埋め込み、原因箇所を推測で探す。"
+  afterText="ASan でテストを回すだけで「42行目で40バイト配列の末尾0バイト後に8バイト書き込んだ」とピンポイント特定する。"
 />
 
-> **注意：Valgrind との使い分け** 
-> AddressSanitizerはコンパイル時にコードを埋め込むため非常に高速ですが、再ビルドが必要です。  
-> 一方、レガシーな巨大プロジェクトなどで再ビルドが難しい場合は、バイナリをそのまま解析できる `valgrind --leak-check=full ./sonar_test` を使用する手もあります。現代的な開発ではASanが主流です。
+> **注意：Python (`pytest`) 配下の C++ (`.so`) に ASan を使う場合の罠**
+> 通常の `/usr/bin/python3` 自体は ASan 付きでビルドされていないため、ASan を付けた `.so` をそのまま `import` すると `ASan runtime does not come first in initial library list` エラーになることがあります。その場合は `LD_PRELOAD=$(gcc -print-file-name=libasan.so) pytest` のように先読みさせるか、単体 C++ テスト（GoogleTest + CTest）側を ASan 専用ビルドで回すのが確実です。
 
-<Dialogue character="penguin" title="ペンギンくんの歓喜">
-  「うおおお！エラーの場所がドンピシャで分かる！これで『メモリ破壊の恐怖』から解放されるっスね！」
+<Dialogue character="shirokuma" title="CI に1本足すだけで効果が大きい">
+  「Release ビルドと別に、GitHub Actions に `ASan + CTest` のジョブを1つ足しておくだけで、マージ前にメモリ破壊バグの大半を自動で止められるぞ。」
 </Dialogue>
