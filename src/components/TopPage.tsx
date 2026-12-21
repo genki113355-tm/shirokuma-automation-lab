@@ -1,48 +1,92 @@
+import { useState } from 'react';
 import { NewsletterSection } from './NewsletterSection';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Terminal, BookOpen, Bug, TestTube, Box, GitBranch, Workflow, Rocket, CheckCircle2, Play } from 'lucide-react';
 import { useLab } from '../contexts/LabContext';
 
+const CI_PREVIEW_STAGES = [
+  {
+    id: 'cmake',
+    label: 'CMake+CTest',
+    cmd: 'cmake -B build && ctest --test-dir build --output-on-failure',
+    steps: [
+      '[CMAKE] Configuring Release targets + gtest_discover_tests',
+      '[BUILD] Compiled core_lib.a & sonar_tests in 1.4s',
+      '[CTEST] 12/12 tests passed (0.08s)',
+    ],
+    summary: '✓ Makefile手書き卒業：1コマンドで全ビルド＆並列テスト',
+  },
+  {
+    id: 'gtest',
+    label: 'GoogleTest',
+    cmd: './build/sonar_tests --gtest_filter=SignalTest.*',
+    steps: [
+      '[ RUN      ] SignalTest.FloatingPointNearExpectation',
+      '[       OK ] SignalTest.FloatingPointNearExpectation (0 ms)',
+      '[  PASSED  ] 8 tests from 2 parameterized suites (TEST_P)',
+    ],
+    summary: '✓ EXPECT_NEAR と TEST_P で数値計算の境界を網羅検証',
+  },
+  {
+    id: 'asan',
+    label: 'ASan+LSan',
+    cmd: 'g++ -fsanitize=address,undefined -g main.cpp && ./a.out',
+    steps: [
+      '[ASAN] Shadow memory initialized (stack/heap/UAF guard)',
+      '[LSAN] Checking heap allocations at process exit...',
+      '[SAFE] Zero buffer overflows or memory leaks detected',
+    ],
+    summary: '✓ 本番障害前にUse-After-Free・メモリリークをCIで即死検知',
+  },
+  {
+    id: 'actions',
+    label: 'GitHub Actions',
+    cmd: 'git push origin main',
+    steps: [
+      '[DOCKER] ubuntu:24.04 cached layer restored (0.9s)',
+      '[PYTEST] 24 pybind11 boundary cases verified',
+      '[GATE] PR merge check passed (build + gtest + ASan)',
+    ],
+    summary: '✓ Pushと同時にDocker・CMake・ASanを自動判定',
+  },
+] as const;
+
 export default function TopPage() {
   const { openLab } = useLab();
+  const [activeStageId, setActiveStageId] = useState<(typeof CI_PREVIEW_STAGES)[number]['id']>('cmake');
+  const currentStage = CI_PREVIEW_STAGES.find((s) => s.id === activeStageId) || CI_PREVIEW_STAGES[0];
 
   return (
-    <div className="w-full min-w-0 shrink-0 p-3 sm:p-5 md:p-6 lg:p-8 max-w-[1600px] mx-auto space-y-8 md:space-y-12 pb-16 overflow-x-clip">
+    <div className="w-full min-w-0 shrink-0 p-3 sm:p-5 md:p-6 lg:p-7 max-w-[1600px] mx-auto space-y-6 md:space-y-10 pb-16 overflow-x-clip">
       
       {/* Hero Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 items-center bg-gradient-to-br from-sky-100/90 via-cyan-50/70 to-white p-4 sm:p-7 md:p-8 lg:p-9 rounded-2xl md:rounded-3xl border border-sky-200/80 shadow-lg gap-5 md:gap-8 relative overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-center bg-gradient-to-br from-sky-100/90 via-cyan-50/70 to-white p-4 sm:p-6 md:p-7 lg:p-8 rounded-2xl md:rounded-3xl border border-sky-200/80 shadow-lg gap-5 md:gap-7 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-cyan-500/10 blur-[80px] md:blur-[100px] rounded-full pointer-events-none"></div>
         
-        {/* 左：タイトルとストーリー＋CTA */}
-        <div className="lg:col-span-7 w-full space-y-3.5 md:space-y-5 relative z-10">
-          <div className="space-y-2.5 sm:space-y-3">
-            <div className="inline-flex items-center gap-2 bg-cyan-100 border border-cyan-300 px-3 md:px-4 py-1.5 rounded-full text-cyan-900 text-xs md:text-sm font-bold shadow-sm max-w-full">
-              <Rocket size={15} className="shrink-0 text-cyan-700" />
-              <span className="leading-snug">C++実務の自動化＆CI/CDガイド</span>
+        {/* 左：タイトルと価値提案＋即断導線 */}
+        <div className="lg:col-span-7 w-full space-y-3 md:space-y-4 relative z-10">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 bg-cyan-100 border border-cyan-300 px-3 py-1 rounded-full text-cyan-900 text-xs font-bold shadow-xs max-w-full">
+              <Rocket size={14} className="shrink-0 text-cyan-700" />
+              <span className="leading-snug">シロクマC++開発自動化ラボ • 実務ビルド・CI/CD実践</span>
             </div>
             <h1
-              className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight tracking-tight"
+              className="text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] font-black text-slate-900 leading-[1.2] tracking-tight"
               style={{ wordBreak: 'auto-phrase' }}
             >
-              <span className="block text-cyan-700 text-sm sm:text-xl md:text-2xl mb-1 md:mb-2 tracking-wider font-bold">シロクマC++開発自動化ラボ</span>
-              C++開発の泥臭い作業、全部「全自動化」しませんか？
+              C++のビルドとテストを、<span className="text-cyan-700">全自動化する。</span>
             </h1>
           </div>
 
-          <h2 className="text-sm sm:text-lg lg:text-xl font-bold text-slate-800 tracking-tight pb-2.5 sm:pb-3.5 border-b border-slate-200/80 leading-relaxed">
-            Python, Docker, CI/CDを活用して、<span className="inline-block text-cyan-900 bg-cyan-100/80 px-1.5 py-0.5 rounded border border-cyan-200 font-bold">C++開発をモダンに自動化する。</span>
-          </h2>
-
-          <p className="text-slate-700 text-xs sm:text-base leading-relaxed max-w-3xl">
-            「ビルド環境を作るだけで一苦労」「手動テストが面倒」「バグ検知が遅れる」——<br className="hidden sm:inline" />
-            <strong>手動ビルド ➔ CMake ➔ 自動テスト ➔ ASan ➔ Docker ➔ GitHub Actions</strong> という完全自動CI/CDパイプラインを1から実践習得します。
+          <p className="text-slate-800 text-xs sm:text-base font-medium leading-relaxed max-w-2xl">
+            「私のPCでは動いたのに」「毎回テストが手動で辛い」を卒業。<strong>CMake / GoogleTest / Python (pytest) / AddressSanitizer / Docker / GitHub Actions</strong> まで、実務の自動化パイプラインを1コマンドずつ手を動かして習得します。
           </p>
 
           {/* ファーストビュー CTA */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-0.5">
             <Link
               to="/chapter/1/"
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base shadow-lg shadow-cyan-600/25 transition-all hover:-translate-y-0.5 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-5 sm:px-6 py-3 rounded-xl text-sm sm:text-base shadow-lg shadow-cyan-600/25 transition-all hover:-translate-y-0.5 active:scale-95"
             >
               <span>第1章から学ぶ（無料）</span>
               <ArrowRight size={18} />
@@ -50,49 +94,91 @@ export default function TopPage() {
             <button
               type="button"
               onClick={openLab}
-              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-sky-50 text-cyan-900 border-2 border-cyan-300 hover:border-cyan-400 font-bold px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base shadow-sm transition-all active:scale-95 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-sky-50 text-cyan-900 border-2 border-cyan-300 hover:border-cyan-400 font-bold px-4 sm:px-5 py-3 rounded-xl text-sm sm:text-base shadow-sm transition-all active:scale-95 cursor-pointer"
             >
               <Play size={16} fill="currentColor" className="text-cyan-700 shrink-0" />
-              <span>コード実行ラボを試す</span>
+              <span>対話ターミナルを試す</span>
             </button>
+          </div>
+
+          {/* すぐ使える逆引き・主要トピック直行バー */}
+          <div className="pt-1">
+            <span className="block text-xs font-mono font-bold text-slate-700 mb-1.5">知りたい技術からすぐ開始：</span>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              <Link to="/chapter/3/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-cyan-50 text-slate-800 hover:text-cyan-900 border border-slate-300 hover:border-cyan-400 shadow-2xs transition">
+                Chap 3: CMake＋CTest統合
+              </Link>
+              <Link to="/appendix/googletest/" className="px-3 py-1.5 rounded-lg bg-cyan-50/90 hover:bg-cyan-100 text-cyan-950 border border-cyan-300 hover:border-cyan-500 shadow-2xs transition">
+                付録: GoogleTest逆引き
+              </Link>
+              <Link to="/chapter/9/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-cyan-50 text-slate-800 hover:text-cyan-900 border border-slate-300 hover:border-cyan-400 shadow-2xs transition">
+                Chap 9: ASanメモリ検知
+              </Link>
+              <Link to="/chapter/10/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-cyan-50 text-slate-800 hover:text-cyan-900 border border-slate-300 hover:border-cyan-400 shadow-2xs transition">
+                Chap 10: GitHub Actions
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* 右：ターミナル風のMISSION */}
-        <div className="lg:col-span-5 w-full relative z-10 flex flex-col gap-4 sm:gap-5">
-          <div className="bg-white/95 border border-sky-200/80 p-5 rounded-2xl shadow-md relative backdrop-blur-sm">
-            <div className="absolute -top-3 left-6 bg-amber-500 text-slate-950 text-xs font-black px-3 py-0.5 rounded-sm shadow-sm tracking-widest">MISSION</div>
-            <p className="text-sm sm:text-base text-slate-900 font-bold mb-2">Q. このプロジェクトのテストを毎回<span className="inline-block">「手動」</span>で実行するのをやめたい。</p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              コードをプッシュした瞬間に、クリーンな環境(Docker)でビルドされ、自動テストとメモリ漏れ検査(ASan)が走り、安全が証明される完全なCI/CDパイプラインを構築せよ。
-            </p>
-          </div>
-
-          {/* ターミナルモックアップ */}
-          <div className="w-full rounded-xl bg-[#0d1117] border border-slate-700 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
-            <div className="flex items-center px-4 py-2 bg-[#161b22] border-b border-slate-700 gap-2">
-              <div className="w-3 h-3 rounded-full bg-rose-500"></div>
-              <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-              <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
-              <span className="ml-2 text-slate-300 font-bold text-xs">CI/CD Pipeline Execution</span>
+        {/* 右：1クリック切替できるインタラクティブ CI パイプラインプレビュー */}
+        <div className="lg:col-span-5 w-full relative z-10 flex flex-col gap-3">
+          <div className="w-full rounded-2xl bg-[#0d1117] border border-slate-700 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
+            <div className="flex items-center justify-between px-3.5 py-2 bg-[#161b22] border-b border-slate-700 gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                <span className="ml-1.5 text-slate-200 font-bold text-xs">MISSION: CI/CD体験プレビュー</span>
+              </div>
+              <button
+                type="button"
+                onClick={openLab}
+                className="text-[11px] px-2.5 py-1 rounded-md bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 font-bold cursor-pointer transition whitespace-nowrap"
+              >
+                ラボで実操作 →
+              </button>
             </div>
-            <div className="p-4 space-y-2 text-slate-100">
-              <div className="flex gap-2">
-                <span className="text-emerald-400">➜</span>
-                <span className="text-cyan-300">~/project</span>
-                <span className="text-white">git push origin main</span>
+
+            {/* ステージ切替タブ */}
+            <div className="flex flex-wrap gap-1.5 px-3.5 pt-2.5 pb-1.5 bg-[#0f1621] border-b border-slate-800">
+              {CI_PREVIEW_STAGES.map((stage) => {
+                const active = stage.id === activeStageId;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => setActiveStageId(stage.id)}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                      active
+                        ? 'bg-cyan-500 text-slate-950 shadow-xs'
+                        : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700'
+                    }`}
+                  >
+                    {stage.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="p-3.5 space-y-2 text-slate-100">
+              <div className="flex items-start gap-2 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-800">
+                <span className="text-emerald-400 shrink-0">$</span>
+                <span className="text-cyan-200 break-all text-xs">{currentStage.cmd}</span>
               </div>
-              <div className="text-slate-400">Enumerating objects: 5, done.</div>
-              <div className="text-slate-400">Writing objects: 100% (3/3), 312 bytes, done.</div>
-              <div className="text-sky-400 animate-pulse mt-2 font-semibold">● Triggering GitHub Actions Workflow...</div>
-              
-              <div className="pt-2 border-l-2 border-slate-700 pl-3 ml-1 space-y-1">
-                <div className="flex items-center gap-2 text-slate-200"><CheckCircle2 size={14} className="text-emerald-400" /> [BUILD] Compiling with CMake (Docker)</div>
-                <div className="flex items-center gap-2 text-slate-200"><CheckCircle2 size={14} className="text-emerald-400" /> [TEST] 23 tests passed successfully</div>
-                <div className="flex items-center gap-2 text-slate-200"><CheckCircle2 size={14} className="text-emerald-400" /> [ASAN] No memory errors detected</div>
+
+              <div className="pt-1 border-l-2 border-slate-700 pl-3 ml-0.5 space-y-1 text-xs">
+                {currentStage.steps.map((line, i) => (
+                  <div key={i} className="flex items-start gap-2 text-slate-200 leading-snug">
+                    <CheckCircle2 size={13} className="text-emerald-400 shrink-0 mt-0.5" />
+                    <span>{line}</span>
+                  </div>
+                ))}
               </div>
-              
-              <div className="text-emerald-400 font-bold mt-2 pt-2 border-t border-slate-800">✓ All checks have passed. Ready for deployment.</div>
+
+              <div className="text-emerald-300 font-bold text-xs pt-2 border-t border-slate-800 leading-snug">
+                {currentStage.summary}
+              </div>
             </div>
           </div>
         </div>
