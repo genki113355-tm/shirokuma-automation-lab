@@ -1,8 +1,9 @@
 import { useMemo, useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock, Search, Sparkles, Terminal } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, Play, Search, Sparkles, Terminal } from 'lucide-react';
 import { AUTO_CATEGORIES, AUTO_COLUMNS, type AutoCategoryId } from '../data/articles';
 import { useLab } from '../contexts/LabContext';
+import { AutoVisualPreview } from './AutoVisualPreview';
 import { NewsletterSection } from './NewsletterSection';
 
 export default function TopPage() {
@@ -52,7 +53,7 @@ export default function TopPage() {
           <div className="space-y-2.5">
             <div className="inline-flex items-center gap-2 bg-cyan-100 border border-cyan-300 px-3 py-1 rounded-full text-cyan-900 text-xs font-bold shadow-2xs max-w-full">
               <BookOpen size={14} className="shrink-0 text-cyan-700" />
-              <span className="leading-snug">シロクマ 開発・デバッグ・テスト・実機環境 コラム集</span>
+              <span className="leading-snug">開発・デバッグ・検証環境 図解レシピ集</span>
             </div>
             <h1
               className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-[1.22] tracking-tight"
@@ -188,24 +189,28 @@ export default function TopPage() {
                 <Link
                   key={item.id}
                   to={item.path}
-                  className="group bg-white border border-slate-200/90 hover:border-cyan-400 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-2xs hover:shadow-md transition-all"
+                  className="group bg-white border border-slate-200/90 hover:border-cyan-500 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-3 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all"
                 >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-50 text-sky-900 border border-sky-200">
-                        {cat?.shortLabel}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500">
-                        <Clock size={12} /> 約{item.readMinutes}分
-                      </span>
+                  <div className="space-y-3">
+                    <AutoVisualPreview id={item.id} />
+
+                    <div className="space-y-1.5 px-0.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-50 text-sky-900 border border-sky-200">
+                          {cat?.shortLabel}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500">
+                          <Clock size={12} /> 約{item.readMinutes}分
+                        </span>
+                      </div>
+                      <h3 className="text-base font-black text-slate-900 group-hover:text-cyan-700 transition-colors leading-snug">
+                        {item.shortTitle}
+                      </h3>
+                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">{item.summary}</p>
                     </div>
-                    <h3 className="text-sm sm:text-base font-black text-slate-900 group-hover:text-cyan-700 transition-colors leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{item.summary}</p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 px-0.5">
                     <div className="flex flex-wrap gap-1">
                       {item.tags.slice(0, 3).map((tag) => (
                         <span key={tag} className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
@@ -213,13 +218,50 @@ export default function TopPage() {
                         </span>
                       ))}
                     </div>
-                    <span className="text-xs font-bold text-cyan-700 group-hover:translate-x-0.5 transition-transform whitespace-nowrap shrink-0">
-                      読む →
+                    <span className="text-xs font-extrabold text-cyan-700 group-hover:translate-x-0.5 transition-transform whitespace-nowrap shrink-0">
+                      図解を見る →
                     </span>
                   </div>
                 </Link>
               );
             })}
+            {activeCategory === 'all' && !query.trim() && (
+              <a
+                href="/column/#shorts"
+                className="group bg-gradient-to-br from-slate-900 via-cyan-950 to-slate-900 border border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-3 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all text-white"
+              >
+                <div className="space-y-3">
+                  <div className="h-32 w-full rounded-xl border border-cyan-500/40 bg-slate-950/80 flex flex-col items-center justify-center gap-2 p-3 text-center">
+                    <div className="w-11 h-11 rounded-full bg-cyan-400/20 border border-cyan-300/60 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition-transform anim-pulse-glow">
+                      <Play size={20} fill="currentColor" />
+                    </div>
+                    <div className="font-mono text-xs font-bold text-cyan-200">
+                      1分図解 YouTube Shorts × 16本
+                    </div>
+                  </div>
+                  <div className="space-y-1.5 px-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                        動画＆横断コラム
+                      </span>
+                      <span className="text-[11px] font-mono text-cyan-300">1分で体感</span>
+                    </div>
+                    <h3 className="text-base font-black text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                      1分アニメでサクッと理解（Shorts 一覧）
+                    </h3>
+                    <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
+                      文字を読む前に、まずは Linux / C++ / 開発ツールの 1 分図解動画と横断コラムで全体像を掴めます。
+                    </p>
+                  </div>
+                </div>
+                <div className="pt-2.5 border-t border-slate-800 flex items-center justify-between gap-2 px-0.5">
+                  <span className="text-[10px] font-mono text-cyan-300">クリックでそのまま再生可</span>
+                  <span className="text-xs font-extrabold text-cyan-300 group-hover:translate-x-0.5 transition-transform whitespace-nowrap shrink-0">
+                    一覧を開く →
+                  </span>
+                </div>
+              </a>
+            )}
           </div>
         )}
       </section>

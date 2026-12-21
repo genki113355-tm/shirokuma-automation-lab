@@ -8,18 +8,108 @@
   }
 }
 
+@keyframes autoFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes autoWaveSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-48px); }
+}
+
+@keyframes autoBarRace {
+  0% { transform: scaleX(0.28); }
+  55% { transform: scaleX(1); }
+  100% { transform: scaleX(0.28); }
+}
+
+@keyframes autoPulseGlow {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes autoPacketX {
+  0% { transform: translateX(-34px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(34px); opacity: 0; }
+}
+
+@keyframes autoFlipLeft {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(18px); }
+}
+
+@keyframes autoFlipRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-18px); }
+}
+
+.anim-auto-flow {
+  stroke-dasharray: 6 6;
+  animation: autoFlow 1.4s linear infinite;
+}
+
+.anim-wave-slide {
+  animation: autoWaveSlide 2.6s linear infinite;
+}
+
+.anim-bar-race-1 {
+  transform-origin: left center;
+  animation: autoBarRace 2.4s ease-in-out infinite;
+}
+.anim-bar-race-2 {
+  transform-origin: left center;
+  animation: autoBarRace 2.4s ease-in-out 0.45s infinite;
+}
+.anim-bar-race-3 {
+  transform-origin: left center;
+  animation: autoBarRace 2.4s ease-in-out 0.9s infinite;
+}
+
+.anim-pulse-glow {
+  animation: autoPulseGlow 2.2s ease-in-out infinite;
+}
+
+.anim-packet-x {
+  animation: autoPacketX 1.8s ease-in-out infinite;
+}
+
+.anim-flip-l {
+  animation: autoFlipLeft 2.8s ease-in-out infinite;
+}
+
+.anim-flip-r {
+  animation: autoFlipRight 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-auto-flow,
+  .anim-wave-slide,
+  .anim-bar-race-1,
+  .anim-bar-race-2,
+  .anim-bar-race-3,
+  .anim-pulse-glow,
+  .anim-packet-x,
+  .anim-flip-l,
+  .anim-flip-r {
+    animation: none !important;
+  }
+}
+
 /* Custom Scrollbar for Sidebar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent; 
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1; 
+  background: #cbd5e1;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8; 
+  background: #94a3b8;
 }
