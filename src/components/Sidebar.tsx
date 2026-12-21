@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 
 export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIsOpen?: (v: boolean) => void }) {
   const location = useLocation();
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname.replace(/\/+$/, '') === path.replace(/\/+$/, '');
   const closeDrawer = () => {
     if (setIsOpen) setIsOpen(false);
   };
@@ -62,7 +62,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
         {/* Quick Nav / 付録ショートカット */}
         <div className="pb-1 space-y-1.5">
           <Link
-            to="/appendix/googletest"
+            to="/appendix/googletest/"
             onClick={closeDrawer}
             className={`flex items-center justify-between p-2 rounded-lg border text-xs font-bold transition-all ${
               isActive('/appendix/googletest')
@@ -79,7 +79,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             </span>
           </Link>
           <Link
-            to="/appendix/ctest"
+            to="/appendix/ctest/"
             onClick={closeDrawer}
             className={`flex items-center justify-between p-2 rounded-lg border text-xs font-bold transition-all ${
               isActive('/appendix/ctest')
@@ -103,7 +103,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             <span>環境構築編</span>
           </div>
           <ul className="space-y-2">
-            <Link to="/chapter/1" onClick={closeDrawer} className="block">
+            <Link to="/chapter/1/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/1') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/1') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 1】</span>
@@ -113,7 +113,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
               </li>
             </Link>
             
-            <Link to="/chapter/2" onClick={closeDrawer} className="block">
+            <Link to="/chapter/2/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/2') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/2') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 2】</span>
@@ -134,7 +134,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             <ChevronDown size={14} />
           </div>
           <ul className="space-y-2">
-            <Link to="/chapter/3" onClick={closeDrawer} className="block">
+            <Link to="/chapter/3/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/3') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/3') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 3】</span>
@@ -143,7 +143,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                 <p className={`text-sm ${isActive('/chapter/3') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>CMakeによるビルドとテスト統合</p>
               </li>
             </Link>
-            <Link to="/chapter/4" onClick={closeDrawer} className="block">
+            <Link to="/chapter/4/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/4') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/4') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 4】</span>
@@ -152,7 +152,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                 <p className={`text-sm ${isActive('/chapter/4') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>GoogleTestによるC++網羅テスト</p>
               </li>
             </Link>
-            <Link to="/chapter/5" onClick={closeDrawer} className="block">
+            <Link to="/chapter/5/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/5') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/5') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 5】</span>
@@ -161,7 +161,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                 <p className={`text-sm ${isActive('/chapter/5') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>PythonからC++を直接叩く</p>
               </li>
             </Link>
-            <Link to="/chapter/6" onClick={closeDrawer} className="block">
+            <Link to="/chapter/6/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/6') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/6') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 6】</span>
@@ -170,7 +170,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                 <p className={`text-sm ${isActive('/chapter/6') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>NumPyによるテストデータ生成</p>
               </li>
             </Link>
-            <Link to="/chapter/7" onClick={closeDrawer} className="block">
+            <Link to="/chapter/7/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/7') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/7') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 7】</span>
@@ -192,7 +192,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             <ChevronDown size={14} />
           </div>
           <ul className="space-y-2">
-            <Link to="/chapter/8" onClick={closeDrawer} className="block">
+            <Link to="/chapter/8/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/8') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/8') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 8】</span>
@@ -201,7 +201,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                 <p className={`text-sm ${isActive('/chapter/8') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>シェルスクリプトでの一括実行</p>
               </li>
             </Link>
-            <Link to="/chapter/9" onClick={closeDrawer} className="block">
+            <Link to="/chapter/9/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/9') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/9') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 9】</span>
@@ -210,7 +210,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                 <p className={`text-sm ${isActive('/chapter/9') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>Sanitizerによるメモリ解析</p>
               </li>
             </Link>
-            <Link to="/chapter/10" onClick={closeDrawer} className="block">
+            <Link to="/chapter/10/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/10') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/10') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 10】</span>
@@ -232,7 +232,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             <ChevronDown size={14} />
           </div>
           <ul className="space-y-2">
-            <Link to="/chapter/11" onClick={closeDrawer} className="block">
+            <Link to="/chapter/11/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/11') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/11') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 11】</span>
@@ -241,7 +241,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                 <p className={`text-sm ${isActive('/chapter/11') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>HILシミュレーションへの応用</p>
               </li>
             </Link>
-            <Link to="/chapter/12" onClick={closeDrawer} className="block">
+            <Link to="/chapter/12/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/chapter/12') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/chapter/12') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【Chap 12】</span>
@@ -263,7 +263,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
             <ChevronDown size={14} />
           </div>
           <ul className="space-y-2">
-            <Link to="/appendix/googletest" onClick={closeDrawer} className="block">
+            <Link to="/appendix/googletest/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/appendix/googletest') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/appendix/googletest') ? 'text-cyan-900 font-black' : 'text-slate-500 font-bold'}`}>【付録 1】</span>
@@ -272,7 +272,7 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean, setIs
                 <p className={`text-sm ${isActive('/appendix/googletest') ? 'text-slate-900 font-bold' : 'text-slate-700 font-medium'}`}>GoogleTest 逆引き実践リファレンス</p>
               </li>
             </Link>
-            <Link to="/appendix/ctest" onClick={closeDrawer} className="block">
+            <Link to="/appendix/ctest/" onClick={closeDrawer} className="block">
               <li className={`border rounded-lg p-3 cursor-pointer transition-all ${isActive('/appendix/ctest') ? 'bg-cyan-50/80 border-2 border-cyan-400 shadow-xs' : 'bg-slate-50/70 border-slate-200/80 hover:border-cyan-300 hover:bg-sky-50/40'}`}>
                 <div className="flex justify-between items-start mb-1">
                   <span className={`text-xs ${isActive('/appendix/ctest') ? 'text-teal-900 font-black' : 'text-slate-500 font-bold'}`}>【付録 2】</span>

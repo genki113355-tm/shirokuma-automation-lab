@@ -41,7 +41,7 @@ export default function TopPage() {
           {/* ファーストビュー CTA */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
             <Link
-              to="/chapter/1"
+              to="/chapter/1/"
               className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base shadow-lg shadow-cyan-600/25 transition-all hover:-translate-y-0.5 active:scale-95"
             >
               <span>第1章から学ぶ（無料）</span>
@@ -159,7 +159,7 @@ export default function TopPage() {
             </p>
           </div>
           <Link
-            to="/appendix/googletest"
+            to="/appendix/googletest/"
             className="shrink-0 bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm sm:text-base group"
           >
             リファレンスを読む ➔
@@ -167,7 +167,7 @@ export default function TopPage() {
         </div>
 
         <div className="flex justify-center mt-8 sm:mt-10 pb-2">
-          <Link to="/chapter/1" className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-8 sm:px-12 py-4 sm:py-5 rounded-2xl text-base sm:text-xl transition-all hover:-translate-y-0.5 shadow-lg shadow-cyan-600/25 w-full sm:w-auto">
+          <Link to="/chapter/1/" className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-8 sm:px-12 py-4 sm:py-5 rounded-2xl text-base sm:text-xl transition-all hover:-translate-y-0.5 shadow-lg shadow-cyan-600/25 w-full sm:w-auto">
             自動化チュートリアルを始める <ArrowRight size={22} />
           </Link>
         </div>

@@ -464,7 +464,7 @@ export default function ChapterContent() {
                   </p>
                 </div>
                 <Link
-                  to="/appendix/googletest"
+                  to="/appendix/googletest/"
                   aria-label="GoogleTest逆引き実践リファレンスを読む"
                   className="bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] shadow-sm"
                 >
@@ -489,7 +489,7 @@ export default function ChapterContent() {
                   </p>
                 </div>
                 <Link
-                  to="/appendix/ctest"
+                  to="/appendix/ctest/"
                   aria-label="CTest実践リファレンスを読む"
                   className="bg-teal-600 hover:bg-teal-500 text-white font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] shadow-sm"
                 >
@@ -538,7 +538,7 @@ export default function ChapterContent() {
             </Link>
             {chapterIdNum > 1 && (
               <Link
-                to={`/chapter/${chapterIdNum - 1}`}
+                to={`/chapter/${chapterIdNum - 1}/`}
                 aria-label={`第${chapterIdNum - 1}章へ戻る`}
                 className="text-slate-600 hover:text-cyan-800 text-xs sm:text-sm font-mono flex items-center gap-1 transition-colors border-l border-slate-300 pl-3 font-medium"
               >
@@ -548,7 +548,7 @@ export default function ChapterContent() {
           </div>
           {chapterIdNum < 12 ? (
             <Link 
-              to={`/chapter/${chapterIdNum + 1}`} 
+              to={`/chapter/${chapterIdNum + 1}/`} 
               aria-label={`第${chapterIdNum + 1}章へ進む`}
               className="w-full sm:w-auto justify-center bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-6 sm:px-8 py-3 rounded-lg flex items-center gap-2 transition-all hover:scale-105 shadow-md"
             >

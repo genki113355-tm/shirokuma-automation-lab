@@ -61,8 +61,8 @@ export default function AppendixContent() {
   const relatedChapter = isCTest ? 3 : 4;
   const relatedChapterName = isCTest ? '第3章（CMake/CTest統合）' : '第4章（GoogleTest網羅テスト）';
   const otherAppendix = isCTest
-    ? { path: '/appendix/googletest', label: '【付録1】GoogleTest 逆引きリファレンスを見る ➔' }
-    : { path: '/appendix/ctest', label: '【付録2】CTest 逆引きリファレンスを見る ➔' };
+    ? { path: '/appendix/googletest/', label: '【付録1】GoogleTest 逆引きリファレンスを見る ➔' }
+    : { path: '/appendix/ctest/', label: '【付録2】CTest 逆引きリファレンスを見る ➔' };
 
   return (
     <div className="w-full min-w-0 shrink-0 p-4 sm:p-6 md:p-10 max-w-[1600px] mx-auto space-y-6 sm:space-y-8 pb-20 overflow-x-clip">
@@ -168,7 +168,7 @@ export default function AppendixContent() {
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
             <Link
-              to={`/chapter/${relatedChapter}`}
+              to={`/chapter/${relatedChapter}/`}
               aria-label={`${relatedChapterName}に戻る`}
               className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-3 rounded-xl border border-slate-300 flex items-center justify-center gap-2 text-sm transition-colors shadow-xs"
             >

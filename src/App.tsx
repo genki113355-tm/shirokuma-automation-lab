@@ -1,5 +1,5 @@
-import { useState, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useState, useEffect, Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -22,6 +22,20 @@ const PageLoader = () => (
   </div>
 );
 
+const CanonicalSync = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const clean = pathname.replace(/\/+$/, '');
+    const norm = clean ? `${clean}/` : '/';
+    const canonicalUrl = `https://shirokuma-tech.jp/auto${norm}`;
+    const link = document.querySelector('link[rel="canonical"]');
+    if (link) link.setAttribute('href', canonicalUrl);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+  }, [pathname]);
+  return null;
+};
+
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isSubdirectory = window.location.pathname.startsWith('/auto');
@@ -30,6 +44,7 @@ function App() {
   return (
     <LabProvider>
       <Router basename={basename}>
+        <CanonicalSync />
         <div className="flex h-screen overflow-hidden bg-[#f8fafc] text-slate-800 font-sans relative">
           <ArcticBackground />
           <Sidebar isOpen={isMobileMenuOpen} setIsOpen={setIsMobileMenuOpen} />
@@ -44,8 +59,10 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <Routes>
                     <Route path="/" element={<TopPage />} />
+                    <Route path="/lab/*" element={<TopPage />} />
                     <Route path="/chapter/:id" element={<ChapterContent />} />
                     <Route path="/appendix/:id" element={<AppendixContent />} />
+                    <Route path="*" element={<TopPage />} />
                   </Routes>
                 </Suspense>
                 <Suspense fallback={null}>
