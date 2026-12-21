@@ -4,6 +4,7 @@ import { BookOpen, Clock, Home, Play, Zap } from 'lucide-react';
 import { useLab } from '../contexts/LabContext';
 import { AUTO_CATEGORIES, AUTO_COLUMNS, getAutoColumnByPath } from '../data/articles';
 import { NewsletterSection } from './NewsletterSection';
+import { CodePre } from './mdx/CodePre';
 import MdxLink from './mdx/MdxLink';
 
 export default function AppendixContent() {
@@ -61,7 +62,7 @@ export default function AppendixContent() {
         </p>
       </div>
     ),
-    pre: (props: any) => <pre className="w-full max-w-full overflow-x-auto rounded-xl p-4" {...props} />,
+    pre: (props: any) => <CodePre {...props} />,
     thead: (props: any) => <thead className="bg-slate-100 border-b border-slate-200 text-slate-900 font-bold" {...props} />,
     th: (props: any) => <th className="p-3.5 text-slate-900 font-bold border-b border-slate-200 whitespace-nowrap" {...props} />,
     td: (props: any) => <td className="p-3.5 border-b border-slate-100 text-slate-700 align-top leading-relaxed" {...props} />,
@@ -135,6 +136,7 @@ export default function AppendixContent() {
                      prose-blockquote:not-italic prose-blockquote:quotes-none
                      prose-li:text-slate-700 prose-strong:text-cyan-900 prose-strong:font-bold
                      prose-code:text-cyan-900 prose-code:bg-slate-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:border prose-code:border-slate-200 prose-code:before:content-none prose-code:after:content-none
+                     [&_pre_code]:!bg-transparent [&_pre_code]:!text-slate-100 [&_pre_code]:!p-0 [&_pre_code]:!border-0 [&_pre_code]:!rounded-none
                      prose-a:text-cyan-700 hover:prose-a:text-cyan-800 prose-a:font-semibold"
         >
           <Content components={mdxComponents} />

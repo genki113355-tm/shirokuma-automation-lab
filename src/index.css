@@ -98,6 +98,19 @@
   }
 }
 
+/* Keep fenced code inside prose crisp dark without inheriting inline code background */
+.prose pre {
+  background-color: #0d1117 !important;
+  color: #e2e8f0 !important;
+}
+.prose pre code {
+  background-color: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
 /* Custom Scrollbar for Sidebar */
 ::-webkit-scrollbar {
   width: 6px;
