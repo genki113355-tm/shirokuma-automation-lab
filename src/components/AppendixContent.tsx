@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { BookOpen, Clock, Home, Play, Zap } from 'lucide-react';
 import { useLab } from '../contexts/LabContext';
-import { AUTO_COLUMNS, getAutoColumnByPath } from '../data/articles';
+import { AUTO_CATEGORIES, AUTO_COLUMNS, getAutoColumnByPath } from '../data/articles';
 import { NewsletterSection } from './NewsletterSection';
+import MdxLink from './mdx/MdxLink';
 
 export default function AppendixContent() {
   const { openLab } = useLab();
@@ -18,7 +19,7 @@ export default function AppendixContent() {
         setModule(m);
         setLoading(false);
         if (m.meta?.title) {
-          document.title = `${m.meta.title} | シロクマ開発自動化コラム`;
+          document.title = `${m.meta.title} | シロクマ開発・テスト環境コラム`;
         }
       })
       .catch((err) => {
@@ -36,19 +37,23 @@ export default function AppendixContent() {
   if (!meta) return <div className="p-8 text-red-500">Error: Metadata missing.</div>;
 
   const currentCol = getAutoColumnByPath(`/appendix/${id}/`);
-  const isCTest = id === 'ctest';
-  const relatedChapter = isCTest ? 3 : 4;
-  const relatedCol = AUTO_COLUMNS.filter((c) => c.category === 'build-test' && c.path !== `/appendix/${id}/`);
+  const currentCategory = currentCol
+    ? AUTO_CATEGORIES.find((c) => c.id === currentCol.category)
+    : undefined;
+  const relatedCols = currentCol
+    ? AUTO_COLUMNS.filter((c) => c.category === currentCol.category && c.path !== currentCol.path)
+    : [];
 
   const mdxComponents = {
+    a: (props: any) => <MdxLink {...props} />,
     table: (props: any) => (
       <div className="not-prose my-6 space-y-2.5">
         <div className="overflow-x-auto border border-slate-200 rounded-xl shadow-sm bg-white">
           <table className="w-full border-collapse text-left text-xs sm:text-sm m-0" {...props} />
         </div>
         <p className="m-0 px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-200 border-l-4 border-l-cyan-600 text-xs sm:text-[13px] text-slate-900 leading-relaxed">
-          <strong className="text-cyan-900">逆引き・手元確認:</strong>{' '}
-          よく使う構文整理とあわせて、CMake/テスト自動化の体系書・検証環境を{' '}
+          <strong className="text-cyan-900">実機・環境確認:</strong>{' '}
+          よく使う設定・計測手順とあわせて、実務向けの技術書籍・検証用開発環境を{' '}
           <a href="#auto-books" className="text-cyan-800 font-bold underline">
             推奨書籍・開発環境サポート [PR] ↓
           </a>{' '}
@@ -76,10 +81,14 @@ export default function AppendixContent() {
           <Home size={13} /> コラム一覧
         </Link>
         <span>/</span>
-        <Link to="/?cat=build-test" className="hover:text-cyan-700 transition-colors font-medium">
-          CMake・単体テスト
-        </Link>
-        <span>/</span>
+        {currentCategory && (
+          <>
+            <Link to={`/?cat=${currentCategory.id}`} className="hover:text-cyan-700 transition-colors font-medium">
+              {currentCategory.label}
+            </Link>
+            <span>/</span>
+          </>
+        )}
         <span className="text-cyan-900 font-bold">{currentCol?.shortTitle || meta.title}</span>
       </nav>
 
@@ -88,8 +97,13 @@ export default function AppendixContent() {
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="bg-cyan-100 text-cyan-900 border border-cyan-300 px-2.5 py-1 rounded-md text-xs font-bold inline-flex items-center gap-1.5">
-              <BookOpen size={13} className="text-cyan-700" /> CMake・単体テスト 逆引きレシピ
+              <BookOpen size={13} className="text-cyan-700" /> {currentCategory?.label || meta.category}
             </span>
+            {currentCol && (
+              <span className="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-md text-xs font-bold">
+                {currentCol.badge}
+              </span>
+            )}
           </div>
           {currentCol && (
             <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-500">
@@ -127,50 +141,61 @@ export default function AppendixContent() {
         </div>
       </article>
 
-      {/* Related Build/Test Columns */}
-      <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3 shadow-2xs">
-        <h2 className="text-base sm:text-lg font-black text-slate-900">あわせて読みたい CMake / テスト関連コラム</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {relatedCol.map((rel) => (
-            <Link
-              key={rel.id}
-              to={rel.path}
-              className="p-3.5 rounded-xl bg-slate-50 hover:bg-cyan-50/70 border border-slate-200 hover:border-cyan-400 transition block"
-            >
-              <div className="text-[11px] font-bold text-cyan-800 mb-1">{rel.badge}</div>
-              <div className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{rel.shortTitle} →</div>
+      {/* Related Same-Category Columns */}
+      {relatedCols.length > 0 && (
+        <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3 shadow-2xs">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base sm:text-lg font-black text-slate-900">
+              同じカテゴリの関連コラム（{currentCategory?.label}）
+            </h2>
+            <Link to={`/?cat=${currentCol?.category}`} className="text-xs font-bold text-cyan-700 hover:underline">
+              カテゴリ一覧 →
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {relatedCols.map((rel) => (
+              <Link
+                key={rel.id}
+                to={rel.path}
+                className="p-3.5 rounded-xl bg-slate-50 hover:bg-cyan-50/70 border border-slate-200 hover:border-cyan-400 transition block"
+              >
+                <div className="text-[11px] font-bold text-cyan-800 mb-1">{rel.badge}</div>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{rel.shortTitle} →</div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* Optional Lab Tool */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="text-xs font-bold text-cyan-800">補助演習（任意）</div>
-          <p className="text-xs sm:text-sm font-bold text-slate-900">
-            CMake / CTest / GoogleTest 実行の流れをブラウザ上の疑似端末で試す
-          </p>
+      {/* Optional Lab Tool when missionChapterId exists */}
+      {currentCol?.missionChapterId && (
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="text-xs font-bold text-cyan-800">補助演習（任意）</div>
+            <p className="text-xs sm:text-sm font-bold text-slate-900">
+              関連コマンドの実行手順をブラウザ上の疑似端末で試す
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => openLab(currentCol.missionChapterId)}
+            className="shrink-0 bg-white hover:bg-cyan-50 border border-cyan-300 text-cyan-900 font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 text-xs transition cursor-pointer"
+          >
+            <Play size={14} fill="currentColor" className="text-cyan-700" />
+            <span>対話ターミナルで試す</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => openLab(relatedChapter)}
-          className="shrink-0 bg-white hover:bg-cyan-50 border border-cyan-300 text-cyan-900 font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 text-xs transition cursor-pointer"
-        >
-          <Play size={14} fill="currentColor" className="text-cyan-700" />
-          <span>対話ターミナルで試す</span>
-        </button>
-      </div>
+      )}
 
       {/* 推奨書籍＆検証環境サポート (#auto-books) */}
       <NewsletterSection />
 
       <div className="flex justify-between items-center flex-wrap gap-3 pt-4 border-t border-slate-200">
         <Link to="/" className="text-slate-700 hover:text-cyan-800 text-xs sm:text-sm font-bold">
-          ← 開発自動化コラム一覧へ戻る
+          ← 開発・テスト・実機環境コラム一覧へ戻る
         </Link>
-        <a href="/column/cmake-target-link-libraries-modern/" className="text-xs font-bold text-emerald-700 hover:underline">
-          関連コラム：モダンCMake PUBLIC / PRIVATE / INTERFACE 設計 →
+        <a href="/column/" className="text-xs font-bold text-emerald-700 hover:underline">
+          Linux / Git / ネットワーク横断コラム（/column/）を見る →
         </a>
       </div>
     </div>

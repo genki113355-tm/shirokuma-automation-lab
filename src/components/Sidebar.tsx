@@ -62,11 +62,11 @@ export default function Sidebar({ isOpen, setIsOpen }: { isOpen?: boolean; setIs
           />
           <div className="min-w-0">
             <div className="text-slate-900 font-black text-base leading-tight">
-              シロクマ開発自動化
+              シロクマ開発・実機
               <br />
-              実務コラム集
+              環境コラム集
             </div>
-            <p className="text-[11px] text-cyan-800 font-bold mt-0.5">CMake / gtest / ASan / CI</p>
+            <p className="text-[11px] text-cyan-800 font-bold mt-0.5">CMake / ASan / JTAG / CI</p>
           </div>
         </Link>
 

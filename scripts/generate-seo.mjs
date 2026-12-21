@@ -10,25 +10,28 @@ const distDir = path.join(rootDir, 'dist');
 const contentDir = path.join(rootDir, 'src', 'content');
 
 const baseUrl = 'https://shirokuma-tech.jp/auto';
-const siteTitle = 'C++・Linux 開発自動化 ＆ テスト実務コラム集（CMake・GoogleTest・ASan・CI/CD）｜シロクマTech';
+const siteTitle = '開発・デバッグ・テスト・実機環境 コラム集（CMake・ASan・JTAG・オシロ・CI）｜シロクマTech';
 const siteDesc =
-  'C++・Linux開発のビルド自動化とテスト品質管理を扱う実務コラム集。CMake・CTest・GoogleTest逆引き、AddressSanitizerメモリ解析、Docker環境固定、GitHub Actions CI/CD、pybind11/pytest連携をコピペ実践コード付きで解説。';
+  'C++・組込み・Linux現場の開発環境・デバッグ環境・実機検証ノウハウを集約した実務コラム集。CMake・GoogleTest逆引き、ASan/Valgrind、JTAG/SWD・ハイゼンバグ切り分け、オシロ・ロジアナ・Tera Term、Hex/CRLF対策、Docker・GitHub Actionsまで網羅解説。';
 
 const ARTICLE_SPECS = [
-  { path: 'appendix/googletest', mdxRel: 'appendix/googletest.mdx', categoryLabel: 'CMake・単体テスト' },
-  { path: 'appendix/ctest', mdxRel: 'appendix/ctest.mdx', categoryLabel: 'CMake・単体テスト' },
-  { path: 'chapter/9', mdxRel: 'chap9.mdx', categoryLabel: 'ASan・Bash自動化' },
-  { path: 'chapter/10', mdxRel: 'chap10.mdx', categoryLabel: 'Docker・CI/CD設計' },
-  { path: 'chapter/3', mdxRel: 'chap3.mdx', categoryLabel: 'CMake・単体テスト' },
-  { path: 'chapter/4', mdxRel: 'chap4.mdx', categoryLabel: 'CMake・単体テスト' },
-  { path: 'chapter/2', mdxRel: 'chap2.mdx', categoryLabel: 'Docker・CI/CD設計' },
-  { path: 'chapter/8', mdxRel: 'chap8.mdx', categoryLabel: 'ASan・Bash自動化' },
-  { path: 'chapter/5', mdxRel: 'chap5.mdx', categoryLabel: 'Python連携・HIL' },
-  { path: 'chapter/6', mdxRel: 'chap6.mdx', categoryLabel: 'Python連携・HIL' },
-  { path: 'chapter/7', mdxRel: 'chap7.mdx', categoryLabel: 'Python連携・HIL' },
-  { path: 'chapter/11', mdxRel: 'chap11.mdx', categoryLabel: 'Python連携・HIL' },
-  { path: 'chapter/1', mdxRel: 'chap1.mdx', categoryLabel: 'ASan・Bash自動化' },
-  { path: 'chapter/12', mdxRel: 'chap12.mdx', categoryLabel: 'Docker・CI/CD設計' },
+  { path: 'appendix/googletest', mdxRel: 'appendix/googletest.mdx', categoryLabel: 'ビルド・単体テスト環境' },
+  { path: 'appendix/ctest', mdxRel: 'appendix/ctest.mdx', categoryLabel: 'ビルド・単体テスト環境' },
+  { path: 'chapter/9', mdxRel: 'chap9.mdx', categoryLabel: 'デバッグ・メモリ解析環境' },
+  { path: 'appendix/jtag-ice-debug', mdxRel: 'appendix/jtag-ice-debug.mdx', categoryLabel: 'デバッグ・メモリ解析環境' },
+  { path: 'appendix/oscilloscope-logic-analyzer', mdxRel: 'appendix/oscilloscope-logic-analyzer.mdx', categoryLabel: '実機ツール・連携検証' },
+  { path: 'appendix/binary-endian-crlf-tools', mdxRel: 'appendix/binary-endian-crlf-tools.mdx', categoryLabel: '実機ツール・連携検証' },
+  { path: 'chapter/10', mdxRel: 'chap10.mdx', categoryLabel: 'コンテナ・CI/CD環境' },
+  { path: 'chapter/3', mdxRel: 'chap3.mdx', categoryLabel: 'ビルド・単体テスト環境' },
+  { path: 'chapter/4', mdxRel: 'chap4.mdx', categoryLabel: 'ビルド・単体テスト環境' },
+  { path: 'chapter/2', mdxRel: 'chap2.mdx', categoryLabel: 'コンテナ・CI/CD環境' },
+  { path: 'chapter/8', mdxRel: 'chap8.mdx', categoryLabel: 'デバッグ・メモリ解析環境' },
+  { path: 'chapter/5', mdxRel: 'chap5.mdx', categoryLabel: '実機ツール・連携検証' },
+  { path: 'chapter/6', mdxRel: 'chap6.mdx', categoryLabel: '実機ツール・連携検証' },
+  { path: 'chapter/7', mdxRel: 'chap7.mdx', categoryLabel: '実機ツール・連携検証' },
+  { path: 'chapter/11', mdxRel: 'chap11.mdx', categoryLabel: '実機ツール・連携検証' },
+  { path: 'chapter/1', mdxRel: 'chap1.mdx', categoryLabel: 'デバッグ・メモリ解析環境' },
+  { path: 'chapter/12', mdxRel: 'chap12.mdx', categoryLabel: 'コンテナ・CI/CD環境' },
 ];
 
 function escapeHtml(str) {
@@ -294,7 +297,7 @@ async function generateSEO() {
 
     const topInitialContent = `
       <main style="max-width:980px;margin:32px auto;padding:28px;font-family:sans-serif;line-height:1.7;color:#0f172a;background:#ffffff;border-radius:16px;border:1px solid #e2e8f0;">
-        <h1 style="font-size:28px;margin:0 0 10px;">C++・Linux 開発自動化 ＆ テスト実務コラム集</h1>
+        <h1 style="font-size:28px;margin:0 0 10px;">開発・デバッグ・テスト・実機環境 コラム集</h1>
         <p style="font-size:15.5px;color:#334155;margin:0 0 22px;">${escapeHtml(siteDesc)}</p>
         <h2 style="font-size:20px;margin:20px 0 12px;border-bottom:2px solid #bae6fd;padding-bottom:6px;">全${parsedArticles.length}本 実務レシピ・コラム一覧</h2>
         <ul style="padding-left:20px;margin:0;display:flex;flex-direction:column;gap:10px;font-size:15px;">
@@ -322,10 +325,10 @@ async function generateSEO() {
     {
       path: 'lab',
       categoryLabel: '補助ツール',
-      title: '対話コマンド演習（補助ツール） | シロクマ開発自動化コラム',
+      title: '対話コマンド演習（補助ツール） | シロクマ開発・実機環境コラム',
       heading: '対話コマンド演習（CMake・GoogleTest・pytest・Docker）',
-      desc: 'ローカル環境なしでC++自動化コマンドの手順を確認できる補助用対話演習です。',
-      bodyHtml: `<p>JavaScript 有効環境ではブラウザ上の対話演習が開きます。通常の実務設定・コード例は <a href="/auto/">開発自動化コラム一覧</a> をご覧ください。</p>`,
+      desc: 'ローカル環境なしでC++開発・テストコマンドの手順を確認できる補助用対話演習です。',
+      bodyHtml: `<p>JavaScript 有効環境ではブラウザ上の対話演習が開きます。通常の実務設定・コード例は <a href="/auto/">開発・デバッグ・テスト・実機環境コラム一覧</a> をご覧ください。</p>`,
     },
   ];
 
@@ -349,7 +352,7 @@ async function generateSEO() {
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: '開発自動化コラム一覧', item: `${baseUrl}/` },
+            { '@type': 'ListItem', position: 1, name: '開発・デバッグ・テスト・実機環境コラム一覧', item: `${baseUrl}/` },
             { '@type': 'ListItem', position: 2, name: page.heading, item: pageUrl },
           ],
         },

@@ -13,11 +13,11 @@ export default function Header({ toggleMobileMenu }: { toggleMobileMenu?: () => 
   const { openLab } = useLab();
 
   return (
-    <header className="h-14 border-b border-sky-200 bg-white/95 backdrop-blur-md sticky top-0 z-50 flex items-center justify-between px-4 lg:px-6 shadow-xs">
+    <header className="h-14 border-b border-sky-200 bg-white/95 backdrop-blur-md sticky top-0 z-50 flex items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-4 lg:px-6 shadow-xs">
       {/* Left Nav Pills (Breadcrumbs) */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar min-w-0 flex-1 py-1">
+      <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar min-w-0 flex-1 py-1">
         <button
-          className="lg:hidden p-1.5 mr-1 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors shrink-0 cursor-pointer"
+          className="lg:hidden p-1.5 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors shrink-0 cursor-pointer"
           onClick={toggleMobileMenu}
           aria-label="メニューを開く"
         >
@@ -26,24 +26,24 @@ export default function Header({ toggleMobileMenu }: { toggleMobileMenu?: () => 
 
         <Link
           to="/"
-          className={`font-bold text-xs px-2.5 sm:px-3.5 py-1.5 rounded-full flex items-center gap-1.5 whitespace-nowrap transition-colors shrink-0 ${
+          className={`font-bold text-xs px-2 sm:px-3.5 py-1.5 rounded-full flex items-center gap-1 whitespace-nowrap transition-colors shrink-0 ${
             isTop
               ? 'bg-cyan-600 text-white shadow-sm'
               : 'bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200'
           }`}
         >
-          <Home size={14} />
+          <Home size={13} />
           <span>コラム一覧</span>
         </Link>
 
         {currentCategory && (
-          <div className="flex items-center gap-1 sm:gap-1.5 ml-0.5 text-xs font-medium text-slate-600 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 text-xs font-medium text-slate-600 shrink-0">
             <span className="flex items-center text-slate-400">
-              <ChevronRight size={14} />
+              <ChevronRight size={13} />
             </span>
             <Link
               to={`/?cat=${currentCategory.id}`}
-              className="px-2.5 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-900 font-bold hover:bg-cyan-100 whitespace-nowrap transition-colors"
+              className="px-2 sm:px-2.5 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-900 font-bold hover:bg-cyan-100 whitespace-nowrap transition-colors"
             >
               {currentCategory.shortLabel}
             </Link>

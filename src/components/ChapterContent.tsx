@@ -6,6 +6,7 @@ import { AUTO_CATEGORIES, AUTO_COLUMNS, getAutoColumnByPath } from '../data/arti
 import { NewsletterSection } from './NewsletterSection';
 import TermTooltip from './TermTooltip';
 import RelatedLab from './mdx/RelatedLab';
+import MdxLink from './mdx/MdxLink';
 
 interface PrerequisiteItem {
   label: string;
@@ -176,6 +177,7 @@ export default function ChapterContent() {
   const snapshotChapterStr = String(chapterIdNum).padStart(2, '0');
 
   const mdxComponents = {
+    a: (props: any) => <MdxLink {...props} />,
     Term: (props: any) => <TermTooltip {...props} />,
     RelatedLab: (props: any) => <RelatedLab {...props} />,
     table: (props: any) => (

@@ -52,16 +52,16 @@ export default function TopPage() {
           <div className="space-y-2.5">
             <div className="inline-flex items-center gap-2 bg-cyan-100 border border-cyan-300 px-3 py-1 rounded-full text-cyan-900 text-xs font-bold shadow-2xs max-w-full">
               <BookOpen size={14} className="shrink-0 text-cyan-700" />
-              <span className="leading-snug">シロクマ C++・Linux 開発自動化 ＆ テスト実務コラム集</span>
+              <span className="leading-snug">シロクマ 開発・デバッグ・テスト・実機環境 コラム集</span>
             </div>
             <h1
               className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-[1.22] tracking-tight"
               style={{ wordBreak: 'auto-phrase' }}
             >
-              手動ビルドと目視テストを終わらせる、<span className="text-cyan-700">実務レシピ集。</span>
+              開発・デバッグ・実機テスト環境を<span className="text-cyan-700">迷わず整える実務レシピ。</span>
             </h1>
             <p className="text-slate-700 text-sm sm:text-base font-medium leading-relaxed max-w-2xl">
-              <strong>CMake / GoogleTest / CTest / AddressSanitizer / Docker / GitHub Actions / pybind11</strong> まで、現場でそのまま使える設定ファイル・コマンド比較・ハマりどころ対策を「独立した実務コラム」として整理しました。
+              <strong>CMake / GoogleTest / AddressSanitizer / JTAG・SWD / オシロ・ロジアナ / Tera Term / Hex・CRLF / Docker・GitHub Actions</strong> まで、コードを書く周辺の「ビルド・解析・実機接続・検証環境」の実務ノウハウを 1 箇所に整理しました。
             </p>
           </div>
 

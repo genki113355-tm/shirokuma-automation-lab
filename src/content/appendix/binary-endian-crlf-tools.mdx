@@ -1,0 +1,63 @@
+import Dialogue from '../../components/mdx/Dialogue';
+import BeforeAfter from '../../components/mdx/BeforeAfter';
+
+export const meta = {
+  id: 'binary-endian-crlf-tools',
+  chapterId: 'appendix-5',
+  category: '実機接続・ツール・連携検証',
+  title: 'バイナリエディタ（Hex解析）・エンディアン逆転・WinSCP 改行コード(CRLF/LF) 実務トラブル対処法',
+  description: 'バイナリエディタ（Stirling / VS Code Hex Editor / hexdump -C）で生のバイト列を確認する手順、リトルエンディアンによる16進数の逆順表示メカニズム、WinSCP / Windows 編集ファイルが Linux で bad interpreter になる CRLF (0D 0A) 罠の対処法をまとめて解説。',
+  responsibility: 'バイナリダンプ確認・エンディアン・改行コード整合管理',
+  evolution: '通信パケットの数値化ズレやシェルスクリプト起動エラーを、生バイト列を見るだけで10秒以内に特定できます。',
+  tags: ['#バイナリエディタ', '#エンディアン', '#WinSCP', '#CRLF', '#文字化け'],
+};
+
+## 1. テキストエディタでは見えない「生のバイト列」を見る環境を整える
+
+開発・テスト環境でよくある **「見た目は同じ文字列・同じ数値なのに動かない」** 不具合の多くは、画面上の文字には映らない **制御バイト（`0D 0A` / BOM `EF BB BF` / NULL `00`）やバイト順（エンディアン）** が原因です。手元にすぐ Hex 確認できるツールを 1 つ常備しておきましょう。
+
+| 環境・ツール | 確認方法 | こんな時に強い |
+| :--- | :--- | :--- |
+| **VS Code (Hex Editor 拡張)** | ファイルを右クリック → 「アプリケーションで開く → 16進数エディター」 | コード編集と同じ画面で `.bin` や設定ファイルの先頭バイト（BOM等）を即見られる |
+| **Linux CLI (`hexdump -C` / `xxd`)** | `hexdump -C packet.bin \| head` | サーバ・Docker 上でツールを入れずに生バイト＋ASCII対照を確認できる |
+| **Windows GUI (Stirling / HxD 等)** | バイナリをドラッグ＆ドロップで即表示 | 16/32bit 数値へのエンディアン切替解釈やバイト差分比較が直感的 |
+
+---
+
+## 2. バイナリエディタでよく驚く「リトルエンディアン逆順表示」の正体
+
+C++（x86 / ARM 環境）で `uint32_t id = 0x12345678;` をファイルやソケットへそのまま `fwrite` / `memcpy` すると、バイナリエディタ上の表示は次のようになります。
+
+```text
+Offset   00 01 02 03
+000000:  78 56 34 12   ← 逆順に見えるが壊れているわけではない！
+```
+
+| 方式 | メモリ先頭（低アドレス）の配置 | 代表例 | 実務での落とし穴 |
+| :--- | :--- | :--- | :--- |
+| **リトルエンディアン** | **下位バイト (`78`) から** 順に置く | Windows / Linux x86_64 / ARM | Hex エディタで左から右に読むと逆順に見える |
+| **ビッグエンディアン** | **上位バイト (`12`) から** 順に置く | **TCP/IP ネットワークバイトオーダー** | PC（Little）の数値のまま UDP 送信すると受信側で数値が大化けする |
+
+> **対処の鉄則**：ネットワークや異機種間バイナリ仕様では必ず仕様書のバイト順を明記し、C++ では `htonl()` / `ntohl()`（Python では `struct.pack("!I", ...)`）でエンディアン変換を挟みます。
+
+---
+
+## 3. Windows 作成ファイルが Linux で落ちる 2 大バイト罠（`CRLF` と `UTF-8 BOM`）
+
+Windows のエディタで編集した `.sh` や設定ファイルを WinSCP 等で Linux に転送した時、**「ファイルはそこにあるのに `bad interpreter: No such file or directory` で落ちる」** のは典型的なバイナリレベルの事故です。
+
+1. **改行コード `CRLF (0D 0A)` vs `LF (0A)` の罠**
+   1行目の `#!/bin/bash` の末尾に `0D` (`\r`) が残ると、Linux カーネルは `/bin/bash\r` という存在しないインタプリタを探して起動失敗します。
+   - **確認コマンド**: `file run.sh`（`with CRLF line terminators` と出たら NG）または `hexdump -C run.sh | head -n 2`（`0d 0a` が見える）
+   - **対策**: WinSCP の転送設定は原則 **「バイナリ」または適切に設定されたテキスト変換** を理解して使い分け、Git リポジトリでは `.gitattributes` に `*.sh text eol=lf` を定義して混入を根絶します（`dos2unix run.sh` や `sed -i 's/\r$//' run.sh` でも即時修復可能）。
+2. **UTF-8 BOM（`EF BB BF`）の罠**
+   Windows メモ帳等で「BOM 付き UTF-8」として保存すると、ファイル先頭に `EF BB BF` が埋まります。見た目ではゼロ幅で全く見えませんが、`#!/bin/bash` や JSON パーサが 1 文字目で構文エラーを起こす原因になります。Hex 表示すれば先頭 `ef bb bf` が一発で見抜けます。
+
+<BeforeAfter
+  beforeText="スクリプトやバイナリデータを見ても『見た目は正しいのに動かない』と設定やコードを探し回る。"
+  afterText="hexdump -C や VS Code Hex Editor で先頭と改行のバイト（78 56 34 12 / 0D 0A / EF BB BF）を10秒で確認して即修復する。"
+/>
+
+<Dialogue character="shirokuma" title="見えないゴミは Hex を見れば嘘をつかない">
+  「『画面上は何も変な文字がないのに動くはずのファイルが動く気配すらない』という時は、9割方 `0D` か `EF BB BF` かエンディアンのズレじゃ。テキストではなく生の 16 進数を見る習慣を付けるとデバッグが一気に速くなるぞ。」
+</Dialogue>

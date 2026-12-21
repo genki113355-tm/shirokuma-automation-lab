@@ -25,6 +25,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://shirokuma-tech.jp/auto/appendix/jtag-ice-debug/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shirokuma-tech.jp/auto/appendix/oscilloscope-logic-analyzer/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shirokuma-tech.jp/auto/appendix/binary-endian-crlf-tools/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://shirokuma-tech.jp/auto/chapter/10/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
