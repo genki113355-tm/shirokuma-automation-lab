@@ -141,11 +141,25 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     description: 'Docker・GitHub Actions Runner・systemd常駐・CMakeビルド環境を本番同等のVPSで実構築。',
     priceNote: '[PR] 検証・CI基盤向け',
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3F8R02+CO4+25FF82',
-    trackingPixelUrl: 'https://www11.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
+    trackingPixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
     officialAnchorText: 'VPSでいろいろ試すなら『XServer VPS』',
     a8ProgramId: 's00000001642013',
     icon: 'VPS',
     recommendPoint: 'テスト自動化パイプラインやセルフホストCIを常時動かすなら高速SSD搭載VPSが一番手っ取り早いぞ！'
+  },
+  {
+    id: 'a8-sakura-vps',
+    name: 'さくらのVPS（Linuxテスト・SSH実機検証）',
+    category: 'infra',
+    badge: '2週間無料お試し',
+    description: '2週間無料お試しとSSDプラン月額698円〜で、Docker/GoogleTest用のLinuxサーバを手軽に構築できます。',
+    priceNote: '[PR] 2週間無料お試し',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3FU6LU+D8Y+C0QPE',
+    trackingPixelUrl: 'https://www19.a8.net/0.gif?a8mat=4BIV7T+3FU6LU+D8Y+C0QPE',
+    officialAnchorText: '選べるプランとOS！さくらのVPS',
+    a8ProgramId: 's00000001717002',
+    icon: '',
+    recommendPoint: 'OSを複数試しながらCI環境や自動テストスクリプトを回したい方にもコスト効率抜群じゃ！'
   },
   {
     id: 'a8-pc-wrap',
