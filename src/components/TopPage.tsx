@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock, Play, Search, Sparkles, Terminal } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, Play, Search, Terminal } from 'lucide-react';
 import { AUTO_CATEGORIES, AUTO_COLUMNS, type AutoCategoryId } from '../data/articles';
 import { useLab } from '../contexts/LabContext';
 import { AutoVisualPreview } from './AutoVisualPreview';
@@ -14,6 +14,8 @@ export default function TopPage() {
     AUTO_CATEGORIES.some((c) => c.id === initialCat) ? initialCat : 'all'
   );
   const [query, setQuery] = useState('');
+  const [triageTab, setTriageTab] = useState<'asan' | 'jtag' | 'crlf'>('asan');
+  const [triageFixed, setTriageFixed] = useState(false);
 
   useEffect(() => {
     const paramCat = searchParams.get('cat') as AutoCategoryId | null;
@@ -83,31 +85,131 @@ export default function TopPage() {
           </div>
         </div>
 
-        {/* 右：よく引かれている実務レシピ TOP 3 */}
-        <div className="lg:col-span-5 w-full relative z-10 flex flex-col justify-between bg-white/95 border border-sky-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100">
-            <span className="inline-flex items-center gap-1.5 text-xs font-black text-slate-900">
-              <Sparkles size={14} className="text-amber-600" />
-              まず読むべき定番レシピ 3 選
+        {/* 右：10秒 環境バグ切り分けミニラボ（冒頭体験） */}
+        <div className="lg:col-span-5 w-full relative z-10 flex flex-col justify-between bg-slate-950 text-white border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-sky-300">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              ENV TRIAGE SANDBOX
             </span>
-            <span className="text-[11px] font-mono text-slate-500">検索・実務頻出</span>
+            <div className="flex items-center gap-1" role="tablist" aria-label="環境トラブル体験">
+              {(
+                [
+                  { id: 'asan', label: 'ASan検出' },
+                  { id: 'jtag', label: 'JTAG消失' },
+                  { id: 'crlf', label: 'CRLF/BOM' },
+                ] as const
+              ).map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={triageTab === t.id}
+                  onClick={() => {
+                    setTriageTab(t.id);
+                    setTriageFixed(false);
+                  }}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                    triageTab === t.id
+                      ? 'bg-sky-600 text-white'
+                      : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="space-y-2.5 flex-1">
+
+          {triageTab === 'asan' && (
+            <div className="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-2 text-[11px] font-mono">
+              <div className="text-slate-400">$ g++ {triageFixed ? '-fsanitize=address -g' : '-O2'} main.cpp &amp;&amp; ./app</div>
+              {!triageFixed ? (
+                <div className="p-2 rounded bg-rose-950/60 border border-rose-500/50 text-rose-200 leading-relaxed">
+                  [通常ビルド] 正常終了に見えて別メモリを破壊中 (サイレント・コラプション)
+                </div>
+              ) : (
+                <div className="p-2 rounded bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 leading-relaxed">
+                  ERROR: AddressSanitizer: heap-buffer-overflow on main.cpp:14 (原因行を0.1秒で特定!)
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setTriageFixed((v) => !v)}
+                  className="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold cursor-pointer"
+                >
+                  {triageFixed ? '通常ビルドに戻す' : '▶ ASanを有効にして即特定'}
+                </button>
+                <Link to="/chapter/9/" className="text-sky-300 hover:underline font-bold">
+                  ASan解説へ →
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {triageTab === 'jtag' && (
+            <div className="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-2 text-[11px] font-mono">
+              <div className="text-slate-400">観測手段: {triageFixed ? 'ロジアナ / SWO (非侵襲プローブ)' : 'JTAGブレーク / printf'}</div>
+              {!triageFixed ? (
+                <div className="p-2 rounded bg-amber-950/60 border border-amber-500/50 text-amber-200 leading-relaxed">
+                  ハイゼンバグ発生！デバッガを繋ぐとウェイトが変わりバグが消滅します
+                </div>
+              ) : (
+                <div className="p-2 rounded bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 leading-relaxed">
+                  非侵襲観測OK！時間ズレ 0ns で I2C 波形欠落＆割り込み競合を捕捉
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setTriageFixed((v) => !v)}
+                  className="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold cursor-pointer"
+                >
+                  {triageFixed ? 'JTAG停止状態に戻す' : '▶ ロジアナで外から覗く'}
+                </button>
+                <Link to="/appendix/jtag-ice-debug/" className="text-sky-300 hover:underline font-bold">
+                  JTAG切り分け術へ →
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {triageTab === 'crlf' && (
+            <div className="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-2 text-[11px] font-mono">
+              <div className="text-slate-400">先頭Hex: {triageFixed ? '23 21 2F 62 69 ... 0A (LF)' : 'EF BB BF 23 21 ... 0D 0A (BOM+CRLF)'}</div>
+              {!triageFixed ? (
+                <div className="p-2 rounded bg-rose-950/60 border border-rose-500/50 text-rose-200 leading-relaxed">
+                  bash: ./deploy.sh: /bin/bash^M: bad interpreter (Linuxで実行不能!)
+                </div>
+              ) : (
+                <div className="p-2 rounded bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 leading-relaxed">
+                  dos2unix &amp; BOM除去完了 → #!/bin/bash 正常起動 (Exit 0)
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setTriageFixed((v) => !v)}
+                  className="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold cursor-pointer"
+                >
+                  {triageFixed ? 'Windows形式に戻す' : '▶ LF・BOMなしへ一発変換'}
+                </button>
+                <Link to="/appendix/binary-endian-crlf-tools/" className="text-sky-300 hover:underline font-bold">
+                  Hex/CRLF対策へ →
+                </Link>
+              </div>
+            </div>
+          )}
+
+          <div className="pt-1 border-t border-slate-800 flex flex-wrap gap-1.5 text-[11px]">
             {featuredColumns.map((item) => (
               <Link
                 key={item.id}
                 to={item.path}
-                className="group block p-3 rounded-xl bg-slate-50/80 hover:bg-cyan-50/70 border border-slate-200 hover:border-cyan-400 transition-all"
+                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-sky-700 text-slate-300 hover:text-white border border-slate-800 transition-colors"
               >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-[11px] font-bold text-cyan-800 bg-cyan-100/80 border border-cyan-200 px-2 py-0.5 rounded">
-                    {item.badge}
-                  </span>
-                  <span className="text-[11px] text-slate-500 font-mono">約{item.readMinutes}分 →</span>
-                </div>
-                <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-cyan-800 leading-snug">
-                  {item.shortTitle}
-                </div>
+                {item.shortTitle} →
               </Link>
             ))}
           </div>
