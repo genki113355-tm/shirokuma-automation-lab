@@ -314,7 +314,7 @@ async function generateSEO() {
 
     let topHtml = baseHtml
       .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(topJsonLd)}</script>\n  </head>`)
-      .replace(/<div id="root">.*?<\/div>/s, `<div id="root">${topInitialContent}</div>`);
+      .replace(/<div id="root"[^>]*>.*?<\/div>/s, `<div id="root" style="min-height: 100vh;"></div>\n<noscript>${topInitialContent}</noscript>`);
     fs.writeFileSync(indexHtmlPath, topHtml, 'utf8');
     console.log(`Prerendered TOP page (${parsedArticles.length} columns indexed)`);
   }
@@ -381,7 +381,7 @@ async function generateSEO() {
       .replace(/<meta name="twitter:title" content=".*?" \/>/s, `<meta name="twitter:title" content="${escapeHtml(page.title)}" />`)
       .replace(/<meta name="twitter:description" content=".*?" \/>/s, `<meta name="twitter:description" content="${escapeHtml(page.desc)}" />`)
       .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(pageJsonLd)}</script>\n  </head>`)
-      .replace(/<div id="root">.*?<\/div>/s, `<div id="root">${initialContent}</div>`);
+      .replace(/<div id="root"[^>]*>.*?<\/div>/s, `<div id="root" style="min-height: 100vh;"></div>\n<noscript>${initialContent}</noscript>`);
 
     fs.writeFileSync(path.join(pageDir, 'index.html'), pageHtml, 'utf8');
   }
