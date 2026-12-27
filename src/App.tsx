@@ -14,7 +14,7 @@ const CodeLab = lazy(() => import('./components/CodeLab'));
 
 // ローディングフォールバックUI
 const PageLoader = () => (
-  <div className="flex-1 flex items-center justify-center min-h-[75vh]">
+  <div className="flex-1 flex items-center justify-center min-h-screen">
     <div className="flex flex-col items-center gap-4">
       <div className="w-8 h-8 border-4 border-cyan-200 border-t-cyan-600 rounded-full animate-spin"></div>
       <div className="text-cyan-800 font-bold font-mono text-sm animate-pulse">LOADING MODULE...</div>
@@ -56,7 +56,7 @@ function App() {
             <Header toggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)} />
             
             <main ref={mainRef} className="flex-1 min-w-0 w-full overflow-y-auto overflow-x-hidden relative z-0 flex flex-col justify-between">
-              <div className="flex-none w-full min-w-0">
+              <div className="flex-none w-full min-w-0 min-h-screen">
                 <Suspense fallback={<PageLoader />}>
                   <Routes>
                     <Route path="/" element={<TopPage />} />
