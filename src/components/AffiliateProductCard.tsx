@@ -1,6 +1,6 @@
 import React from 'react';
 import type { BookItem } from '../data/newsletterAndAffiliate';
-import { getAmazonSearchUrl, getRakutenSearchUrl, A8_RAKUTEN_TOP_PIXEL } from '../data/newsletterAndAffiliate';
+import { getAmazonSearchUrl, getRakutenSearchUrl, getDmmBooksSearchUrl, A8_RAKUTEN_TOP_PIXEL, DMM_BOOKS_PIXEL } from '../data/newsletterAndAffiliate';
 import { ShoppingBag, Box, Tag } from 'lucide-react';
 
 interface AffiliateProductCardProps {
@@ -10,6 +10,7 @@ interface AffiliateProductCardProps {
 export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ product }) => {
   const amazonUrl = getAmazonSearchUrl(product.isbnOrKeyword);
   const rakutenUrl = getRakutenSearchUrl(product.isbnOrKeyword);
+  const dmmUrl = getDmmBooksSearchUrl(product.isbnOrKeyword);
 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:border-amber-400 hover:shadow-md transition-all group">
@@ -54,18 +55,33 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
         </div>
       </div>
 
-      {/* 2大ECサイト ボタンエリア */}
-      <div className="p-4 pt-0">
-        <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
+      {/* 3大EC・電子書籍サイト ボタンエリア */}
+      <div className="p-4 pt-0 relative">
+        <div className="pt-3 border-t border-slate-100 grid grid-cols-3 gap-2">
           {/* 楽天市場で探す (A8.net 経由) */}
           <a
             href={rakutenUrl}
             target="_blank"
             rel="nofollow sponsored noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#bf0000] hover:bg-[#a60000] text-white text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
+            data-affiliate-slot="auto-books"
+            data-a8-program="s00000011623001"
+            className="flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-[#bf0000] hover:bg-[#a60000] text-white text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
           >
             <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-            <span>楽天で探す</span>
+            <span>楽天</span>
+          </a>
+
+          {/* DMMブックス (A8.net 経由) */}
+          <a
+            href={dmmUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            data-affiliate-slot="auto-books"
+            data-a8-program="s00000000842023"
+            className="flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-[#005bac] hover:bg-[#004687] text-white text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
+          >
+            <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+            <span>DMM</span>
           </a>
 
           {/* Amazonで探す */}
@@ -73,10 +89,11 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
             href={amazonUrl}
             target="_blank"
             rel="nofollow sponsored noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#ff9900] hover:bg-[#e68a00] text-slate-950 text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
+            data-affiliate-slot="auto-books"
+            className="flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-[#ff9900] hover:bg-[#e68a00] text-slate-950 text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
           >
             <Box className="w-3.5 h-3.5 shrink-0" />
-            <span>Amazonで探す</span>
+            <span>Amazon</span>
           </a>
         </div>
 
@@ -86,7 +103,14 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
           width="1"
           height="1"
           alt=""
-          className="hidden"
+          style={{ border: 0, position: 'absolute', opacity: 0, pointerEvents: 'none' }}
+        />
+        <img
+          src={DMM_BOOKS_PIXEL}
+          width="1"
+          height="1"
+          alt=""
+          style={{ border: 0, position: 'absolute', opacity: 0, pointerEvents: 'none' }}
         />
       </div>
     </div>

@@ -33,10 +33,16 @@ export const A8_RAKUTEN_BASE_URL =
   'https://rpx.a8.net/svt/ejp?a8mat=4BABTG+1RPEIA+2HOM+6GRMR&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26082247997_4BABTG_1RPEIA_2HOM_6GRMR%3Fpc%3D';
 
 export const A8_RAKUTEN_TOP_URL =
-  'https://rpx.a8.net/svt/ejp?a8mat=4BABTG+1RPEIA+2HOM+6DZBN&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26082247997_4BABTG_1RPEIA_2HOM_6DZBN%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F';
+  'https://rpx.a8.net/svt/ejp?a8mat=4BABTG+1RPEIA+2HOM+6GRMR&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26082247997_4BABTG_1RPEIA_2HOM_6GRMR%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F';
 
 export const A8_RAKUTEN_TOP_PIXEL =
-  'https://www18.a8.net/0.gif?a8mat=4BABTG+1RPEIA+2HOM+6DZBN';
+  'https://www18.a8.net/0.gif?a8mat=4BABTG+1RPEIA+2HOM+6GRMR';
+
+export const DMM_BOOKS_BASE =
+  'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3LSINM+6HW+3YVLR6&a8ejpredirect=';
+
+export const DMM_BOOKS_PIXEL =
+  'https://www10.a8.net/0.gif?a8mat=4BIV7T+3LSINM+6HW+3YVLR6';
 
 export const getAmazonSearchUrl = (keyword: string): string => {
   return `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_ASSOCIATE_TAG}`;
@@ -45,6 +51,10 @@ export const getAmazonSearchUrl = (keyword: string): string => {
 export const getRakutenSearchUrl = (keyword: string): string => {
   const rawTargetUrl = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(keyword)}/`;
   return `${A8_RAKUTEN_BASE_URL}${encodeURIComponent(rawTargetUrl)}`;
+};
+
+export const getDmmBooksSearchUrl = (keyword: string): string => {
+  return `${DMM_BOOKS_BASE}${encodeURIComponent(`https://book.dmm.com/search/?searchstr=${keyword}`)}`;
 };
 
 export const AUTO_RECOMMENDED_PRODUCTS: BookItem[] = [
@@ -60,7 +70,7 @@ export const AUTO_RECOMMENDED_PRODUCTS: BookItem[] = [
     priceHint: '定価 ¥3,500 前後',
     description:
       'モダンCMakeのターゲット指向設計（target_link_libraries）、外部依存ライブラリの自動取得（FetchContent）、ctestによる単体テスト自動化を体系化。',
-    recommendPoint: 'シロクマ先生激推し！手作業のMakefile保守に悩む全C++開発者に捧げる必読バイブルじゃ。'
+    recommendPoint: 'シロクマ先生おすすめ！手作業のMakefile保守に悩む全C++開発者にぜひ読んでほしい一冊だよ。'
   },
   {
     id: 'book-docker-cicd',
@@ -88,7 +98,7 @@ export const AUTO_RECOMMENDED_PRODUCTS: BookItem[] = [
     priceHint: '定価 ¥3,300 前後',
     description:
       'フィクスチャ、パラメータ化テスト、プラグイン活用など、Pythonのpytestを用いた実機シリアル通信テストやログ検証自動化の王道を網羅。',
-    recommendPoint: 'C++コードのブラックボックステストをPythonで自動化すると、品質検証速度が10倍に跳ね上がるぞ。'
+    recommendPoint: 'C++コードのブラックボックステストをPythonで自動化すると、品質検証速度が一気に10倍へ跳ね上がるよ。'
   }
 ];
 
@@ -145,7 +155,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'VPSでいろいろ試すなら『XServer VPS』',
     a8ProgramId: 's00000001642013',
     icon: 'VPS',
-    recommendPoint: 'テスト自動化パイプラインやセルフホストCIを常時動かすなら高速SSD搭載VPSが一番手っ取り早いぞ！'
+    recommendPoint: 'テスト自動化パイプラインやセルフホストCIを常時動かすなら高速SSD搭載VPSが一番手っ取り早いよ！'
   },
   {
     id: 'a8-sakura-vps',
@@ -159,7 +169,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: '選べるプランとOS！さくらのVPS',
     a8ProgramId: 's00000001717002',
     icon: '',
-    recommendPoint: 'OSを複数試しながらCI環境や自動テストスクリプトを回したい方にもコスト効率抜群じゃ！'
+    recommendPoint: 'OSを複数試しながらCI環境や自動テストスクリプトを回したい方にもコスパ抜群だよ！'
   },
   {
     id: 'a8-pc-wrap',
@@ -173,7 +183,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: '長期保証付きで常時400種4000台の中古PCを販売【PC WRAP】',
     a8ProgramId: 's00000022569001',
     icon: '',
-    recommendPoint: 'メイン機を汚さずビルド・テスト実験を繰り返せる検証用サブ機はエンジニアの強い味方じゃ！'
+    recommendPoint: 'メイン機を汚さずビルド・テスト実験を繰り返せる検証用サブ機はエンジニアの強い味方だよ！'
   },
   {
     id: 'a8-onamae',
@@ -187,7 +197,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'ドメイン取るならお名前.com',
     a8ProgramId: 's00000000018015',
     icon: 'DOMAIN',
-    recommendPoint: 'CI/CDの自動デプロイ先としてLet’s Encrypt＋独自ドメインを1本持っておくと実務構成がそのまま学べるぞ！'
+    recommendPoint: 'CI/CDの自動デプロイ先としてLet’s Encrypt＋独自ドメインを1本持っておくと実務構成がそのまま学べるよ！'
   },
   {
     id: 'a8-audible',
@@ -201,7 +211,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
     a8ProgramId: 's00000027126001',
     icon: '',
-    recommendPoint: '手を動かさない通勤時間も設計原則やキャリア書籍の聴講に充てられるノーリスク体験じゃ！'
+    recommendPoint: '手を動かさない通勤時間も設計原則やキャリア書籍のインプットに充てられる安心の体験プランだよ！'
   },
   {
     id: 'a8-career-company',
@@ -215,7 +225,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'IT業界特化！未経験に徹底的に寄り添う伴走型転職支援サービス【キャリアカンパニー】',
     a8ProgramId: 's00000027288001',
     icon: '',
-    recommendPoint: '単体テスト・GoogleTest・CI/CDを理解している人材は開発/QAどちらでも重宝されるぞ！'
+    recommendPoint: '単体テスト・GoogleTest・CI/CDを理解している人材は開発/QAどちらでも重宝されるよ！'
   },
   {
     id: 'a8-techgo',
@@ -229,7 +239,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'TechGO（テックゴー）ハイクラスに届くエンジニア転職',
     a8ProgramId: 's00000024757003',
     icon: '',
-    recommendPoint: '品質保証と自動ビルドの設計力はテック企業での評価が非常に高い領域なのじゃ！'
+    recommendPoint: '品質保証と自動ビルドの設計力はテック企業での評価が非常に高い領域なんだ！'
   },
   {
     id: 'a8-rakuten-auto',
@@ -241,6 +251,6 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: A8_RAKUTEN_TOP_URL,
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
     icon: '',
-    recommendPoint: 'ビルド時間を短縮する大容量メモリや超高速NVMe SSDも楽天ポイントでお得にゲットじゃ！'
+    recommendPoint: 'ビルド時間を短縮する大容量メモリや超高速NVMe SSDも楽天ポイントでお得に揃えられるよ！'
   }
 ];
