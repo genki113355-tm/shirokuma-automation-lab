@@ -89,5 +89,5 @@ def test_lowpass_matches_scipy_reference(cutoff_hz, fs, tolerance):
 3. **CI では `if: failure()` で画像を Artifact 回収する**：GitHub Actions の `actions/upload-artifact@v4` で `reports/plots/` を吸い上げておけば、PR 上のブラウザから直接「どの波形でズレたか」を確認できます（[第10章の YAML 構成](/chapter/10/) を参照）。
 
 <Dialogue character="shirokuma" title="「落ちた時だけ証拠を残す」が強み">
-  「毎回の成功レポートを人間が眺める運用は必ず形骸化する。失敗した瞬間にだけ異常波形 PNG と数値差分を突きつけて止まるテストが、一番現場で信用されるぞ。」
+  「毎回の成功レポートを人間が眺める運用は必ず形骸化するんだ。失敗した瞬間にだけ異常波形 PNG と数値差分を突きつけて止まるテストが、一番現場で信用されるんだよ。」
 </Dialogue>

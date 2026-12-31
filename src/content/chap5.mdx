@@ -105,5 +105,5 @@ print(f"Filtered: {out:.4f}")
 ```
 
 <Dialogue character="shirokuma" title="GIL 解放も実務では重要">
-  「もし C++ 側の重い計算中に Python の他スレッドも並行動作させたい場合は、`.def("run", &HeavyFunc, py::call_guard<py::gil_scoped_release>())` を付けるだけで GIL（Global Interpreter Lock）を安全に解放できるぞ。」
+  「もし C++ 側の重い計算中に Python の他スレッドも並行動作させたい場合は、`.def("run", &HeavyFunc, py::call_guard<py::gil_scoped_release>())` を付けるだけで GIL（Global Interpreter Lock）を安全に解放できるんだよ。」
 </Dialogue>

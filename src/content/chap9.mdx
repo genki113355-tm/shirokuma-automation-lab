@@ -85,5 +85,5 @@ allocated by thread T0 here:
 > 通常の `/usr/bin/python3` 自体は ASan 付きでビルドされていないため、ASan を付けた `.so` をそのまま `import` すると `ASan runtime does not come first in initial library list` エラーになることがあります。その場合は `LD_PRELOAD=$(gcc -print-file-name=libasan.so) pytest` のように先読みさせるか、単体 C++ テスト（GoogleTest + CTest）側を ASan 専用ビルドで回すのが確実です。
 
 <Dialogue character="shirokuma" title="CI に1本足すだけで効果が大きい">
-  「Release ビルドと別に、GitHub Actions に `ASan + CTest` のジョブを1つ足しておくだけで、マージ前にメモリ破壊バグの大半を自動で止められるぞ。」
+  「Release ビルドと別に、GitHub Actions に `ASan + CTest` のジョブを1つ足しておくだけで、マージ前にメモリ破壊バグの大半を自動で止められるようになるよ。」
 </Dialogue>

@@ -44,7 +44,16 @@ export const DMM_BOOKS_BASE =
 export const DMM_BOOKS_PIXEL =
   'https://www10.a8.net/0.gif?a8mat=4BIV7T+3LSINM+6HW+3YVLR6';
 
+const AMAZON_BOOK_DP_MAP: Record<string, string> = {
+  'テスト駆動': '4798177458',
+};
+
 export const getAmazonSearchUrl = (keyword: string): string => {
+  for (const [needle, asin] of Object.entries(AMAZON_BOOK_DP_MAP)) {
+    if (keyword.includes(needle)) {
+      return `https://www.amazon.co.jp/dp/${asin}?tag=${AMAZON_ASSOCIATE_TAG}`;
+    }
+  }
   return `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_ASSOCIATE_TAG}`;
 };
 
@@ -88,14 +97,14 @@ export const AUTO_RECOMMENDED_PRODUCTS: BookItem[] = [
   },
   {
     id: 'book-python-test-automation',
-    title: 'テスト駆動Python ― pytestによる高品質自動化',
+    title: 'テスト駆動Python 第2版 ― pytestによる高品質自動化',
     author: 'Brian Okken 著',
-    publisher: 'オライリー・ジャパン',
+    publisher: 'IT技術専門書',
     category: 'テスト駆動開発',
     tag: '組込みログ解析・E2Eテストに最適',
     icon: '',
-    isbnOrKeyword: 'テスト駆動 Python pytest オライリー',
-    priceHint: '定価 ¥3,300 前後',
+    isbnOrKeyword: 'テスト駆動Python 第2版 Brian Okken',
+    priceHint: '定番解説書（Amazon・楽天）',
     description:
       'フィクスチャ、パラメータ化テスト、プラグイン活用など、Pythonのpytestを用いた実機シリアル通信テストやログ検証自動化の王道を網羅。',
     recommendPoint: 'C++コードのブラックボックステストをPythonで自動化すると、品質検証速度が一気に10倍へ跳ね上がるよ。'
