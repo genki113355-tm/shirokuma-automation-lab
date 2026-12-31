@@ -57,14 +57,11 @@ export default function TopPage() {
               <BookOpen size={14} className="shrink-0 text-cyan-700" />
               <span className="leading-snug">開発・デバッグ・検証環境 図解レシピ集</span>
             </div>
-            <h1
-              className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-[1.22] tracking-tight"
-              style={{ wordBreak: 'auto-phrase' }}
-            >
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-[1.22] tracking-tight">
               開発・デバッグ・実機テスト環境を<span className="text-cyan-700">迷わず整える実務レシピ。</span>
             </h1>
             <p className="text-slate-700 text-sm sm:text-base font-medium leading-relaxed max-w-2xl">
-              <strong>CMake / GoogleTest / AddressSanitizer / JTAG・SWD / オシロ・ロジアナ / Tera Term / Hex・CRLF / Docker・GitHub Actions</strong> まで、コードを書く周辺の「ビルド・解析・実機接続・検証環境」の実務ノウハウを 1 箇所に整理しました。
+              <strong>CMake / GoogleTest / AddressSanitizer / <span className="whitespace-nowrap">JTAG・SWD</span> / <span className="whitespace-nowrap">オシロ・ロジアナ</span> / <span className="whitespace-nowrap">Tera Term</span> / <span className="whitespace-nowrap">Hex・CRLF</span> / <span className="whitespace-nowrap">Docker・GitHub Actions</span></strong> まで、コードを書く周辺の「ビルド・解析・実機接続・検証環境」の実務ノウハウを 1 箇所に整理しました。
             </p>
           </div>
 

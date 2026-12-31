@@ -113,7 +113,7 @@ export default function AppendixContent() {
           )}
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mb-3 leading-tight tracking-tight" style={{ wordBreak: 'auto-phrase' }}>
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mb-3 leading-tight tracking-tight">
           {meta.title}
         </h1>
         <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-4xl">{meta.description}</p>
