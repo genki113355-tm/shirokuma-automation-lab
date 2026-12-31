@@ -81,6 +81,13 @@ export default function Header({ toggleMobileMenu }: { toggleMobileMenu?: () => 
           <span className="sm:hidden">補助端末</span>
           <span className="hidden sm:inline">対話演習（補助）</span>
         </button>
+        <a
+          href="/"
+          className="hidden sm:inline-flex items-center bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0"
+          title="シロクマTech 総合ポータルトップへ戻る"
+        >
+          <span>総合トップ</span>
+        </a>
       </div>
     </header>
   );
