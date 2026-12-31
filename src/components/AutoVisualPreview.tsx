@@ -302,10 +302,10 @@ export const AutoVisualPreview: React.FC<AutoVisualPreviewProps> = ({ id }) => {
         <StageShell label="pytest × Matplotlib (Agg)" tag="AUTO PLOT" accent="#fb7185">
           <svg viewBox="0 0 220 72" className="w-full h-full">
             <line x1="16" y1="24" x2="206" y2="24" stroke="#f43f5e" strokeWidth="1.5" strokeDasharray="4 4" />
-            <text x="142" y="18" fill="#fda4af" fontSize="8.5" fontFamily="monospace">RMSE 上限</text>
+            <text x="18" y="18" fill="#fda4af" fontSize="8.5" fontFamily="monospace">RMSE 上限</text>
             <polyline points="20,56 54,48 88,52 122,42 156,14 190,46" fill="none" stroke="#38bdf8" strokeWidth="2.2" />
             <circle cx="156" cy="14" r="5" fill="#fb7185" className="anim-pulse-glow" />
-            <text x="164" y="14" fill="#fda4af" fontSize="8.5" fontFamily="monospace">FAIL保存!</text>
+            <text x="164" y="15" fill="#fda4af" fontSize="8.5" fontFamily="monospace">FAIL保存!</text>
           </svg>
         </StageShell>
       );

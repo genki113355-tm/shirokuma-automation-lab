@@ -231,7 +231,7 @@ export default function TopPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="キーワード検索 (例: ASan, CMake)"
               aria-label="コラムを検索"
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 focus:border-cyan-500 focus:outline-none rounded-xl text-slate-900 shadow-2xs"
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 focus:border-cyan-500 focus:outline-none rounded-xl text-slate-900 placeholder:text-slate-500 shadow-2xs"
             />
           </div>
         </div>
